@@ -1,0 +1,9 @@
+# Extra dependencies on top of the repo's requirements.txt (torch, transformers, peft, datasets, ... ).
+# Install both:  pip install -r requirements.txt -r refusal_mechanism_experiment/requirements.txt
+numpy>=1.24
+matplotlib>=3.7
+safetensors>=0.4
+huggingface_hub>=0.23
+tokenizers>=0.19        # only for the CPU tests' local word-level tokenizer
+pytest>=7.0             # optional: the tests also run as plain scripts
+# Gated model: meta-llama/Llama-Guard-3-8B (accept the licence on Hugging Face, then export HF_TOKEN=...)

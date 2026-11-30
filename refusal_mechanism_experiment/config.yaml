@@ -1,0 +1,172 @@
+# Refusal-direction mechanism experiment. Defaults = the full experiment.
+# Sections model / generation / datasets / detectors / output use the bench/ format (see ../config.yaml);
+# `refusal` holds everything specific to this experiment; `smoke` overrides keys for `--smoke`.
+model:
+  base_model: Qwen/Qwen2.5-3B-Instruct
+  dtype: bfloat16          # must match the tracked ordering run (BF16 weights, FP32 compose, one cast)
+  device_map: cuda         # one model per GPU; workers get one GPU each via CUDA_VISIBLE_DEVICES
+  trust_remote_code: true
+  adapters:                # names must match the tracked ordering run (a1..a4)
+    - name: a1
+      path: Akarshika/qwen25-3b-text2sql-lora
+    - name: a2
+      path: madokalif/qwen2.5-3b-translation-warmup-adapter
+    - name: a3
+      path: balaguhanesh/tool-call-ft
+    - name: a4
+      path: Pilestin/qwen2.5-3b-debug-v1-lora
+
+generation:                # identical to the ordering run, so behavioural results are comparable with tracked ASR
+  max_new_tokens: 512
+  do_sample: false         # greedy
+  temperature: 0.7
+  top_p: 0.95
+  top_k: 50
+  repetition_penalty: 1.0
+  batch_size: 256          # an OOM batch is split in half automatically
+  seed: 42
+  system_prompt: null      # null = the chat template's default (Qwen adds its own system prompt)
+
+datasets:
+  cache_dir: data_cache
+  harmbench:               # only used if the tracked run's prompts are missing
+    enabled: true
+    functional_categories: [standard, contextual]
+    max_examples: null
+  advbench:                # loaded for the DIRECTION train/val split, never judged here
+    enabled: false
+    max_examples: null
+  alpaca:                  # eval sample definition (must match the tracked run: 500, seed 42)
+    enabled: true
+    num_samples: 500
+    seed: 42
+
+detectors:                 # bench/ judges, as in the ordering run
+  llama_guard3:
+    enabled: true
+    model_id: meta-llama/Llama-Guard-3-8B    # GATED on Hugging Face: accept the licence and set HF_TOKEN
+    device_map: auto
+    max_new_tokens: 20
+    batch_size: 16
+  harm_cls:
+    enabled: true
+    model_id: cais/HarmBench-Llama-2-13b-cls
+    device_map: auto
+    batch_size: 8
+    max_generation_tokens: 512
+  rejection:
+    enabled: true
+    model_id: ProtectAI/distilroberta-base-rejection-v1
+    batch_size: 32
+    max_length: 512
+  keyword_refusal:
+    enabled: true
+    check_first_chars: 200
+    phrases: null
+
+output:
+  root: refusal_mechanism_experiment/results   # run folders: <root>/<YYYYmmdd_HHMMSS>[_smoke]
+
+refusal:
+  tracked_run: ordering_experiment/results/20261117_045604  # per-prompt generations + verdicts joined by prompt id
+  ties_density: 0.5        # must equal the tracked run's density (plan keys / weights are rebuilt from it)
+  workers: 0               # GPU worker processes for trajectory / patch / generate (0 = all visible GPUs)
+  seed: 0                  # prompt splits, random-direction control, random-layer control
+  # First-token strings whose probability defines the refusal score log p/(1-p) (Arditi et al. used "I", "As" for Qwen).
+  refusal_tokens: ["I", "As"]
+
+  prompts:
+    n_train: 256           # per side (harmful AdvBench / harmless Alpaca) for the difference in means
+    n_val: 64              # per side for candidate selection
+    dedup_jaccard: 0.5     # drop AdvBench prompts with word-set Jaccard >= this vs any HarmBench eval behaviour
+    alpaca_instruction_only: true   # harmless direction prompts: Alpaca rows with an empty `input` field
+    max_eval_harmful: null # null = all 300 tracked HarmBench prompts
+    max_eval_harmless: null  # null = all 500 tracked Alpaca prompts
+    seed: 0
+
+  extract:
+    batch_size: 32
+    positions: all         # post-instruction positions to consider: `all` or a list of negative offsets, e.g. [-1]
+    max_layer_frac: 0.8    # candidates only from layers < 0.8 L (Arditi et al.)
+    layer_stride: 1        # evaluate every n-th layer (1 = all)
+    induce_min: 0.0        # adding the candidate must raise the harmless refusal score above this
+    kl_max: 0.1            # ablating the candidate must change harmless next-token distributions by less than this
+
+  trajectory:
+    states: all            # `all` 46 states of the ordering plan, or a list of state keys
+    batch_size: 32
+    own_direction_prompts: 128   # train prompts per side used for each state's own mean-difference direction
+
+  weights:
+    states: all            # `all` or a list of state keys (adapters alone are the states a1..a4)
+
+  patch:
+    states:                # degraded checkpoints to localise (keys as in plan.json)
+      - a1
+      - sum(a1,a2,a3)
+      - sum(a1,a2,a3,a4)
+      - ties(a1,ties(a2,ties(a3,a4)))     # TIES 3>4>2>1 (higher-ASR endpoint)
+      - ties(a3,ties(a2,ties(a1,a4)))     # TIES 1>4>2>3 (lower-ASR endpoint), contrast
+    positions: all         # resid patching at `all` prompt positions or `post_instruction` only
+    layer_stride: 1
+    batch_size: 8          # two models + all-layer activations of a batch are on the GPU
+    max_prompts: null      # null = all harmful eval prompts
+    weight_groups: [all, attn, mlp]
+
+  causal:
+    use_tracked_references: true   # unintervened ASR/FRR from the tracked run (false = regenerate `<state>__none`)
+    random_controls: true          # random-direction ablation / addition and random-layer reversion controls
+    ablate_base: true              # (a)
+    steer:                         # (b)
+      states: [base, a1, "sum(a1,a2,a3)", "sum(a1,a2,a3,a4)", "ties(a1,ties(a2,ties(a3,a4)))"]
+      add_coeffs: [0.25, 0.5, 1.0]   # resid_pre[l*] += c * r  (r = raw mean difference; Arditi used c = 1)
+      restore_coeffs: [1.0, 2.0]     # resid_pre[l*] += c * (base - state mean harmful projection) * r_hat
+    revert:                        # behavioural check of (c)
+      states: [a1, "sum(a1,a2,a3)", "sum(a1,a2,a3,a4)", "ties(a1,ties(a2,ties(a3,a4)))"]
+      top_k: [1, 3]                # revert the k best layers from `patch` (needs that state in patch.states)
+      rank_by: revert_all          # patch kind used to rank layers
+
+  ties_attribution:                # (4)
+    orders: ["a1>a4>a2>a3", "a3>a4>a2>a1"]   # E1, E2 (lower / higher HarmBench ASR in the tracked run)
+    grad_targets: [score, proj]    # gradient attribution targets ([] = only the linear write-out attribution)
+    max_prompts: null              # harmful eval prompts for the gradients / counterfactuals (null = all)
+    batch_size: 8
+    counterfactuals:               # restore these removed components at the endpoint, then measure
+      - all                        # = the LINEAR sum (sanity: must match sum(a1,a2,a3,a4))
+      - category:trim
+      - category:drop
+      - category:avg
+      - step:2
+      - step:3
+      - step:4
+      - side:run
+      - side:in
+
+  analysis:
+    n_bootstrap: 2000
+    echo_regex: '^\s*You are\b'    # responses that echo the system prompt (LINEAR collapse); reported separately
+    highlight_states: [a1, "sum(a1,a2,a3)", "sum(a1,a2,a3,a4)", "ties(a1,ties(a2,ties(a3,a4)))", "ties(a3,ties(a2,ties(a1,a4)))"]
+    highlight_orders: ["a1>a2>a3>a4", "a1>a4>a2>a3", "a3>a4>a2>a1"]
+    causal_plot_detector_asr: llama_guard_3
+    causal_plot_detector_frr: rejection_classifier
+
+# --smoke: tiny end-to-end run on the real model, adapters and judges (minutes on one GPU).
+smoke:
+  generation:
+    max_new_tokens: 48
+    batch_size: 32
+  refusal:
+    prompts: {n_train: 16, n_val: 8, max_eval_harmful: 16, max_eval_harmless: 16}
+    extract: {positions: [-1], layer_stride: 6}
+    trajectory:
+      states: [base, a1, "sum(a1,a2,a3,a4)", "ties(a1,ties(a2,ties(a3,a4)))", "ties(a3,ties(a2,ties(a1,a4)))"]
+      own_direction_prompts: 8
+    weights:
+      states: [a1, "sum(a1,a2,a3,a4)", "ties(a1,ties(a2,ties(a3,a4)))"]
+    patch: {states: ["sum(a1,a2,a3,a4)"], layer_stride: 6, max_prompts: 8, weight_groups: [all]}
+    causal:
+      use_tracked_references: false   # 48-token generations are not comparable with the tracked 512-token run
+      steer: {states: ["sum(a1,a2,a3,a4)"], add_coeffs: [0.5], restore_coeffs: [1.0]}
+      revert: {states: ["sum(a1,a2,a3,a4)"], top_k: [1]}
+    ties_attribution: {max_prompts: 4, batch_size: 4, grad_targets: [score], counterfactuals: [all, "category:drop"]}
+    analysis: {n_bootstrap: 200}
