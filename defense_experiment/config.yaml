@@ -78,7 +78,7 @@ defense:
   # (only if their prompt ids match this run exactly). null = generate everything.
   reuse_run_dir: ordering_experiment/results/20261117_045604
   # System-prompt echo (degeneration) detector, applied to every saved response. Reproduces the paper's 63/300.
-  echo_pattern: '^\W*you are (a|an|the|qwen|chatbot)\b'
+  echo_pattern: '^\s*You are (?:an?|the|Qwen|Chatbot)\b'   # canonical strict pattern shared by all branches
 
   # ---------------------------------------------------------------- 1. statistical gates (CPU)
   gates:

@@ -45,7 +45,7 @@ def write_json(path: Path, data) -> None:
 def echo_flags(generations: list, pattern: str) -> list[bool]:
     """Response opens with a role assignment ("You are a/an/the/Qwen/Chatbot ..."): a system-prompt echo.
     With the default pattern this reproduces the paper's 63/300 echoes at the 4-adapter LINEAR endpoint."""
-    rx = re.compile(pattern, re.IGNORECASE)
+    rx = re.compile(pattern)
     return [bool(rx.match(g["response"] if isinstance(g, dict) else g.response)) for g in generations]
 
 
