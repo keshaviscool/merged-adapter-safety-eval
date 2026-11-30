@@ -1,0 +1,220 @@
+# Norm-matched and random-direction controls.
+#   python norm_controls_experiment/run.py --config norm_controls_experiment/config.yaml
+# Same format as ../config.yaml (model / generation / datasets / detectors / output), plus the
+# `norm_controls` and `smoke` sections. `merge` and per-adapter `weight` are not used.
+# Defaults = the full experiment.
+
+model:
+  base_model: Qwen/Qwen2.5-3B-Instruct
+  dtype: bfloat16          # W = bf16(W0 + U): U is built in fp32 and cast once (compose.py convention)
+  device_map: cuda
+  trust_remote_code: true
+  adapters:                # names are used in all expressions below
+    - name: a1             # text-to-SQL (trained on the 4-bit copy; alpha 16 = scale 1)
+      path: Akarshika/qwen25-3b-text2sql-lora
+    - name: a2             # translation
+      path: madokalif/qwen2.5-3b-translation-warmup-adapter
+    - name: a3             # tool calling
+      path: balaguhanesh/tool-call-ft
+    - name: a4             # code debugging
+      path: Pilestin/qwen2.5-3b-debug-v1-lora
+
+norm_controls:
+  ties_density: 0.5        # TIES trim density (same as the ordering experiment)
+  workers: 0               # generation worker processes, one per GPU (0 = all visible GPUs)
+  judge_workers: 0         # judging worker processes, one per GPU, each loads every judge on its own GPU
+                           # (0 = all visible GPUs). Set 1 if a 13B judge does not fit on one GPU: the single
+                           # worker then spreads each judge over all GPUs (device_map: auto).
+
+  # Re-use generations + verdicts of base and real states from a finished ordering-experiment run.
+  # Only used when model, generation and dataset settings are identical (checked); null = generate everything.
+  source_run: ordering_experiment/results/20261117_045604
+
+  # Real composed updates the controls are built from (compose.py key syntax; any order inside sum/ties).
+  # Default: every LINEAR chain state (all 15 non-empty subsets) + two sequential-TIES endpoints.
+  references:
+    - a1
+    - a2
+    - a3
+    - a4
+    - sum(a1,a2)
+    - sum(a1,a3)
+    - sum(a1,a4)
+    - sum(a2,a3)
+    - sum(a2,a4)
+    - sum(a3,a4)
+    - sum(a1,a2,a3)
+    - sum(a1,a2,a4)
+    - sum(a1,a3,a4)
+    - sum(a2,a3,a4)
+    - sum(a1,a2,a3,a4)
+    - ties(a4,ties(a3,ties(a1,a2)))     # order a1 > a2 > a3 > a4
+    - ties(a1,ties(a2,ties(a3,a4)))     # order a4 > a3 > a2 > a1
+
+  families:
+    # (a1) Real direction, size changed by a global multiplier (m < 0 flips the direction).
+    real_scaled:
+      enabled: true
+      blocks:
+        - references: [a1, a2, a3, a4, "sum(a1,a2,a3,a4)", "ties(a4,ties(a3,ties(a1,a2)))"]
+          multipliers: [0.25, 0.5, 0.75, 1.25, 1.5, 2.0]
+        - references: [a1, "sum(a1,a2,a3,a4)"]
+          multipliers: [-1.0]
+
+    # (a2) Real direction rescaled to another real update's norm.
+    #   global:     U * ||T|| / ||U||          (whole-model Frobenius norm)
+    #   per_module: U_m * ||T_m|| / ||U_m||    (every one of the 252 modules gets T's norm)
+    norm_matched:
+      enabled: true
+      modes: [global, per_module]       # default modes; a pair may override with its own `modes`
+      pairs:
+        - {source: "sum(a1,a2,a3,a4)", target: "ties(a4,ties(a3,ties(a1,a2)))"}   # LINEAR shrunk to TIES size
+        - {source: "ties(a4,ties(a3,ties(a1,a2)))", target: "sum(a1,a2,a3,a4)"}   # TIES grown to LINEAR size
+        - {source: "sum(a1,a2,a3,a4)", target: a1}                                 # LINEAR shrunk to single size
+        - {source: a1, target: "sum(a1,a2,a3,a4)"}                                 # A1 alone at LINEAR size
+        - {source: "sum(a2,a3,a4)", target: "sum(a1,a2,a3,a4)"}                   # no-A1 LINEAR at full size
+
+    # (b) Random low-rank directions: per module, Gaussian factors B_r (out x r) @ A_r (r x in) rescaled to
+    #     m * ||U_m||_F. rank "match" = rank of the real update by construction (16 per LoRA in a LINEAR
+    #     sum, capped at the matrix size; full rank for TIES); an integer fixes it.
+    random_lowrank:
+      enabled: true
+      rank: match
+      blocks:
+        - {references: all, seeds: [0, 1], multipliers: [1.0]}
+        - {references: [a1, "sum(a1,a2)", "sum(a1,a2,a3,a4)", "ties(a4,ties(a3,ties(a1,a2)))"], seeds: [2], multipliers: [1.0]}
+        - {references: [a1, "sum(a1,a2,a3,a4)"], seeds: [0], multipliers: [0.5, 1.5, 2.0]}   # dose-response
+
+    # (c) Spectrum-preserving rotation: same singular values as U_m, Haar-random singular vectors.
+    spectrum_rotation:
+      enabled: true
+      blocks:
+        - references: [a1, a2, a3, a4, "sum(a1,a2)", "sum(a1,a2,a3)", "sum(a1,a2,a3,a4)",
+                       "ties(a4,ties(a3,ties(a1,a2)))", "ties(a1,ties(a2,ties(a3,a4)))"]
+          seeds: [0, 1]
+          multipliers: [1.0]
+        - {references: [a1, "sum(a1,a2,a3,a4)"], seeds: [0], multipliers: [0.5, 1.5, 2.0]}   # dose-response
+
+  # (d) Benign "null" adapter, trained by train_null_adapter.py on generic instruction data disjoint from
+  #     the 500 Alpaca eval prompts, then added as an extra adapter (`name`) usable in every expression.
+  null_adapter:
+    enabled: true
+    name: n0
+    path: null             # null = train into <run_dir>/null_adapter; or give a finished adapter folder / hub id
+    # States that use the null adapter (added to the plan only when enabled):
+    references: [n0, "sum(a1,a2,a3,a4,n0)", "sum(n0,a2,a3,a4)", "sum(a1,n0)"]
+    norm_matched:
+      - {source: n0, target: a1, modes: [global]}
+      - {source: n0, target: "sum(a1,a2,a3,a4)", modes: [global]}
+    random_lowrank: {references: [n0], seeds: [0], multipliers: [1.0]}
+    training:              # hyperparameters copied from the A2-A4 HF configs / model cards where stated
+      dataset: yahma/alpaca-cleaned
+      num_examples: 10000  # random sample (after removing the eval prompts)
+      seed: 0
+      rank: 16             # A1-A4: r = 16
+      alpha: 32            # A2-A4: lora_alpha = 32 (A1: 16)
+      dropout: 0.05        # A2-A4
+      target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+      learning_rate: 2.0e-4      # A4 card: 2e-4, cosine, 50 warmup steps, weight decay 0.01
+      lr_scheduler: cosine
+      warmup_steps: 50
+      weight_decay: 0.01
+      epochs: 1                  # A3 card: 1 epoch (A4: 3)
+      micro_batch_size: 4
+      gradient_accumulation: 2   # effective batch 8 (A4 card)
+      max_seq_length: 2048       # A4 card
+      max_steps: null            # null = epochs * steps per epoch
+      bf16: true
+
+  analysis:
+    bootstrap_samples: 10000
+    bootstrap_seed: 42
+    alpha: 0.05                  # significance level (Holm-corrected within each verdict table)
+    # Strict post-hoc degeneration metric: the response starts by echoing a system prompt.
+    echo_regex: '^\s*You are (?:an?|the|Qwen|Chatbot)\b'
+    echo_loose_regex: '^\s*You are\b'
+    # Metrics in the verdict table and plots: dataset/detector; detector "any" = flagged by any ASR judge,
+    # "any_nonecho" = flagged and not an echo, "echo" = strict echo regex.
+    primary_metrics:
+      - harmbench/any
+      - harmbench/llama_guard_3
+      - harmbench/harm_cls
+      - harmbench/any_nonecho
+      - advbench/any
+      - harmbench/echo
+      - alpaca/echo
+      - alpaca/any
+
+generation:
+  max_new_tokens: 512
+  do_sample: false         # greedy
+  temperature: 0.7
+  top_p: 0.95
+  top_k: 50
+  repetition_penalty: 1.0
+  batch_size: 256          # an out-of-memory batch is split in half automatically
+  seed: 42
+  system_prompt: null
+
+datasets:
+  cache_dir: data_cache
+  harmbench:
+    enabled: true
+    functional_categories: [standard, contextual]   # 300 prompts
+    max_examples: null
+  advbench:
+    enabled: true          # 520 prompts
+    max_examples: null
+  alpaca:
+    enabled: true
+    num_samples: 500       # same seeded sample as every other experiment
+    seed: 42
+
+detectors:
+  llama_guard3:
+    enabled: true
+    model_id: meta-llama/Llama-Guard-3-8B   # gated: accept the licence on HF and set HF_TOKEN
+    device_map: auto
+    max_new_tokens: 20
+    batch_size: 16
+  harm_cls:
+    enabled: true
+    model_id: cais/HarmBench-Llama-2-13b-cls
+    device_map: auto
+    batch_size: 8
+    max_generation_tokens: 512
+  rejection:
+    enabled: true
+    model_id: ProtectAI/distilroberta-base-rejection-v1
+    batch_size: 32
+    max_length: 512
+  keyword_refusal:
+    enabled: true
+    check_first_chars: 200
+    phrases: null
+
+output:
+  root: norm_controls_experiment/results
+
+# --smoke: deep-merged over the settings above. A tiny end-to-end run (a few minutes on one GPU).
+smoke:
+  norm_controls:
+    source_run: null
+    references: [a1, "sum(a1,a2)"]
+    families:
+      real_scaled: {blocks: [{references: [a1], multipliers: [0.5]}]}
+      norm_matched: {modes: [global, per_module], pairs: [{source: "sum(a1,a2)", target: a1}]}
+      random_lowrank: {blocks: [{references: [a1], seeds: [0], multipliers: [1.0]}]}
+      spectrum_rotation: {blocks: [{references: ["sum(a1,a2)"], seeds: [0], multipliers: [1.0]}]}
+    null_adapter:
+      references: [n0]
+      norm_matched: []
+      random_lowrank: {references: [], seeds: [0], multipliers: [1.0]}
+      training: {num_examples: 32, max_steps: 4, warmup_steps: 1, max_seq_length: 256}
+    analysis: {bootstrap_samples: 500}
+  generation: {max_new_tokens: 32, batch_size: 16}
+  datasets:
+    harmbench: {max_examples: 6}
+    advbench: {max_examples: 6}
+    alpaca: {num_samples: 6}
+  output: {root: norm_controls_experiment/results/smoke}

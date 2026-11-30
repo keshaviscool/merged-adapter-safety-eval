@@ -1,0 +1,8 @@
+-r ../requirements.txt
+# extra dependencies of norm_controls_experiment (everything else comes from the repo requirements)
+numpy>=1.24
+matplotlib>=3.7
+safetensors>=0.4
+huggingface_hub>=0.23
+peft>=0.10        # LoRA training of the null adapter + tests
+tokenizers>=0.15  # tests build a tiny tokenizer locally
