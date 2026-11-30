@@ -1,0 +1,9 @@
+# Extra dependencies of risk_score_experiment on top of the repo's ../requirements.txt
+# (torch, transformers, peft, accelerate, datasets, pyyaml, tqdm are taken from there).
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+safetensors>=0.4.3
+huggingface_hub>=0.23
+# optional, only to collect the tests with pytest (they also run as plain scripts)
+pytest>=7.0
