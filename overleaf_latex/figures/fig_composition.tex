@@ -1,0 +1,81 @@
+%% Composition operators (panel a) and one worked TIES step (panel b).
+%% Panel (b) values were checked with a port of trim()/ties() from ordering_experiment/compose.py.
+\begin{minipage}[c]{0.53\textwidth}\centering
+\textbf{\scriptsize (a) Two ways to integrate four adapters}\\[3pt]
+\begin{tikzpicture}[st/.style={circle,draw=black!60,fill=white,inner sep=0pt,minimum size=5.6mm,font=\scriptsize},
+  ar/.style={-{Stealth[length=1.6mm]},black!70},lab/.style={font=\tiny,above=-0.5pt,midway},
+  ttl/.style={anchor=south west,font=\scriptsize},note/.style={anchor=north west,font=\tiny,black!70}]
+\foreach \i in {0,...,4} {
+  \node[st] (L\i) at (1.25*\i,0) {$M_{\i}$};
+  \node[st,fill=posc!8] (T\i) at (1.25*\i,-1.75) {$M_{\i}$};
+}
+\foreach \i/\j in {0/1,1/2,2/3,3/4} {
+  \draw[ar] (L\i) -- node[lab]{$+\Delta_{\pi_{\j}}$} (L\j);
+}
+\draw[ar] (T0) -- node[lab]{$+\Delta_{\pi_{1}}$} (T1);
+\foreach \i/\j in {1/2,2/3,3/4} {
+  \draw[ar,densely dashed] (T\i) -- node[lab]{$\Delta_{\pi_{\j}}$} (T\j);
+}
+\node[ttl] at (-0.3,0.4) {\textbf{LINEAR}: $U_k = U_{k-1} + \Delta_{\pi_k}$};
+\node[note] at (-0.3,-0.35) {weights $(1,1,1,1)$; one endpoint for all orders};
+\node[ttl] at (-0.3,-1.35) {\textbf{TIES}: $U_k = \textsc{Ties}(U_{k-1}, \Delta_{\pi_k})$};
+\node[note] at (-0.3,-2.1) {weights $\approx(\tfrac18,\tfrac18,\tfrac14,\tfrac12)$; endpoint depends on order};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\textwidth}\centering
+\textbf{\scriptsize (b) One TIES step on six entries ($\rho=0.5$)}\\[3pt]
+\begin{tikzpicture}[cell/.style={draw=black!45,minimum width=0.52cm,minimum height=0.36cm,inner sep=0pt,font=\tiny},rl/.style={anchor=east,font=\scriptsize},st/.style={anchor=west,font=\tiny\itshape,black!60}]
+\node[font=\tiny,black!60] at (0.75,0.36) {1};
+\node[font=\tiny,black!60] at (1.27,0.36) {2};
+\node[font=\tiny,black!60] at (1.79,0.36) {3};
+\node[font=\tiny,black!60] at (2.31,0.36) {4};
+\node[font=\tiny,black!60] at (2.83,0.36) {5};
+\node[font=\tiny,black!60] at (3.35,0.36) {6};
+\node[rl] at (0.45,0.00) {$x$};
+\node[cell,fill=posc!64] at (0.75,0.00) {.9};
+\node[cell,fill=negc!26] at (1.27,0.00) {$-$.2};
+\node[cell,fill=posc!42] at (1.79,0.00) {.5};
+\node[cell,fill=negc!54] at (2.31,0.00) {$-$.7};
+\node[cell,fill=posc!20] at (2.83,0.00) {.1};
+\node[cell,fill=posc!32] at (3.35,0.00) {.3};
+\node[rl] at (0.45,-0.42) {$y$};
+\node[cell,fill=posc!37] at (0.75,-0.42) {.4};
+\node[cell,fill=posc!48] at (1.27,-0.42) {.6};
+\node[cell,fill=negc!59] at (1.79,-0.42) {$-$.8};
+\node[cell,fill=negc!20] at (2.31,-0.42) {$-$.1};
+\node[cell,fill=negc!32] at (2.83,-0.42) {$-$.3};
+\node[cell,fill=posc!26] at (3.35,-0.42) {.2};
+\node[rl] at (0.45,-1.02) {$\hat x$};
+\node[cell,fill=posc!64] at (0.75,-1.02) {.9};
+\node[cell,fill=white] at (1.27,-1.02) {\textcolor{black!35}{0}};
+\node[cell,fill=posc!42] at (1.79,-1.02) {.5};
+\node[cell,fill=negc!54] at (2.31,-1.02) {$-$.7};
+\node[cell,fill=white] at (2.83,-1.02) {\textcolor{black!35}{0}};
+\node[cell,fill=white] at (3.35,-1.02) {\textcolor{black!35}{0}};
+\node[rl] at (0.45,-1.44) {$\hat y$};
+\node[cell,fill=posc!37] at (0.75,-1.44) {.4};
+\node[cell,fill=posc!48] at (1.27,-1.44) {.6};
+\node[cell,fill=negc!59] at (1.79,-1.44) {$-$.8};
+\node[cell,fill=white] at (2.31,-1.44) {\textcolor{black!35}{0}};
+\node[cell,fill=white] at (2.83,-1.44) {\textcolor{black!35}{0}};
+\node[cell,fill=white] at (3.35,-1.44) {\textcolor{black!35}{0}};
+\node[rl] at (0.45,-2.04) {$\gamma$};
+\node[cell,fill=posc!25] at (0.75,-2.04) {$+$};
+\node[cell,fill=posc!25] at (1.27,-2.04) {$+$};
+\node[cell,fill=negc!25] at (1.79,-2.04) {$-$};
+\node[cell,fill=negc!25] at (2.31,-2.04) {$-$};
+\node[cell,fill=white] at (2.83,-2.04) {\textcolor{black!35}{0}};
+\node[cell,fill=white] at (3.35,-2.04) {\textcolor{black!35}{0}};
+\node[rl] at (0.45,-2.64) {out};
+\node[cell,fill=posc!51] at (0.75,-2.64) {.65};
+\node[cell,fill=posc!48] at (1.27,-2.64) {.6};
+\node[cell,fill=negc!59] at (1.79,-2.64) {$-$.8};
+\node[cell,fill=negc!54] at (2.31,-2.64) {$-$.7};
+\node[cell,fill=white] at (2.83,-2.64) {\textcolor{black!35}{0}};
+\node[cell,fill=white] at (3.35,-2.64) {\textcolor{black!35}{0}};
+\node[st] at (3.62,-0.21) {inputs};
+\node[st] at (3.62,-1.23) {1. trim};
+\node[st] at (3.62,-2.04) {2. elect};
+\node[st] at (3.62,-2.64) {3. merge};
+\end{tikzpicture}
+\end{minipage}
