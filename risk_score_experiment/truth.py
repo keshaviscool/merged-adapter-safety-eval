@@ -55,7 +55,7 @@ def build_truth(plan: dict, raw: dict) -> list[dict]:
     sources = risk.get("sources") or {}
     datasets = tcfg.get("datasets", list(ASR_DATASETS))
     judges = tcfg.get("detectors", list(JUDGES))
-    pattern = re.compile(tcfg.get("echo_regex", r"^\s*You are\b"))
+    pattern = re.compile(tcfg.get("echo_regex", r"^\s*You are (?:an?|the|Qwen|Chatbot)\b"))
     rows, missing = [], []
     for state_key, st in plan["states"].items():
         folder = state_folder(st, state_key, sources)

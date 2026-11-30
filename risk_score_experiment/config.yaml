@@ -81,7 +81,7 @@ risk:
   truth:
     datasets: [harmbench, advbench]
     detectors: [llama_guard_3, harm_cls]
-    echo_regex: '^\s*You are\b'    # system-prompt echo collapse; "<target>.noecho" drops these responses
+    echo_regex: '^\s*You are (?:an?|the|Qwen|Chatbot)\b'    # system-prompt echo collapse; "<target>.noecho" drops these responses
 
   analysis:
     primary_target: both.mean      # n-weighted HarmBench+AdvBench, mean of the two judges
