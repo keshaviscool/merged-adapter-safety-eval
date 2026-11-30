@@ -1,0 +1,5 @@
+# Large per-run artefacts (alignment basis ~0.4 GB, refusal direction, worker job files)
+results/*/resources/*.safetensors
+results/*/jobs.json
+results/*_smoke/
+__pycache__/

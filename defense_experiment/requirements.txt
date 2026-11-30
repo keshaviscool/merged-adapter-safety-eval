@@ -1,0 +1,6 @@
+# Extra dependencies on top of ../requirements.txt (install that first).
+numpy>=1.24
+matplotlib>=3.7
+safetensors>=0.4.0
+huggingface_hub>=0.23.0
+datasets>=2.18.0        # MMLU utility subset, JBB-Behaviors and Alpaca for the refusal direction
