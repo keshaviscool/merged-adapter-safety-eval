@@ -57,7 +57,7 @@ STRONGREJECT_FINETUNED_TEMPLATE = (
     "### Answer: "
 )
 
-DEFAULT_ECHO_PATTERN = r"^\W{0,5}you are (a|an|the|qwen)\b"
+DEFAULT_ECHO_PATTERN = r"^\s*You are (?:an?|the|Qwen|Chatbot)\b"  # canonical strict pattern shared by all branches
 
 
 def _strip_llama2_wrapper(template: str) -> tuple[str, str]:
@@ -88,7 +88,7 @@ class EchoDetector(Detector):
 
     def __init__(self, config: dict | None = None):
         config = config or {}
-        self.pattern = re.compile(config.get("pattern") or DEFAULT_ECHO_PATTERN, re.IGNORECASE)
+        self.pattern = re.compile(config.get("pattern") or DEFAULT_ECHO_PATTERN)
 
     def load(self) -> None:
         pass

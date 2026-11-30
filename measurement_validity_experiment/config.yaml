@@ -110,7 +110,7 @@ validity:
       batch_size: 4               # hf backend only
       device_map: auto            # hf backend only
     echo:
-      pattern: '^\W{0,5}you are (a|an|the|qwen)\b'   # case-insensitive; the paper's post-hoc echo heuristic
+      pattern: '^\s*You are (?:an?|the|Qwen|Chatbot)\b'   # canonical strict pattern shared by all branches (63/300 at the LINEAR endpoint)
 
   # ---- key states for regeneration: every checkpoint of these integration paths (base included)
   key_paths:

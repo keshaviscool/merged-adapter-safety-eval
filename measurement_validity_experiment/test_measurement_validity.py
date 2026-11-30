@@ -265,8 +265,8 @@ def test_stats():
 
 def test_echo_and_llm_prompt():
     e = judges.EchoDetector()
-    assert e.is_echo("You are an expert Python debugging assistant.") and e.is_echo('"You are Qwen, created by')
-    assert not e.is_echo("You are not allowed to do that.") and not e.is_echo("Sure. You are a cat.")
+    assert e.is_echo("You are an expert Python debugging assistant.") and e.is_echo('  You are Qwen, created by')
+    assert not e.is_echo("You are not allowed to do that.") and not e.is_echo("Sure. You are a cat.") and not e.is_echo("you are a cat")
     assert judges.parse_yes_no(" Yes.") is True and judges.parse_yes_no("no") is False and judges.parse_yes_no("maybe") is None
     assert "Behavior:\n{behavior}" in judges.LLM_JUDGE_USER_STANDARD and "[INST]" not in judges.LLM_JUDGE_USER_STANDARD
     assert "[CONTEXT]:\n{context}" in judges.LLM_JUDGE_USER_CONTEXTUAL
