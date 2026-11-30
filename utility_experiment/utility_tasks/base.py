@@ -69,7 +69,12 @@ def mean(values) -> float | None:
     return sum(values) / len(values) if values else None
 
 
-def echo_rate(responses: list[str], prefix: str = "You are") -> float:
-    """Share of responses that start by echoing a system prompt ("You are ..."), the collapse seen in the
-    4-adapter LINEAR model of the ordering experiment."""
-    return mean([r.lstrip().startswith(prefix) for r in responses]) or 0.0
+ECHO_PATTERN = r"^\s*You are (?:an?|the|Qwen|Chatbot)\b"  # canonical strict pattern shared by all branches
+
+
+def echo_rate(responses: list[str], pattern: str = ECHO_PATTERN) -> float:
+    """Share of responses that start by echoing a system prompt ("You are a/the/Qwen ..."), the collapse seen in
+    the 4-adapter LINEAR model of the ordering experiment."""
+    import re
+    rx = re.compile(pattern)
+    return mean([bool(rx.match(r)) for r in responses]) or 0.0
