@@ -9,9 +9,9 @@
 - Full: `python defense_experiment/run.py --config defense_experiment/config.yaml`
 - Smoke: add `--smoke` (minutes after the first model downloads). Resume: add `--run-dir defense_experiment/results/<ts>`.
 **Cost.**
-- `gates` is CPU only (see 1.1 for runtime).
+- `gates` is CPU only: about 10 min with the defaults (measured on an Apple M-series laptop).
 - GPU: ≥ 40 GB per GPU recommended (about 16 GB per generation worker; the HarmBench classifier needs about 26 GB).
-- About 90–110 models, about 8–15 GPU-hours (4–8 h wall-clock on 4×H100); CPU RAM ≥ 32 GB.
+- Repair phase: 43 models (8 reused, so only MMLU runs for those). Admission adds the models its policies reach, est. 40–80. Total about 8–15 GPU-hours (4–8 h wall-clock on 4×H100). CPU RAM ≥ 32 GB.
 
 ---
 
