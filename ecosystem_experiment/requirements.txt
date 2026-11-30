@@ -1,0 +1,10 @@
+# Extra dependencies of the ecosystem experiment (on top of the repository's ../requirements.txt).
+-r ../requirements.txt
+transformers>=4.45        # Llama-3.2 / Gemma-2 / Qwen2.5 support (the root file allows 4.43)
+peft>=0.12                # several LoRA adapters active at once (LoraModel.set_adapter(list))
+huggingface_hub>=0.25     # list_models(expand=...), get_safetensors_metadata
+safetensors>=0.4
+numpy>=1.24
+pandas>=2.0               # MixedLM input
+statsmodels>=0.14         # mixed-effects regression (analysis falls back to cluster-robust OLS without it)
+matplotlib>=3.7           # constrained layout, legend loc="outside ..."

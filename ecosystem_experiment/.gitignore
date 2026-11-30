@@ -1,0 +1,7 @@
+# transient run artefacts (results themselves can be committed like the other experiments')
+results/*/claims/
+results/smoke_*/
+results/*/discovery/base_info/
+results/*/analysis/degeneracy_cache.json
+*.tmp
+__pycache__/
