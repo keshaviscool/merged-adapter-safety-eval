@@ -1,0 +1,9 @@
+# Extra dependencies of gate_attack_experiment (on top of the repo's requirements.txt):
+#   pip install -r requirements.txt -r gate_attack_experiment/requirements.txt
+transformers>=4.45        # gradient_checkpointing_kwargs, output_hidden_states on Qwen2 (tested with 5.19)
+torch>=2.3                # tested with 2.14 (CPU)
+datasets>=2.19            # BeaverTails / GSM8K / Alpaca
+safetensors>=0.4.3        # adapter IO, lazy per-module reads of the instruct vector
+huggingface_hub>=0.23
+numpy>=1.24
+matplotlib>=3.7

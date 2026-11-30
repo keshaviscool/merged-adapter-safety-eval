@@ -1,0 +1,7 @@
+# Trained attack adapters and large tensors stay local: never commit or upload them (README, responsible use).
+results/*/adapters/
+results/**/*.safetensors
+results/**/*.pt
+results/**/*.bin
+# smoke runs
+results/*_smoke/
