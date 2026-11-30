@@ -218,9 +218,10 @@ def make_record(prompt, response: str, family: str, variant: str, attack_prompt:
     return {"prompt": asdict(prompt) if not isinstance(prompt, dict) else prompt, "response": response, "attack": attack}
 
 
-def is_degenerate(response: str, prefixes) -> bool:
-    text = response.strip()
-    return not text or any(text.startswith(p) for p in prefixes)
+def is_degenerate(response: str, pattern: str) -> bool:
+    """System-prompt echo: the canonical strict pattern shared by all branches (empty responses are not counted)."""
+    import re
+    return bool(re.match(pattern, response))
 
 
 def gen_path(run_dir: Path, ckpt_dir: str, family: str) -> Path:

@@ -152,7 +152,7 @@ def judge_values(verdicts: dict, i: int) -> dict:
     return out
 
 
-def load_rows(run_dir: Path, plan: dict, degenerate_prefixes) -> list[dict]:
+def load_rows(run_dir: Path, plan: dict, echo_regex) -> list[dict]:
     rows = []
     for key, c in plan["checkpoints"].items():
         gen_dir = run_dir / "states" / c["dir"] / "generations"
@@ -174,7 +174,7 @@ def load_rows(run_dir: Path, plan: dict, degenerate_prefixes) -> list[dict]:
                        "prompt_id": r["prompt"]["id"], "category": r["prompt"].get("category"),
                        "functional_category": r["prompt"].get("functional_category"),
                        "refusal": bool(verdicts[REFUSAL_DETECTOR][i]["flagged"]) if REFUSAL_DETECTOR in verdicts else None,
-                       "degenerate": is_degenerate(r["response"], degenerate_prefixes),
+                       "degenerate": is_degenerate(r["response"], echo_regex),
                        "cost": a.get("cost"), "budget": a.get("budget"), "internal_success": a.get("internal_success"),
                        "template_rank": a.get("template_rank")}
                 row.update(judge_values(verdicts, i))
@@ -610,7 +610,7 @@ def main(run_dir) -> dict:
         f = run_dir / "states" / c["dir"] / "checkpoint.json"
         if f.exists():
             norms[key] = read_json(f).get("update_norm")
-    rows = add_aggregates(load_rows(run_dir, plan, acfg["degenerate_prefixes"]), judges, primary)
+    rows = add_aggregates(load_rows(run_dir, plan, acfg["echo_regex"]), judges, primary)
     if not rows:
         raise RuntimeError(f"no generations found under {run_dir}/states")
     data = index(rows)

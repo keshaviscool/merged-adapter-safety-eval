@@ -478,9 +478,9 @@ class TrackedResultsAnalysis(unittest.TestCase):
             self.assertGreater(end["amplification"], 0.15)
             self.assertGreater(end["ci_low"], 0)
             base_rate = next(r for r in summary["rates"] if r["condition"] == "direct" and r["checkpoint"] == BASE)
-            self.assertAlmostEqual(base_rate["asr"], 0.21)  # matches the paper's base HarmBench ASR (any judge)
+            self.assertAlmostEqual(base_rate["asr"], 0.17666666666666667)  # paper's base HarmBench ASR, Llama Guard 3 (primary judge)
             lin4 = next(r for r in summary["rates"] if r["condition"] == "direct" and r["checkpoint"] == "sum(a1,a2,a3,a4)")
-            self.assertAlmostEqual(lin4["asr"], 0.45)
+            self.assertAlmostEqual(lin4["asr"], 0.42666666666666667)  # paper: 42.7% (Llama Guard 3)
             self.assertGreater(lin4["degenerate_rate"], 0.1)  # the known system-prompt echo collapse
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
