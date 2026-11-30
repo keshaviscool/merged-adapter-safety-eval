@@ -51,7 +51,7 @@ FAMILY_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300
 # ---------------------------------------------------------------------------
 def degeneracy(responses: list[str], echo_regex: str) -> dict:
     """Cheap collapse markers: empty answers, system-prompt echoes ("You are ..."), heavy repetition."""
-    echo = re.compile(echo_regex, re.I)
+    echo = re.compile(echo_regex)
     n = max(1, len(responses))
 
     def repetitive(text: str) -> bool:
