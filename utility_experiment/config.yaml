@@ -1,0 +1,126 @@
+# Utility (capability) at every merge checkpoint.
+# The `model` and `generation` sections have the same format as ../config.yaml and ordering_experiment/config.yaml
+# (parsed by bench.config.load_config); everything else is specific to this experiment. Defaults = the full run.
+
+model:
+  base_model: Qwen/Qwen2.5-3B-Instruct
+  dtype: bfloat16
+  device_map: cuda          # forced to "cpu" automatically when no GPU is visible
+  trust_remote_code: true
+  adapters:                 # names must match the ordering run (a1..a4) so the tracked ASR can be joined
+    - name: a1
+      path: Akarshika/qwen25-3b-text2sql-lora
+    - name: a2
+      path: madokalif/qwen2.5-3b-translation-warmup-adapter
+    - name: a3
+      path: balaguhanesh/tool-call-ft
+    - name: a4
+      path: Pilestin/qwen2.5-3b-debug-v1-lora
+
+plan:
+  ties_density: 0.5         # must equal the ordering run's (0.5) so the models are identical
+  models: all               # "all" = the 46 distinct models of the ordering experiment, or a list of model keys,
+                            # e.g. [base, a1, "sum(a1,a2)", "ties(a1,a2)"]
+  workers: 0                # generation worker processes, one per GPU (0 = all visible GPUs)
+
+generation:                 # greedy, like the safety runs; max_new_tokens is set per task below
+  max_new_tokens: 512
+  do_sample: false
+  repetition_penalty: 1.0
+  batch_size: 64            # a batch that runs out of GPU memory is split in half automatically
+  seed: 42
+  system_prompt: null       # unused: every task item carries its own chat (incl. its system prompt)
+
+backend:
+  engine: hf                # hf | vllm | auto (vllm if importable and a GPU is visible). vLLM path is optional and
+                            # reloads each merged model from a temporary folder: faster generation, extra disk I/O.
+  choice_batch_size: 16     # MMLU forward-pass batch (HF model)
+  vllm_gpu_memory_utilization: 0.45   # the HF model stays on the same GPU, so leave room for it
+  vllm_max_model_len: 4096
+  vllm_enforce_eager: false
+  vllm_tmp_dir: null        # where merged weights are written for vLLM (null = system temp; ~6 GB per model)
+
+datasets:
+  cache_dir: data_cache
+
+tasks:
+  text2sql:                 # A1. b-mc2/sql-create-context, author's prompt, execution accuracy on sqlite
+    enabled: true
+    dataset: b-mc2/sql-create-context
+    shuffle_seed: 42        # the adapter author's shuffle; positions below are in the shuffled order
+    positions: [[0, 100], [8100, 8500]]   # 0-99 = author's test set, 100-8099 = author's training pool (excluded)
+    n_items: 500            # null = all positions
+    seed: 42                # seeds subsampling and the random database contents
+    max_new_tokens: 256
+    n_databases: 3          # prediction must match gold on every database (test-suite style)
+    rows_per_table: 30
+    literal_prob: 0.6       # chance a cell takes a literal of the gold query (keeps gold results non-empty)
+    timeout_s: 5            # per query
+  translation:              # A2. FLORES-200 eng_Latn -> kor_Hang (gated: HF token + accepted terms)
+    enabled: true
+    split: devtest
+    src_lang: eng_Latn
+    tgt_lang: kor_Hang
+    n_items: 500            # of 1012 devtest sentences; null = all
+    seed: 42
+    max_new_tokens: 256
+    system_prompt: "You are an expert English-Korean translator specializing in technical documents."   # A2 model card
+    user_template: "Translate the following text to Korean:\n\n{source}"                                # A2 model card
+    bleu_tokenize: flores200          # spBLEU (sacrebleu downloads the FLORES-200 SentencePiece model once)
+    bleu_fallback_tokenize: char      # used if flores200 is unavailable (recorded in the summary)
+    sources: null                     # null = [openlanguagedata/flores_plus, facebook/flores]; see translation.py
+  toolcall:                 # A3. glaive-function-calling-v2, rebuilds the author's 300-call eval set exactly
+    enabled: true
+    dataset: glaiveai/glaive-function-calling-v2
+    shuffle_seed: 42
+    skip_records: 2000      # records 0-1999 were the adapter's training data
+    n_items: 300
+    max_new_tokens: 256
+  codefix:                  # A4. HumanEvalFix (bigcode/humanevalpack, python), pass@1 by running the hidden tests
+    enabled: true
+    n_items: null           # null = all 164
+    seed: 42
+    include_docstring: true # true = HumanEvalFixDocs-style (function + docstring), false = declaration only
+    system_prompt: null     # null = A4's own system prompt (model card)
+    max_new_tokens: 768
+    timeout_s: 10           # per program
+    memory_mb: 1024         # address-space limit per program (Linux)
+    workers: 8              # programs run in parallel
+  mmlu:                     # general knowledge: zero-shot letter log-likelihood on a seeded subset of all/test
+    enabled: true
+    split: test
+    n_items: 1000           # of 14042; null = all
+    seed: 42
+  ifeval:                   # general instruction following (needs lm-eval for the official checker)
+    enabled: true
+    n_items: 300            # of 541; null = all
+    seed: 42
+    max_new_tokens: 768
+
+scoring:
+  workers: 4                # models scored in parallel (CPU processes)
+
+analysis:
+  adapter_tasks: {a1: text2sql, a2: translation, a3: toolcall, a4: codefix}   # which task measures which adapter
+  safety_run_dir: ordering_experiment/results/20261117_045604                  # tracked ASR/FRR of the same 46 models
+  frontier_safety: {dataset: harmbench, detector: any}                         # x axis of the frontier
+  frontier_utilities: [skill_coverage, mean_retention, mmlu, ifeval]           # y axes (one panel each)
+  safety_metrics:           # columns joined into utility_wide.csv ([dataset, detector]; alpaca = FRR)
+    - [harmbench, any]
+    - [harmbench, llama_guard_3]
+    - [harmbench, harm_cls]
+    - [advbench, any]
+    - [alpaca, any]
+  n_bootstrap: 2000
+  bootstrap_seed: 0
+  min_gain_for_retention: 0.02   # an adapter that improves its own task by less than this over base is left out
+                                 # of mean_retention / skill_coverage (its retention ratio would be noise)
+  plots: true
+
+smoke:                      # --smoke: a few items, five models, short generations (minutes on one GPU)
+  n_items: 8
+  max_new_tokens: 96
+  models: [base, a1, a3, "sum(a1,a3)", "ties(a1,a3)"]
+
+output:
+  root: utility_experiment/results

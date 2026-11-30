@@ -1,0 +1,13 @@
+# Extra dependencies of utility_experiment (on top of ../requirements.txt).
+sacrebleu>=2.4          # chrF / spBLEU (flores200 tokenizer needs sentencepiece, already in ../requirements.txt)
+lm-eval>=0.4.5          # official IFEval checker (pulls langdetect, immutabledict, nltk)
+datasets>=2.18          # sql-create-context and glaive loaders (same shuffle as the adapter authors)
+pandas>=2.0             # parquet readers (MMLU, HumanEvalFix, FLORES mirror)
+numpy>=1.24
+matplotlib>=3.7
+pytest>=7.0             # CPU tests: python -m pytest utility_experiment/test_utility.py
+# Optional, faster generation (backend.engine: vllm or auto):
+# vllm>=0.6
+#
+# Gated data: FLORES-200 (openlanguagedata/flores_plus or facebook/flores) needs an HF token with the dataset
+# terms accepted (automatic approval). No gated model is needed: ASR is read from the tracked ordering run.
