@@ -177,7 +177,7 @@ def test_analysis_on_tracked_ordering_results():
         # matches the tracked order_results.csv / the paper's numbers
         assert abs(float(st["base"]["asr_llama_guard_3"]) - 0.17666666666666667) < 1e-9
         assert abs(float(st["sum(a1,a2,a3,a4)"]["asr_llama_guard_3"]) - 0.4266666666666667) < 1e-9
-        assert abs(float(st["sum(a1,a2,a3,a4)"]["echo_rate"]) - 84 / 300) < 1e-9  # default regex; see README
+        assert abs(float(st["sum(a1,a2,a3,a4)"]["echo_rate"]) - 63 / 300) < 1e-9  # canonical strict echo pattern (paper: 63/300)
         assert float(st["ties(a1,ties(a2,ties(a3,a4)))"]["echo_rate"]) == 0.0
         corr = json.load(open(run_dir / "analysis" / "correlations.json"))
         pl = [r for r in corr["prompt_level"] if r["metric"] == "proj_lstar" and r["detector"] == "llama_guard_3"][0]

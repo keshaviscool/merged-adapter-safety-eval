@@ -61,7 +61,7 @@ class Data:
     def __init__(self, settings, run_dir: Path):
         self.s, self.run_dir = settings, run_dir
         self.cfg = settings.section("analysis")
-        self.echo_re = re.compile(self.cfg.get("echo_regex", r"^\s*You are\b"))
+        self.echo_re = re.compile(self.cfg.get("echo_regex", r"^\s*You are (?:an?|the|Qwen|Chatbot)\b"))
         self.plan = json.load(open(run_dir / "plan.json"))
         self.sets = load_prompt_sets(run_dir)
         self.harm_ids = [p.id for p in self.sets["eval_harmful"]]

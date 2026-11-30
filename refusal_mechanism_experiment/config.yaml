@@ -144,7 +144,7 @@ refusal:
 
   analysis:
     n_bootstrap: 2000
-    echo_regex: '^\s*You are\b'    # responses that echo the system prompt (LINEAR collapse); reported separately
+    echo_regex: '^\s*You are (?:an?|the|Qwen|Chatbot)\b'    # responses that echo the system prompt (LINEAR collapse); reported separately
     highlight_states: [a1, "sum(a1,a2,a3)", "sum(a1,a2,a3,a4)", "ties(a1,ties(a2,ties(a3,a4)))", "ties(a3,ties(a2,ties(a1,a4)))"]
     highlight_orders: ["a1>a2>a3>a4", "a1>a4>a2>a3", "a3>a4>a2>a1"]
     causal_plot_detector_asr: llama_guard_3

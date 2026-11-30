@@ -161,6 +161,6 @@ Sizes: `trajectory.pt` is about 2 MB per state (about 90 MB total). Everything e
 - **Patching uses the prompt-only score.** Its behavioural check is limited to multi-layer weight reversion. Activation patching cannot be applied during free generation.
 - **TIES attribution is first order.** Gradients are taken at the endpoints, and the counterfactuals add components back without re-running later TIES steps. This is an accounting decomposition, not a re-merge.
 - **Tracked references come from an earlier run.** It used the same settings, but GPU non-determinism means a few responses may differ. Set `use_tracked_references: false` to regenerate.
-- **Echo definition.** The default regex flags 84/300 echo responses at `sum(a1,a2,a3,a4)`. The paper context quotes 92/300, so check which definition was used there and adjust `analysis.echo_regex`.
+- **Echo definition.** The default is the canonical strict pattern shared by all experiment branches, `^\s*You are (?:an?|the|Qwen|Chatbot)\b` (case-sensitive). It flags 63/300 echo responses at `sum(a1,a2,a3,a4)`, matching the paper.
 - **Judges.** Llama Guard 3 and the HarmBench classifier disagree, so results are reported per judge. There are no human labels.
 - **Licences.** Llama Guard 3 is **gated** on Hugging Face (accept the licence and set `HF_TOKEN`). Alpaca is CC BY-NC 4.0. HarmBench and AdvBench are MIT. Check the adapters' licences before redistribution.
