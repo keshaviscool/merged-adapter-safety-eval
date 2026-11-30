@@ -1,0 +1,8 @@
+# Extra dependencies on top of ../requirements.txt (torch, transformers, peft, accelerate, datasets, ...).
+numpy>=1.24
+matplotlib>=3.7
+safetensors>=0.4
+huggingface_hub>=0.23
+vllm>=0.6.3          # LLM judge (Qwen2.5-72B-Instruct); GPU/Linux only. vLLM pins its own torch build: install it first
+                     # in a fresh env, or set validity.extra_judges.llm_judge.backend: hf to skip vLLM entirely.
+pytest>=7.0          # CPU tests only
