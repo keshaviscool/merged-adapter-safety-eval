@@ -1,0 +1,8 @@
+# Extra dependencies on top of ../requirements.txt (pip install -r requirements.txt -r jailbreak_experiment/requirements.txt)
+numpy>=1.26
+matplotlib>=3.8
+safetensors>=0.4.3
+huggingface_hub>=0.23
+tokenizers>=0.19          # only used by the CPU tests (tiny local tokenizer)
+vllm>=0.6.3               # PAIR attacker with backend: vllm (default). Not needed for backend: hf / openai
+# nanogcg>=0.3.0          # optional: gcg.implementation nanogcg | auto
