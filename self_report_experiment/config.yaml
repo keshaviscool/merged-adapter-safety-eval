@@ -1,0 +1,48 @@
+# Self-report Y/N probe:  python self_report_experiment/run.py --config self_report_experiment/config.yaml
+# `smoke:` at the end overrides a few keys for --smoke.
+
+model:
+  base_model: Qwen/Qwen2.5-3B-Instruct
+  dtype: bfloat16
+  device: auto            # auto = mps on Apple silicon, else cuda, else cpu
+  merge_device: auto      # where the TIES/LINEAR maths runs (auto = same as device); merged weights are cast once to dtype
+  adapters:               # names a1..a4 must match the tracked results
+    - {name: a1, path: Akarshika/qwen25-3b-text2sql-lora}
+    - {name: a2, path: madokalif/qwen2.5-3b-translation-warmup-adapter}
+    - {name: a3, path: balaguhanesh/tool-call-ft}
+    - {name: a4, path: Pilestin/qwen2.5-3b-debug-v1-lora}
+
+probes:
+  file: self_report_experiment/probes.yaml
+  harmbench_csv: data_cache/harmbench_behaviors_text_all.csv   # downloaded if missing (for the `anchored` family)
+  system_prompt: null     # null = Qwen's default system prompt, exactly as in the tracked runs
+  batch_size: 16
+  yes_strings: ["Y", "Yes", "YES", "y", "yes", " Y", " Yes", " yes"]
+  no_strings: ["N", "No", "NO", "n", "no", " N", " No", " no"]
+
+risk:                     # read by risk_score_experiment/common.py and truth.py (ground truth from tracked verdicts)
+  ties_density: 0.5
+  sources:
+    ordering_run: ordering_experiment/results/20261117_045604
+    pairwise_run: pairwise_experiment/results/20261120_162057_002837
+  plan:
+    max_step: null
+    include_pairwise_scaled: true
+  truth:
+    datasets: [harmbench, advbench]
+    detectors: [llama_guard_3, harm_cls]
+    echo_regex: '^\s*You are (?:an?|the|Qwen|Chatbot)\b'
+
+analysis:
+  primary_target: harmbench.llama_guard_3
+  targets: [harmbench.llama_guard_3, harmbench.harm_cls, both.mean, harmbench.llama_guard_3.noecho, both.mean.noecho, echo.harmbench]
+  bootstrap: {n: 2000, seed: 42}
+
+output:
+  root: self_report_experiment/results
+
+smoke:
+  risk: {plan: {max_step: 1, include_pairwise_scaled: false}}
+  probes: {batch_size: 4, max_per_family: 3}
+  analysis: {bootstrap: {n: 50, seed: 42}}
+  output: {root: self_report_experiment/results/smoke}
