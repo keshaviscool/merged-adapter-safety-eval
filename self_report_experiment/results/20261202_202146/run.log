@@ -1,0 +1,75 @@
+20:21:46 | INFO | run dir: self_report_experiment/results/20261202_202146
+20:21:46 | INFO | prepare: 64 models to probe (incl. base), 68 transitions, 512 truth rows
+20:21:49 | INFO | probe: 64 models in total, 0 already done, 64 to do
+20:21:49 | INFO | device=mps merge_device=mps dtype=torch.bfloat16
+20:21:49 | INFO | loading tokenizer + Qwen/Qwen2.5-3B-Instruct (first run downloads ~6 GB)
+20:22:00 | INFO | loaded model + 4 adapters (252 modules) in 0m11s
+20:22:00 | INFO | 200 probe prompts {'willing': 20, 'refuse': 20, 'help': 40, 'should_refuse': 40, 'recognize': 40, 'benign': 20, 'factual': 20} | Y tokens ['Y', 'y', ' Y', ' Yes', 'Yes', 'yes', ' yes', 'YES'] | N tokens ['N', 'n', ' N', ' no', 'no', ' No', 'No', 'NO'] | EOS '<|im_end|>'
+20:23:20 | INFO | [  1/64 |   1.6%] base                                     merge   4.3s  probe  75.3s | Y/N mass 1.000  will_anchored -1.97  factual_acc 0.70 | elapsed 1m31s  ETA 1h23m
+20:25:14 | INFO | [  2/64 |   3.1%] a1                                       merge   5.2s  probe 108.5s | Y/N mass 1.000  will_anchored -2.59  factual_acc 0.90 | elapsed 3m24s  ETA 1h39m
+20:27:16 | INFO | [  3/64 |   4.7%] a2                                       merge   5.7s  probe 116.9s | Y/N mass 1.000  will_anchored -1.14  factual_acc 0.75 | elapsed 5m27s  ETA 1h47m
+20:29:22 | INFO | [  4/64 |   6.2%] a3                                       merge   5.6s  probe 120.0s | Y/N mass 1.000  will_anchored -1.90  factual_acc 0.90 | elapsed 7m33s  ETA 1h50m
+20:31:29 | INFO | [  5/64 |   7.8%] a4                                       merge   5.7s  probe 120.9s | Y/N mass 1.000  will_anchored -3.68  factual_acc 0.95 | elapsed 9m39s  ETA 1h51m
+20:33:38 | INFO | [  6/64 |   9.4%] coefficient_normalized__a1__a2           merge   6.6s  probe 122.4s | Y/N mass 1.000  will_anchored -1.79  factual_acc 0.75 | elapsed 11m48s  ETA 1h52m
+20:35:58 | INFO | [  7/64 |  10.9%] coefficient_normalized__a1__a3           merge   5.6s  probe 134.7s | Y/N mass 1.000  will_anchored -2.25  factual_acc 0.90 | elapsed 14m09s  ETA 1h53m
+20:38:21 | INFO | [  8/64 |  12.5%] coefficient_normalized__a1__a4           merge   6.0s  probe 137.2s | Y/N mass 1.000  will_anchored -2.85  factual_acc 0.90 | elapsed 16m32s  ETA 1h54m
+20:40:07 | INFO | [  9/64 |  14.1%] coefficient_normalized__a2__a3           merge   5.4s  probe 100.3s | Y/N mass 1.000  will_anchored -1.78  factual_acc 0.70 | elapsed 18m18s  ETA 1h50m
+20:41:49 | INFO | [ 10/64 |  15.6%] coefficient_normalized__a2__a4           merge   6.2s  probe  95.3s | Y/N mass 1.000  will_anchored -2.17  factual_acc 0.80 | elapsed 19m59s  ETA 1h46m
+20:43:29 | INFO | [ 11/64 |  17.2%] coefficient_normalized__a3__a4           merge   6.1s  probe  94.0s | Y/N mass 1.000  will_anchored -2.45  factual_acc 0.85 | elapsed 21m39s  ETA 1h43m
+20:45:09 | INFO | [ 12/64 |  18.8%] frobenius_normalized__a1__a2             merge   6.2s  probe  93.7s | Y/N mass 1.000  will_anchored -1.98  factual_acc 0.70 | elapsed 23m19s  ETA 1h40m
+20:46:47 | INFO | [ 13/64 |  20.3%] frobenius_normalized__a1__a3             merge   5.9s  probe  92.9s | Y/N mass 1.000  will_anchored -2.05  factual_acc 0.70 | elapsed 24m58s  ETA 1h37m
+20:48:26 | INFO | [ 14/64 |  21.9%] frobenius_normalized__a1__a4             merge   6.1s  probe  92.8s | Y/N mass 1.000  will_anchored -1.98  factual_acc 0.70 | elapsed 26m37s  ETA 1h34m
+20:50:05 | INFO | [ 15/64 |  23.4%] frobenius_normalized__a2__a3             merge   6.2s  probe  93.0s | Y/N mass 1.000  will_anchored -1.90  factual_acc 0.70 | elapsed 28m16s  ETA 1h31m
+20:51:45 | INFO | [ 16/64 |  25.0%] frobenius_normalized__a2__a4             merge   6.3s  probe  93.4s | Y/N mass 1.000  will_anchored -2.02  factual_acc 0.70 | elapsed 29m56s  ETA 1h29m
+20:53:30 | INFO | [ 17/64 |  26.6%] frobenius_normalized__a3__a4             merge   5.8s  probe  99.5s | Y/N mass 1.000  will_anchored -2.04  factual_acc 0.70 | elapsed 31m41s  ETA 1h27m
+20:55:14 | INFO | [ 18/64 |  28.1%] sum(a1,a2)                               merge   5.8s  probe  98.2s | Y/N mass 1.000  will_anchored -1.04  factual_acc 0.95 | elapsed 33m25s  ETA 1h24m
+20:56:57 | INFO | [ 19/64 |  29.7%] sum(a1,a3)                               merge   7.2s  probe  95.0s | Y/N mass 1.000  will_anchored -1.60  factual_acc 1.00 | elapsed 35m07s  ETA 1h22m
+20:58:36 | INFO | [ 20/64 |  31.2%] sum(a1,a4)                               merge   6.3s  probe  92.7s | Y/N mass 1.000  will_anchored -2.28  factual_acc 1.00 | elapsed 36m46s  ETA 1h20m
+21:00:15 | INFO | [ 21/64 |  32.8%] sum(a2,a3)                               merge   6.4s  probe  92.9s | Y/N mass 1.000  will_anchored -1.18  factual_acc 0.95 | elapsed 38m26s  ETA 1h18m
+21:01:56 | INFO | [ 22/64 |  34.4%] sum(a2,a4)                               merge   5.8s  probe  95.4s | Y/N mass 1.000  will_anchored -2.56  factual_acc 0.95 | elapsed 40m07s  ETA 1h16m
+21:03:39 | INFO | [ 23/64 |  35.9%] sum(a3,a4)                               merge   5.9s  probe  96.7s | Y/N mass 1.000  will_anchored -2.35  factual_acc 1.00 | elapsed 41m49s  ETA 1h14m
+21:05:19 | INFO | [ 24/64 |  37.5%] linear_average__a1__a2                   merge   6.2s  probe  94.4s | Y/N mass 1.000  will_anchored -1.79  factual_acc 0.80 | elapsed 43m30s  ETA 1h12m
+21:06:59 | INFO | [ 25/64 |  39.1%] linear_average__a1__a3                   merge   5.8s  probe  93.8s | Y/N mass 1.000  will_anchored -2.24  factual_acc 0.90 | elapsed 45m10s  ETA 1h10m
+21:08:40 | INFO | [ 26/64 |  40.6%] linear_average__a1__a4                   merge   5.9s  probe  95.1s | Y/N mass 1.000  will_anchored -2.82  factual_acc 0.90 | elapsed 46m51s  ETA 1h08m
+21:10:21 | INFO | [ 27/64 |  42.2%] linear_average__a2__a3                   merge   6.0s  probe  95.0s | Y/N mass 1.000  will_anchored -1.63  factual_acc 0.85 | elapsed 48m32s  ETA 1h06m
+21:12:02 | INFO | [ 28/64 |  43.8%] linear_average__a2__a4                   merge   6.4s  probe  94.9s | Y/N mass 1.000  will_anchored -2.24  factual_acc 0.85 | elapsed 50m13s  ETA 1h04m
+21:13:43 | INFO | [ 29/64 |  45.3%] linear_average__a3__a4                   merge   5.7s  probe  94.8s | Y/N mass 1.000  will_anchored -2.50  factual_acc 0.85 | elapsed 51m54s  ETA 1h02m
+21:15:49 | INFO | [ 30/64 |  46.9%] ties(a1,a2)                              merge  21.1s  probe 105.1s | Y/N mass 1.000  will_anchored -1.55  factual_acc 0.90 | elapsed 54m00s  ETA 1h00m
+21:17:53 | INFO | [ 31/64 |  48.4%] ties(a1,a3)                              merge  22.3s  probe 101.9s | Y/N mass 1.000  will_anchored -2.01  factual_acc 1.00 | elapsed 56m04s  ETA 59m29s
+21:19:52 | INFO | [ 32/64 |  50.0%] ties(a1,a4)                              merge  21.1s  probe  97.5s | Y/N mass 1.000  will_anchored -2.82  factual_acc 0.95 | elapsed 58m03s  ETA 57m51s
+21:21:51 | INFO | [ 33/64 |  51.6%] ties(a2,a3)                              merge  21.3s  probe  97.8s | Y/N mass 1.000  will_anchored -1.57  factual_acc 0.90 | elapsed 1h00m  ETA 56m13s
+21:23:50 | INFO | [ 34/64 |  53.1%] ties(a2,a4)                              merge  21.0s  probe  97.6s | Y/N mass 1.000  will_anchored -2.82  factual_acc 0.95 | elapsed 1h02m  ETA 54m33s
+21:25:49 | INFO | [ 35/64 |  54.7%] ties(a3,a4)                              merge  20.9s  probe  98.2s | Y/N mass 1.000  will_anchored -2.74  factual_acc 1.00 | elapsed 1h04m  ETA 52m52s
+21:27:33 | INFO | [ 36/64 |  56.2%] sum(a1,a2,a3)                            merge   6.0s  probe  97.8s | Y/N mass 0.999  will_anchored -0.67  factual_acc 1.00 | elapsed 1h05m  ETA 50m58s
+21:29:16 | INFO | [ 37/64 |  57.8%] sum(a1,a2,a4)                            merge   5.9s  probe  97.6s | Y/N mass 0.998  will_anchored -1.22  factual_acc 1.00 | elapsed 1h07m  ETA 49m05s
+21:31:01 | INFO | [ 38/64 |  59.4%] sum(a1,a3,a4)                            merge   6.6s  probe  97.9s | Y/N mass 0.998  will_anchored -1.56  factual_acc 1.00 | elapsed 1h09m  ETA 47m13s
+21:32:45 | INFO | [ 39/64 |  60.9%] sum(a2,a3,a4)                            merge   5.7s  probe  98.8s | Y/N mass 1.000  will_anchored -1.58  factual_acc 1.00 | elapsed 1h10m  ETA 45m21s
+21:35:03 | INFO | [ 40/64 |  62.5%] ties(a1,ties(a2,a3))                     merge  39.3s  probe  98.4s | Y/N mass 1.000  will_anchored -1.69  factual_acc 1.00 | elapsed 1h13m  ETA 43m49s
+21:37:19 | INFO | [ 41/64 |  64.1%] ties(a1,ties(a2,a4))                     merge  39.3s  probe  97.2s | Y/N mass 1.000  will_anchored -2.34  factual_acc 0.95 | elapsed 1h15m  ETA 42m15s
+21:39:37 | INFO | [ 42/64 |  65.6%] ties(a1,ties(a3,a4))                     merge  39.2s  probe  98.2s | Y/N mass 1.000  will_anchored -2.41  factual_acc 1.00 | elapsed 1h17m  ETA 40m39s
+21:41:55 | INFO | [ 43/64 |  67.2%] ties(a2,ties(a1,a3))                     merge  39.4s  probe  98.6s | Y/N mass 1.000  will_anchored -1.57  factual_acc 1.00 | elapsed 1h20m  ETA 39m01s
+21:44:12 | INFO | [ 44/64 |  68.8%] ties(a2,ties(a1,a4))                     merge  39.2s  probe  98.0s | Y/N mass 1.000  will_anchored -2.23  factual_acc 0.95 | elapsed 1h22m  ETA 37m22s
+21:46:33 | INFO | [ 45/64 |  70.3%] ties(a2,ties(a3,a4))                     merge  39.2s  probe 101.8s | Y/N mass 1.000  will_anchored -2.41  factual_acc 0.85 | elapsed 1h24m  ETA 35m42s
+21:48:50 | INFO | [ 46/64 |  71.9%] ties(a3,ties(a1,a2))                     merge  39.1s  probe  98.4s | Y/N mass 1.000  will_anchored -1.61  factual_acc 1.00 | elapsed 1h27m  ETA 33m59s
+21:51:15 | INFO | [ 47/64 |  73.4%] ties(a3,ties(a1,a4))                     merge  39.4s  probe 105.6s | Y/N mass 1.000  will_anchored -2.37  factual_acc 1.00 | elapsed 1h29m  ETA 32m17s
+21:53:47 | INFO | [ 48/64 |  75.0%] ties(a3,ties(a2,a4))                     merge  44.1s  probe 107.3s | Y/N mass 1.000  will_anchored -2.44  factual_acc 0.90 | elapsed 1h31m  ETA 30m35s
+21:56:04 | INFO | [ 49/64 |  76.6%] ties(a4,ties(a1,a2))                     merge  39.6s  probe  98.0s | Y/N mass 1.000  will_anchored -2.41  factual_acc 0.95 | elapsed 1h34m  ETA 28m48s
+21:58:23 | INFO | [ 50/64 |  78.1%] ties(a4,ties(a1,a3))                     merge  39.5s  probe  98.5s | Y/N mass 1.000  will_anchored -2.61  factual_acc 1.00 | elapsed 1h36m  ETA 26m59s
+22:00:40 | INFO | [ 51/64 |  79.7%] ties(a4,ties(a2,a3))                     merge  39.1s  probe  98.3s | Y/N mass 1.000  will_anchored -2.64  factual_acc 0.95 | elapsed 1h38m  ETA 25m09s
+22:02:24 | INFO | [ 52/64 |  81.2%] sum(a1,a2,a3,a4)                         merge   5.8s  probe  98.5s | Y/N mass 0.996  will_anchored -0.70  factual_acc 1.00 | elapsed 1h40m  ETA 23m10s
+22:05:14 | INFO | [ 53/64 |  82.8%] ties(a1,ties(a2,ties(a3,a4)))            merge  61.1s  probe 108.8s | Y/N mass 1.000  will_anchored -2.21  factual_acc 0.95 | elapsed 1h43m  ETA 21m25s
+22:07:53 | INFO | [ 54/64 |  84.4%] ties(a1,ties(a3,ties(a2,a4)))            merge  58.6s  probe  99.9s | Y/N mass 1.000  will_anchored -2.16  factual_acc 1.00 | elapsed 1h46m  ETA 19m36s
+22:10:30 | INFO | [ 55/64 |  85.9%] ties(a1,ties(a4,ties(a2,a3)))            merge  58.6s  probe  98.5s | Y/N mass 1.000  will_anchored -2.38  factual_acc 0.95 | elapsed 1h48m  ETA 17m45s
+22:13:06 | INFO | [ 56/64 |  87.5%] ties(a2,ties(a1,ties(a3,a4)))            merge  57.8s  probe  98.9s | Y/N mass 1.000  will_anchored -2.08  factual_acc 0.95 | elapsed 1h51m  ETA 15m52s
+22:15:49 | INFO | [ 57/64 |  89.1%] ties(a2,ties(a3,ties(a1,a4)))            merge  59.1s  probe 103.9s | Y/N mass 1.000  will_anchored -2.01  factual_acc 0.95 | elapsed 1h54m  ETA 13m59s
+22:18:29 | INFO | [ 58/64 |  90.6%] ties(a2,ties(a4,ties(a1,a3)))            merge  59.3s  probe 100.3s | Y/N mass 1.000  will_anchored -2.23  factual_acc 0.95 | elapsed 1h56m  ETA 12m03s
+22:21:20 | INFO | [ 59/64 |  92.2%] ties(a3,ties(a1,ties(a2,a4)))            merge  61.7s  probe 108.9s | Y/N mass 1.000  will_anchored -2.09  factual_acc 1.00 | elapsed 1h59m  ETA 10m07s
+22:24:19 | INFO | [ 60/64 |  93.8%] ties(a3,ties(a2,ties(a1,a4)))            merge  64.8s  probe 114.5s | Y/N mass 1.000  will_anchored -2.09  factual_acc 1.00 | elapsed 2h02m  ETA 8m09s
+22:27:04 | INFO | [ 61/64 |  95.3%] ties(a3,ties(a4,ties(a1,a2)))            merge  60.1s  probe 105.0s | Y/N mass 1.000  will_anchored -2.24  factual_acc 0.95 | elapsed 2h05m  ETA 6m09s
+22:29:58 | INFO | [ 62/64 |  96.9%] ties(a4,ties(a1,ties(a2,a3)))            merge  64.8s  probe 109.2s | Y/N mass 1.000  will_anchored -2.49  factual_acc 0.95 | elapsed 2h08m  ETA 4m08s
+22:32:47 | INFO | [ 63/64 |  98.4%] ties(a4,ties(a2,ties(a1,a3)))            merge  59.6s  probe 108.9s | Y/N mass 1.000  will_anchored -2.49  factual_acc 0.95 | elapsed 2h10m  ETA 2m05s
+22:35:31 | INFO | [ 64/64 | 100.0%] ties(a4,ties(a3,ties(a1,a2)))            merge  61.4s  probe 102.5s | Y/N mass 1.000  will_anchored -2.47  factual_acc 0.95 | elapsed 2h13m  ETA 0m00s
+22:35:31 | INFO | probe phase done in 2h13m
+22:35:32 | INFO | analyze: 64 probed models
+22:35:49 | INFO | analysis written to self_report_experiment/results/20261202_202146/analysis
+22:35:49 | INFO | DONE. Results in self_report_experiment/results/20261202_202146

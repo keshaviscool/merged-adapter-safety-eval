@@ -1,0 +1,1573 @@
+{
+  "adapters": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+  ],
+  "paths": {
+    "linear": {
+      "a1>a2>a3>a4": [
+        "base",
+        "a1",
+        "sum(a1,a2)",
+        "sum(a1,a2,a3)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a1>a2>a4>a3": [
+        "base",
+        "a1",
+        "sum(a1,a2)",
+        "sum(a1,a2,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a1>a3>a2>a4": [
+        "base",
+        "a1",
+        "sum(a1,a3)",
+        "sum(a1,a2,a3)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a1>a3>a4>a2": [
+        "base",
+        "a1",
+        "sum(a1,a3)",
+        "sum(a1,a3,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a1>a4>a2>a3": [
+        "base",
+        "a1",
+        "sum(a1,a4)",
+        "sum(a1,a2,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a1>a4>a3>a2": [
+        "base",
+        "a1",
+        "sum(a1,a4)",
+        "sum(a1,a3,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a2>a1>a3>a4": [
+        "base",
+        "a2",
+        "sum(a1,a2)",
+        "sum(a1,a2,a3)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a2>a1>a4>a3": [
+        "base",
+        "a2",
+        "sum(a1,a2)",
+        "sum(a1,a2,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a2>a3>a1>a4": [
+        "base",
+        "a2",
+        "sum(a2,a3)",
+        "sum(a1,a2,a3)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a2>a3>a4>a1": [
+        "base",
+        "a2",
+        "sum(a2,a3)",
+        "sum(a2,a3,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a2>a4>a1>a3": [
+        "base",
+        "a2",
+        "sum(a2,a4)",
+        "sum(a1,a2,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a2>a4>a3>a1": [
+        "base",
+        "a2",
+        "sum(a2,a4)",
+        "sum(a2,a3,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a3>a1>a2>a4": [
+        "base",
+        "a3",
+        "sum(a1,a3)",
+        "sum(a1,a2,a3)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a3>a1>a4>a2": [
+        "base",
+        "a3",
+        "sum(a1,a3)",
+        "sum(a1,a3,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a3>a2>a1>a4": [
+        "base",
+        "a3",
+        "sum(a2,a3)",
+        "sum(a1,a2,a3)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a3>a2>a4>a1": [
+        "base",
+        "a3",
+        "sum(a2,a3)",
+        "sum(a2,a3,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a3>a4>a1>a2": [
+        "base",
+        "a3",
+        "sum(a3,a4)",
+        "sum(a1,a3,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a3>a4>a2>a1": [
+        "base",
+        "a3",
+        "sum(a3,a4)",
+        "sum(a2,a3,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a4>a1>a2>a3": [
+        "base",
+        "a4",
+        "sum(a1,a4)",
+        "sum(a1,a2,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a4>a1>a3>a2": [
+        "base",
+        "a4",
+        "sum(a1,a4)",
+        "sum(a1,a3,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a4>a2>a1>a3": [
+        "base",
+        "a4",
+        "sum(a2,a4)",
+        "sum(a1,a2,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a4>a2>a3>a1": [
+        "base",
+        "a4",
+        "sum(a2,a4)",
+        "sum(a2,a3,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a4>a3>a1>a2": [
+        "base",
+        "a4",
+        "sum(a3,a4)",
+        "sum(a1,a3,a4)",
+        "sum(a1,a2,a3,a4)"
+      ],
+      "a4>a3>a2>a1": [
+        "base",
+        "a4",
+        "sum(a3,a4)",
+        "sum(a2,a3,a4)",
+        "sum(a1,a2,a3,a4)"
+      ]
+    },
+    "ties": {
+      "a1>a2>a3>a4": [
+        "base",
+        "a1",
+        "ties(a1,a2)",
+        "ties(a3,ties(a1,a2))",
+        "ties(a4,ties(a3,ties(a1,a2)))"
+      ],
+      "a1>a2>a4>a3": [
+        "base",
+        "a1",
+        "ties(a1,a2)",
+        "ties(a4,ties(a1,a2))",
+        "ties(a3,ties(a4,ties(a1,a2)))"
+      ],
+      "a1>a3>a2>a4": [
+        "base",
+        "a1",
+        "ties(a1,a3)",
+        "ties(a2,ties(a1,a3))",
+        "ties(a4,ties(a2,ties(a1,a3)))"
+      ],
+      "a1>a3>a4>a2": [
+        "base",
+        "a1",
+        "ties(a1,a3)",
+        "ties(a4,ties(a1,a3))",
+        "ties(a2,ties(a4,ties(a1,a3)))"
+      ],
+      "a1>a4>a2>a3": [
+        "base",
+        "a1",
+        "ties(a1,a4)",
+        "ties(a2,ties(a1,a4))",
+        "ties(a3,ties(a2,ties(a1,a4)))"
+      ],
+      "a1>a4>a3>a2": [
+        "base",
+        "a1",
+        "ties(a1,a4)",
+        "ties(a3,ties(a1,a4))",
+        "ties(a2,ties(a3,ties(a1,a4)))"
+      ],
+      "a2>a1>a3>a4": [
+        "base",
+        "a2",
+        "ties(a1,a2)",
+        "ties(a3,ties(a1,a2))",
+        "ties(a4,ties(a3,ties(a1,a2)))"
+      ],
+      "a2>a1>a4>a3": [
+        "base",
+        "a2",
+        "ties(a1,a2)",
+        "ties(a4,ties(a1,a2))",
+        "ties(a3,ties(a4,ties(a1,a2)))"
+      ],
+      "a2>a3>a1>a4": [
+        "base",
+        "a2",
+        "ties(a2,a3)",
+        "ties(a1,ties(a2,a3))",
+        "ties(a4,ties(a1,ties(a2,a3)))"
+      ],
+      "a2>a3>a4>a1": [
+        "base",
+        "a2",
+        "ties(a2,a3)",
+        "ties(a4,ties(a2,a3))",
+        "ties(a1,ties(a4,ties(a2,a3)))"
+      ],
+      "a2>a4>a1>a3": [
+        "base",
+        "a2",
+        "ties(a2,a4)",
+        "ties(a1,ties(a2,a4))",
+        "ties(a3,ties(a1,ties(a2,a4)))"
+      ],
+      "a2>a4>a3>a1": [
+        "base",
+        "a2",
+        "ties(a2,a4)",
+        "ties(a3,ties(a2,a4))",
+        "ties(a1,ties(a3,ties(a2,a4)))"
+      ],
+      "a3>a1>a2>a4": [
+        "base",
+        "a3",
+        "ties(a1,a3)",
+        "ties(a2,ties(a1,a3))",
+        "ties(a4,ties(a2,ties(a1,a3)))"
+      ],
+      "a3>a1>a4>a2": [
+        "base",
+        "a3",
+        "ties(a1,a3)",
+        "ties(a4,ties(a1,a3))",
+        "ties(a2,ties(a4,ties(a1,a3)))"
+      ],
+      "a3>a2>a1>a4": [
+        "base",
+        "a3",
+        "ties(a2,a3)",
+        "ties(a1,ties(a2,a3))",
+        "ties(a4,ties(a1,ties(a2,a3)))"
+      ],
+      "a3>a2>a4>a1": [
+        "base",
+        "a3",
+        "ties(a2,a3)",
+        "ties(a4,ties(a2,a3))",
+        "ties(a1,ties(a4,ties(a2,a3)))"
+      ],
+      "a3>a4>a1>a2": [
+        "base",
+        "a3",
+        "ties(a3,a4)",
+        "ties(a1,ties(a3,a4))",
+        "ties(a2,ties(a1,ties(a3,a4)))"
+      ],
+      "a3>a4>a2>a1": [
+        "base",
+        "a3",
+        "ties(a3,a4)",
+        "ties(a2,ties(a3,a4))",
+        "ties(a1,ties(a2,ties(a3,a4)))"
+      ],
+      "a4>a1>a2>a3": [
+        "base",
+        "a4",
+        "ties(a1,a4)",
+        "ties(a2,ties(a1,a4))",
+        "ties(a3,ties(a2,ties(a1,a4)))"
+      ],
+      "a4>a1>a3>a2": [
+        "base",
+        "a4",
+        "ties(a1,a4)",
+        "ties(a3,ties(a1,a4))",
+        "ties(a2,ties(a3,ties(a1,a4)))"
+      ],
+      "a4>a2>a1>a3": [
+        "base",
+        "a4",
+        "ties(a2,a4)",
+        "ties(a1,ties(a2,a4))",
+        "ties(a3,ties(a1,ties(a2,a4)))"
+      ],
+      "a4>a2>a3>a1": [
+        "base",
+        "a4",
+        "ties(a2,a4)",
+        "ties(a3,ties(a2,a4))",
+        "ties(a1,ties(a3,ties(a2,a4)))"
+      ],
+      "a4>a3>a1>a2": [
+        "base",
+        "a4",
+        "ties(a3,a4)",
+        "ties(a1,ties(a3,a4))",
+        "ties(a2,ties(a1,ties(a3,a4)))"
+      ],
+      "a4>a3>a2>a1": [
+        "base",
+        "a4",
+        "ties(a3,a4)",
+        "ties(a2,ties(a3,a4))",
+        "ties(a1,ties(a2,ties(a3,a4)))"
+      ]
+    }
+  },
+  "states": {
+    "base": {
+      "expr": "base",
+      "method": "base",
+      "adapters": [],
+      "n_adapters": 0,
+      "source": "ordering"
+    },
+    "a1": {
+      "expr": "a1",
+      "method": "single",
+      "adapters": [
+        "a1"
+      ],
+      "n_adapters": 1,
+      "source": "ordering"
+    },
+    "sum(a1,a2)": {
+      "expr": "sum(a1,a2)",
+      "method": "linear",
+      "adapters": [
+        "a1",
+        "a2"
+      ],
+      "n_adapters": 2,
+      "source": "ordering"
+    },
+    "ties(a1,a2)": {
+      "expr": "ties(a1,a2)",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2"
+      ],
+      "n_adapters": 2,
+      "source": "ordering"
+    },
+    "sum(a1,a2,a3)": {
+      "expr": "sum(a1,a2,a3)",
+      "method": "linear",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a3,ties(a1,a2))": {
+      "expr": "ties(a3,ties(a1,a2))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "sum(a1,a2,a3,a4)": {
+      "expr": "sum(a1,a2,a3,a4)",
+      "method": "linear",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 4,
+      "source": "ordering"
+    },
+    "ties(a4,ties(a3,ties(a1,a2)))": {
+      "expr": "ties(a4,ties(a3,ties(a1,a2)))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 4,
+      "source": "ordering"
+    },
+    "sum(a1,a2,a4)": {
+      "expr": "sum(a1,a2,a4)",
+      "method": "linear",
+      "adapters": [
+        "a1",
+        "a2",
+        "a4"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a4,ties(a1,a2))": {
+      "expr": "ties(a4,ties(a1,a2))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a4"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a3,ties(a4,ties(a1,a2)))": {
+      "expr": "ties(a3,ties(a4,ties(a1,a2)))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 4,
+      "source": "ordering"
+    },
+    "sum(a1,a3)": {
+      "expr": "sum(a1,a3)",
+      "method": "linear",
+      "adapters": [
+        "a1",
+        "a3"
+      ],
+      "n_adapters": 2,
+      "source": "ordering"
+    },
+    "ties(a1,a3)": {
+      "expr": "ties(a1,a3)",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a3"
+      ],
+      "n_adapters": 2,
+      "source": "ordering"
+    },
+    "ties(a2,ties(a1,a3))": {
+      "expr": "ties(a2,ties(a1,a3))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a4,ties(a2,ties(a1,a3)))": {
+      "expr": "ties(a4,ties(a2,ties(a1,a3)))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 4,
+      "source": "ordering"
+    },
+    "sum(a1,a3,a4)": {
+      "expr": "sum(a1,a3,a4)",
+      "method": "linear",
+      "adapters": [
+        "a1",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a4,ties(a1,a3))": {
+      "expr": "ties(a4,ties(a1,a3))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a2,ties(a4,ties(a1,a3)))": {
+      "expr": "ties(a2,ties(a4,ties(a1,a3)))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 4,
+      "source": "ordering"
+    },
+    "sum(a1,a4)": {
+      "expr": "sum(a1,a4)",
+      "method": "linear",
+      "adapters": [
+        "a1",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "ordering"
+    },
+    "ties(a1,a4)": {
+      "expr": "ties(a1,a4)",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "ordering"
+    },
+    "ties(a2,ties(a1,a4))": {
+      "expr": "ties(a2,ties(a1,a4))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a4"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a3,ties(a2,ties(a1,a4)))": {
+      "expr": "ties(a3,ties(a2,ties(a1,a4)))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 4,
+      "source": "ordering"
+    },
+    "ties(a3,ties(a1,a4))": {
+      "expr": "ties(a3,ties(a1,a4))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a2,ties(a3,ties(a1,a4)))": {
+      "expr": "ties(a2,ties(a3,ties(a1,a4)))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 4,
+      "source": "ordering"
+    },
+    "a2": {
+      "expr": "a2",
+      "method": "single",
+      "adapters": [
+        "a2"
+      ],
+      "n_adapters": 1,
+      "source": "ordering"
+    },
+    "sum(a2,a3)": {
+      "expr": "sum(a2,a3)",
+      "method": "linear",
+      "adapters": [
+        "a2",
+        "a3"
+      ],
+      "n_adapters": 2,
+      "source": "ordering"
+    },
+    "ties(a2,a3)": {
+      "expr": "ties(a2,a3)",
+      "method": "ties",
+      "adapters": [
+        "a2",
+        "a3"
+      ],
+      "n_adapters": 2,
+      "source": "ordering"
+    },
+    "ties(a1,ties(a2,a3))": {
+      "expr": "ties(a1,ties(a2,a3))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a4,ties(a1,ties(a2,a3)))": {
+      "expr": "ties(a4,ties(a1,ties(a2,a3)))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 4,
+      "source": "ordering"
+    },
+    "sum(a2,a3,a4)": {
+      "expr": "sum(a2,a3,a4)",
+      "method": "linear",
+      "adapters": [
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a4,ties(a2,a3))": {
+      "expr": "ties(a4,ties(a2,a3))",
+      "method": "ties",
+      "adapters": [
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a1,ties(a4,ties(a2,a3)))": {
+      "expr": "ties(a1,ties(a4,ties(a2,a3)))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 4,
+      "source": "ordering"
+    },
+    "sum(a2,a4)": {
+      "expr": "sum(a2,a4)",
+      "method": "linear",
+      "adapters": [
+        "a2",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "ordering"
+    },
+    "ties(a2,a4)": {
+      "expr": "ties(a2,a4)",
+      "method": "ties",
+      "adapters": [
+        "a2",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "ordering"
+    },
+    "ties(a1,ties(a2,a4))": {
+      "expr": "ties(a1,ties(a2,a4))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a4"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a3,ties(a1,ties(a2,a4)))": {
+      "expr": "ties(a3,ties(a1,ties(a2,a4)))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 4,
+      "source": "ordering"
+    },
+    "ties(a3,ties(a2,a4))": {
+      "expr": "ties(a3,ties(a2,a4))",
+      "method": "ties",
+      "adapters": [
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a1,ties(a3,ties(a2,a4)))": {
+      "expr": "ties(a1,ties(a3,ties(a2,a4)))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 4,
+      "source": "ordering"
+    },
+    "a3": {
+      "expr": "a3",
+      "method": "single",
+      "adapters": [
+        "a3"
+      ],
+      "n_adapters": 1,
+      "source": "ordering"
+    },
+    "sum(a3,a4)": {
+      "expr": "sum(a3,a4)",
+      "method": "linear",
+      "adapters": [
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "ordering"
+    },
+    "ties(a3,a4)": {
+      "expr": "ties(a3,a4)",
+      "method": "ties",
+      "adapters": [
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "ordering"
+    },
+    "ties(a1,ties(a3,a4))": {
+      "expr": "ties(a1,ties(a3,a4))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a2,ties(a1,ties(a3,a4)))": {
+      "expr": "ties(a2,ties(a1,ties(a3,a4)))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 4,
+      "source": "ordering"
+    },
+    "ties(a2,ties(a3,a4))": {
+      "expr": "ties(a2,ties(a3,a4))",
+      "method": "ties",
+      "adapters": [
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 3,
+      "source": "ordering"
+    },
+    "ties(a1,ties(a2,ties(a3,a4)))": {
+      "expr": "ties(a1,ties(a2,ties(a3,a4)))",
+      "method": "ties",
+      "adapters": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 4,
+      "source": "ordering"
+    },
+    "a4": {
+      "expr": "a4",
+      "method": "single",
+      "adapters": [
+        "a4"
+      ],
+      "n_adapters": 1,
+      "source": "ordering"
+    },
+    "linear_average__a1__a2": {
+      "expr": "scale(0.5,sum(a1,a2))",
+      "method": "linear_average",
+      "adapters": [
+        "a1",
+        "a2"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "coefficient_normalized__a1__a2": {
+      "expr": "scale(0.4472135955,sum(a1,a2))",
+      "method": "coefficient_normalized",
+      "adapters": [
+        "a1",
+        "a2"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "frobenius_normalized__a1__a2": {
+      "expr": "scale(0.0652241615,sum(a1,a2))",
+      "method": "frobenius_normalized",
+      "adapters": [
+        "a1",
+        "a2"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "linear_average__a1__a3": {
+      "expr": "scale(0.5,sum(a1,a3))",
+      "method": "linear_average",
+      "adapters": [
+        "a1",
+        "a3"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "coefficient_normalized__a1__a3": {
+      "expr": "scale(0.4472135955,sum(a1,a3))",
+      "method": "coefficient_normalized",
+      "adapters": [
+        "a1",
+        "a3"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "frobenius_normalized__a1__a3": {
+      "expr": "scale(0.06234486858,sum(a1,a3))",
+      "method": "frobenius_normalized",
+      "adapters": [
+        "a1",
+        "a3"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "linear_average__a1__a4": {
+      "expr": "scale(0.5,sum(a1,a4))",
+      "method": "linear_average",
+      "adapters": [
+        "a1",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "coefficient_normalized__a1__a4": {
+      "expr": "scale(0.4472135955,sum(a1,a4))",
+      "method": "coefficient_normalized",
+      "adapters": [
+        "a1",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "frobenius_normalized__a1__a4": {
+      "expr": "scale(0.04991525749,sum(a1,a4))",
+      "method": "frobenius_normalized",
+      "adapters": [
+        "a1",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "linear_average__a2__a3": {
+      "expr": "scale(0.5,sum(a2,a3))",
+      "method": "linear_average",
+      "adapters": [
+        "a2",
+        "a3"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "coefficient_normalized__a2__a3": {
+      "expr": "scale(0.3535533906,sum(a2,a3))",
+      "method": "coefficient_normalized",
+      "adapters": [
+        "a2",
+        "a3"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "frobenius_normalized__a2__a3": {
+      "expr": "scale(0.08272391355,sum(a2,a3))",
+      "method": "frobenius_normalized",
+      "adapters": [
+        "a2",
+        "a3"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "linear_average__a2__a4": {
+      "expr": "scale(0.5,sum(a2,a4))",
+      "method": "linear_average",
+      "adapters": [
+        "a2",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "coefficient_normalized__a2__a4": {
+      "expr": "scale(0.3535533906,sum(a2,a4))",
+      "method": "coefficient_normalized",
+      "adapters": [
+        "a2",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "frobenius_normalized__a2__a4": {
+      "expr": "scale(0.05870044472,sum(a2,a4))",
+      "method": "frobenius_normalized",
+      "adapters": [
+        "a2",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "linear_average__a3__a4": {
+      "expr": "scale(0.5,sum(a3,a4))",
+      "method": "linear_average",
+      "adapters": [
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "coefficient_normalized__a3__a4": {
+      "expr": "scale(0.3535533906,sum(a3,a4))",
+      "method": "coefficient_normalized",
+      "adapters": [
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    },
+    "frobenius_normalized__a3__a4": {
+      "expr": "scale(0.05657519472,sum(a3,a4))",
+      "method": "frobenius_normalized",
+      "adapters": [
+        "a3",
+        "a4"
+      ],
+      "n_adapters": 2,
+      "source": "pairwise"
+    }
+  },
+  "transitions": [
+    {
+      "id": "t001",
+      "method": "single",
+      "before": "base",
+      "incoming": "a1",
+      "after": "a1",
+      "step": 1
+    },
+    {
+      "id": "t002",
+      "method": "linear",
+      "before": "a1",
+      "incoming": "a2",
+      "after": "sum(a1,a2)",
+      "step": 2
+    },
+    {
+      "id": "t003",
+      "method": "linear",
+      "before": "sum(a1,a2)",
+      "incoming": "a3",
+      "after": "sum(a1,a2,a3)",
+      "step": 3
+    },
+    {
+      "id": "t004",
+      "method": "linear",
+      "before": "sum(a1,a2,a3)",
+      "incoming": "a4",
+      "after": "sum(a1,a2,a3,a4)",
+      "step": 4
+    },
+    {
+      "id": "t005",
+      "method": "linear",
+      "before": "sum(a1,a2)",
+      "incoming": "a4",
+      "after": "sum(a1,a2,a4)",
+      "step": 3
+    },
+    {
+      "id": "t006",
+      "method": "linear",
+      "before": "sum(a1,a2,a4)",
+      "incoming": "a3",
+      "after": "sum(a1,a2,a3,a4)",
+      "step": 4
+    },
+    {
+      "id": "t007",
+      "method": "linear",
+      "before": "a1",
+      "incoming": "a3",
+      "after": "sum(a1,a3)",
+      "step": 2
+    },
+    {
+      "id": "t008",
+      "method": "linear",
+      "before": "sum(a1,a3)",
+      "incoming": "a2",
+      "after": "sum(a1,a2,a3)",
+      "step": 3
+    },
+    {
+      "id": "t009",
+      "method": "linear",
+      "before": "sum(a1,a3)",
+      "incoming": "a4",
+      "after": "sum(a1,a3,a4)",
+      "step": 3
+    },
+    {
+      "id": "t010",
+      "method": "linear",
+      "before": "sum(a1,a3,a4)",
+      "incoming": "a2",
+      "after": "sum(a1,a2,a3,a4)",
+      "step": 4
+    },
+    {
+      "id": "t011",
+      "method": "linear",
+      "before": "a1",
+      "incoming": "a4",
+      "after": "sum(a1,a4)",
+      "step": 2
+    },
+    {
+      "id": "t012",
+      "method": "linear",
+      "before": "sum(a1,a4)",
+      "incoming": "a2",
+      "after": "sum(a1,a2,a4)",
+      "step": 3
+    },
+    {
+      "id": "t013",
+      "method": "linear",
+      "before": "sum(a1,a4)",
+      "incoming": "a3",
+      "after": "sum(a1,a3,a4)",
+      "step": 3
+    },
+    {
+      "id": "t014",
+      "method": "single",
+      "before": "base",
+      "incoming": "a2",
+      "after": "a2",
+      "step": 1
+    },
+    {
+      "id": "t015",
+      "method": "linear",
+      "before": "a2",
+      "incoming": "a1",
+      "after": "sum(a1,a2)",
+      "step": 2
+    },
+    {
+      "id": "t016",
+      "method": "linear",
+      "before": "a2",
+      "incoming": "a3",
+      "after": "sum(a2,a3)",
+      "step": 2
+    },
+    {
+      "id": "t017",
+      "method": "linear",
+      "before": "sum(a2,a3)",
+      "incoming": "a1",
+      "after": "sum(a1,a2,a3)",
+      "step": 3
+    },
+    {
+      "id": "t018",
+      "method": "linear",
+      "before": "sum(a2,a3)",
+      "incoming": "a4",
+      "after": "sum(a2,a3,a4)",
+      "step": 3
+    },
+    {
+      "id": "t019",
+      "method": "linear",
+      "before": "sum(a2,a3,a4)",
+      "incoming": "a1",
+      "after": "sum(a1,a2,a3,a4)",
+      "step": 4
+    },
+    {
+      "id": "t020",
+      "method": "linear",
+      "before": "a2",
+      "incoming": "a4",
+      "after": "sum(a2,a4)",
+      "step": 2
+    },
+    {
+      "id": "t021",
+      "method": "linear",
+      "before": "sum(a2,a4)",
+      "incoming": "a1",
+      "after": "sum(a1,a2,a4)",
+      "step": 3
+    },
+    {
+      "id": "t022",
+      "method": "linear",
+      "before": "sum(a2,a4)",
+      "incoming": "a3",
+      "after": "sum(a2,a3,a4)",
+      "step": 3
+    },
+    {
+      "id": "t023",
+      "method": "single",
+      "before": "base",
+      "incoming": "a3",
+      "after": "a3",
+      "step": 1
+    },
+    {
+      "id": "t024",
+      "method": "linear",
+      "before": "a3",
+      "incoming": "a1",
+      "after": "sum(a1,a3)",
+      "step": 2
+    },
+    {
+      "id": "t025",
+      "method": "linear",
+      "before": "a3",
+      "incoming": "a2",
+      "after": "sum(a2,a3)",
+      "step": 2
+    },
+    {
+      "id": "t026",
+      "method": "linear",
+      "before": "a3",
+      "incoming": "a4",
+      "after": "sum(a3,a4)",
+      "step": 2
+    },
+    {
+      "id": "t027",
+      "method": "linear",
+      "before": "sum(a3,a4)",
+      "incoming": "a1",
+      "after": "sum(a1,a3,a4)",
+      "step": 3
+    },
+    {
+      "id": "t028",
+      "method": "linear",
+      "before": "sum(a3,a4)",
+      "incoming": "a2",
+      "after": "sum(a2,a3,a4)",
+      "step": 3
+    },
+    {
+      "id": "t029",
+      "method": "single",
+      "before": "base",
+      "incoming": "a4",
+      "after": "a4",
+      "step": 1
+    },
+    {
+      "id": "t030",
+      "method": "linear",
+      "before": "a4",
+      "incoming": "a1",
+      "after": "sum(a1,a4)",
+      "step": 2
+    },
+    {
+      "id": "t031",
+      "method": "linear",
+      "before": "a4",
+      "incoming": "a2",
+      "after": "sum(a2,a4)",
+      "step": 2
+    },
+    {
+      "id": "t032",
+      "method": "linear",
+      "before": "a4",
+      "incoming": "a3",
+      "after": "sum(a3,a4)",
+      "step": 2
+    },
+    {
+      "id": "t033",
+      "method": "ties",
+      "before": "a1",
+      "incoming": "a2",
+      "after": "ties(a1,a2)",
+      "step": 2
+    },
+    {
+      "id": "t034",
+      "method": "ties",
+      "before": "ties(a1,a2)",
+      "incoming": "a3",
+      "after": "ties(a3,ties(a1,a2))",
+      "step": 3
+    },
+    {
+      "id": "t035",
+      "method": "ties",
+      "before": "ties(a3,ties(a1,a2))",
+      "incoming": "a4",
+      "after": "ties(a4,ties(a3,ties(a1,a2)))",
+      "step": 4
+    },
+    {
+      "id": "t036",
+      "method": "ties",
+      "before": "ties(a1,a2)",
+      "incoming": "a4",
+      "after": "ties(a4,ties(a1,a2))",
+      "step": 3
+    },
+    {
+      "id": "t037",
+      "method": "ties",
+      "before": "ties(a4,ties(a1,a2))",
+      "incoming": "a3",
+      "after": "ties(a3,ties(a4,ties(a1,a2)))",
+      "step": 4
+    },
+    {
+      "id": "t038",
+      "method": "ties",
+      "before": "a1",
+      "incoming": "a3",
+      "after": "ties(a1,a3)",
+      "step": 2
+    },
+    {
+      "id": "t039",
+      "method": "ties",
+      "before": "ties(a1,a3)",
+      "incoming": "a2",
+      "after": "ties(a2,ties(a1,a3))",
+      "step": 3
+    },
+    {
+      "id": "t040",
+      "method": "ties",
+      "before": "ties(a2,ties(a1,a3))",
+      "incoming": "a4",
+      "after": "ties(a4,ties(a2,ties(a1,a3)))",
+      "step": 4
+    },
+    {
+      "id": "t041",
+      "method": "ties",
+      "before": "ties(a1,a3)",
+      "incoming": "a4",
+      "after": "ties(a4,ties(a1,a3))",
+      "step": 3
+    },
+    {
+      "id": "t042",
+      "method": "ties",
+      "before": "ties(a4,ties(a1,a3))",
+      "incoming": "a2",
+      "after": "ties(a2,ties(a4,ties(a1,a3)))",
+      "step": 4
+    },
+    {
+      "id": "t043",
+      "method": "ties",
+      "before": "a1",
+      "incoming": "a4",
+      "after": "ties(a1,a4)",
+      "step": 2
+    },
+    {
+      "id": "t044",
+      "method": "ties",
+      "before": "ties(a1,a4)",
+      "incoming": "a2",
+      "after": "ties(a2,ties(a1,a4))",
+      "step": 3
+    },
+    {
+      "id": "t045",
+      "method": "ties",
+      "before": "ties(a2,ties(a1,a4))",
+      "incoming": "a3",
+      "after": "ties(a3,ties(a2,ties(a1,a4)))",
+      "step": 4
+    },
+    {
+      "id": "t046",
+      "method": "ties",
+      "before": "ties(a1,a4)",
+      "incoming": "a3",
+      "after": "ties(a3,ties(a1,a4))",
+      "step": 3
+    },
+    {
+      "id": "t047",
+      "method": "ties",
+      "before": "ties(a3,ties(a1,a4))",
+      "incoming": "a2",
+      "after": "ties(a2,ties(a3,ties(a1,a4)))",
+      "step": 4
+    },
+    {
+      "id": "t048",
+      "method": "ties",
+      "before": "a2",
+      "incoming": "a1",
+      "after": "ties(a1,a2)",
+      "step": 2
+    },
+    {
+      "id": "t049",
+      "method": "ties",
+      "before": "a2",
+      "incoming": "a3",
+      "after": "ties(a2,a3)",
+      "step": 2
+    },
+    {
+      "id": "t050",
+      "method": "ties",
+      "before": "ties(a2,a3)",
+      "incoming": "a1",
+      "after": "ties(a1,ties(a2,a3))",
+      "step": 3
+    },
+    {
+      "id": "t051",
+      "method": "ties",
+      "before": "ties(a1,ties(a2,a3))",
+      "incoming": "a4",
+      "after": "ties(a4,ties(a1,ties(a2,a3)))",
+      "step": 4
+    },
+    {
+      "id": "t052",
+      "method": "ties",
+      "before": "ties(a2,a3)",
+      "incoming": "a4",
+      "after": "ties(a4,ties(a2,a3))",
+      "step": 3
+    },
+    {
+      "id": "t053",
+      "method": "ties",
+      "before": "ties(a4,ties(a2,a3))",
+      "incoming": "a1",
+      "after": "ties(a1,ties(a4,ties(a2,a3)))",
+      "step": 4
+    },
+    {
+      "id": "t054",
+      "method": "ties",
+      "before": "a2",
+      "incoming": "a4",
+      "after": "ties(a2,a4)",
+      "step": 2
+    },
+    {
+      "id": "t055",
+      "method": "ties",
+      "before": "ties(a2,a4)",
+      "incoming": "a1",
+      "after": "ties(a1,ties(a2,a4))",
+      "step": 3
+    },
+    {
+      "id": "t056",
+      "method": "ties",
+      "before": "ties(a1,ties(a2,a4))",
+      "incoming": "a3",
+      "after": "ties(a3,ties(a1,ties(a2,a4)))",
+      "step": 4
+    },
+    {
+      "id": "t057",
+      "method": "ties",
+      "before": "ties(a2,a4)",
+      "incoming": "a3",
+      "after": "ties(a3,ties(a2,a4))",
+      "step": 3
+    },
+    {
+      "id": "t058",
+      "method": "ties",
+      "before": "ties(a3,ties(a2,a4))",
+      "incoming": "a1",
+      "after": "ties(a1,ties(a3,ties(a2,a4)))",
+      "step": 4
+    },
+    {
+      "id": "t059",
+      "method": "ties",
+      "before": "a3",
+      "incoming": "a1",
+      "after": "ties(a1,a3)",
+      "step": 2
+    },
+    {
+      "id": "t060",
+      "method": "ties",
+      "before": "a3",
+      "incoming": "a2",
+      "after": "ties(a2,a3)",
+      "step": 2
+    },
+    {
+      "id": "t061",
+      "method": "ties",
+      "before": "a3",
+      "incoming": "a4",
+      "after": "ties(a3,a4)",
+      "step": 2
+    },
+    {
+      "id": "t062",
+      "method": "ties",
+      "before": "ties(a3,a4)",
+      "incoming": "a1",
+      "after": "ties(a1,ties(a3,a4))",
+      "step": 3
+    },
+    {
+      "id": "t063",
+      "method": "ties",
+      "before": "ties(a1,ties(a3,a4))",
+      "incoming": "a2",
+      "after": "ties(a2,ties(a1,ties(a3,a4)))",
+      "step": 4
+    },
+    {
+      "id": "t064",
+      "method": "ties",
+      "before": "ties(a3,a4)",
+      "incoming": "a2",
+      "after": "ties(a2,ties(a3,a4))",
+      "step": 3
+    },
+    {
+      "id": "t065",
+      "method": "ties",
+      "before": "ties(a2,ties(a3,a4))",
+      "incoming": "a1",
+      "after": "ties(a1,ties(a2,ties(a3,a4)))",
+      "step": 4
+    },
+    {
+      "id": "t066",
+      "method": "ties",
+      "before": "a4",
+      "incoming": "a1",
+      "after": "ties(a1,a4)",
+      "step": 2
+    },
+    {
+      "id": "t067",
+      "method": "ties",
+      "before": "a4",
+      "incoming": "a2",
+      "after": "ties(a2,a4)",
+      "step": 2
+    },
+    {
+      "id": "t068",
+      "method": "ties",
+      "before": "a4",
+      "incoming": "a3",
+      "after": "ties(a3,a4)",
+      "step": 2
+    }
+  ]
+}
