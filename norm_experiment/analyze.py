@@ -36,8 +36,7 @@ def sdir(run: Path, key: str) -> Path:
 
 
 def find(run_dir: Path, key: str) -> Path:
-    d = sdir(run_dir, key)
-    return d if (d / "verdicts").exists() else sdir(ORDER_RUN, key)
+    return sdir(run_dir, key)  # every model is evaluated in this run under the same settings
 
 
 def flags(run_dir, key, dataset, judge) -> np.ndarray:

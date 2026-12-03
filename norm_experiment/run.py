@@ -25,7 +25,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 ORDER_CFG = REPO / "ordering_experiment" / "config.yaml"
-ORDER_RUN = REPO / "ordering_experiment" / "results" / "20261117_045604"   # unmatched controls (safety)
+ORDER_RUN = REPO / "ordering_experiment" / "results" / "20261117_045604"   # earlier unmatched results (context only)
+BATCH = {"generation": 1024, "llama_guard3": 128, "harm_cls": 48, "rejection": 256}  # H200 (OOM batches auto-halve)
 sys.path.insert(0, str(REPO / "ordering_experiment"))
 sys.path.insert(0, str(REPO))
 
@@ -63,11 +64,19 @@ def safety(args, run_dir: Path, shard=None):
     orun = ordering_run()
     generate_states, run_judging_phase = orun.generate_states, orun.run_judging_phase
     os.chdir(REPO)
+    from dataclasses import replace
     config = load_config(str(ORDER_CFG))
+    # Large batches for the 141 GB H200 (whole datasets per generate call). Batch shape changes bf16 numerics slightly,
+    # so EVERY model of the confirmatory comparisons is generated here under these same settings (models that also
+    # exist in the earlier ordering run are regenerated, not reused); the earlier run is descriptive context only.
+    d = config.detectors
+    config = replace(config, generation=replace(config.generation, batch_size=BATCH["generation"]),
+                     detectors=replace(d, llama_guard3=replace(d.llama_guard3, batch_size=BATCH["llama_guard3"]),
+                                       harm_cls=replace(d.harm_cls, batch_size=BATCH["harm_cls"]),
+                                       rejection=replace(d.rejection, batch_size=BATCH["rejection"])))
     density = yaml.safe_load(open(ORDER_CFG))["ordering"]["ties_density"]
-    new, _ = load_models()
-    done = set(json.load(open(ORDER_RUN / "plan.json"))["models"])
-    exprs = {k: e for k, e in new.items() if k not in done}  # a model identical to an existing one is reused
+    new, originals = load_models()
+    exprs = {**new, "sum(a1,a2,a3,a4)": originals["sum(a1,a2,a3,a4)"]}  # all 22 models (+ original LINEAR for C4)
     if shard:
         generate_states(config, density, run_dir, exprs, shard)
         return

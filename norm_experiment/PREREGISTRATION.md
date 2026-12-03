@@ -32,3 +32,9 @@ Holm correction within C1–C4 per dataset × judge. **Equivalence margin ±3 pp
 "equivalent" only if its whole CI lies inside ±3 pp; a non-significant difference with a wider CI is "inconclusive",
 never "no effect". Harmful compliance and echo/degeneration are reported separately. Anything not listed here
 (including all of section 3 and per-module structural associations) is exploratory.
+
+## Amendment (before any behavioural result): batch sizes
+To use the H200, generation and judge batch sizes were increased (generation 1024, Llama Guard 3 128, HarmBench
+classifier 48, refusal classifier 256). Batch shape slightly changes bf16 greedy decoding, so all models in C1–C5,
+including the original LINEAR and the smallest-norm TIES endpoint, are generated and judged in this run under the same
+settings; the earlier ordering-run results are descriptive context only. Models, targets and comparisons are unchanged.
