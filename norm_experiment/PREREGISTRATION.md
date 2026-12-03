@@ -9,7 +9,7 @@ committed together with this file; its commit precedes the run.
   modules equals the **smallest** of the 14 norms (no update is amplified). Plus joint TIES at its original norm.
   Unmatched controls: the existing LINEAR and sequential-TIES results (identical generation/judging settings).
 - Section 3 (exploratory): LINEAR, joint TIES, and the lowest- / highest-ASR sequential-TIES endpoints
-  (a1>a4>a2>a3 / a3>a4>a2>a1, chosen from earlier results) at three norms: low = min of the 14, medium = mean of the
+  (a1>a4>a2>a3 / a3>a4>a2>a1, chosen from earlier results) at three norms: low = min of the 14, medium = midpoint of low and high (see amendment 2), formerly the mean of the
   12 sequential-TIES norms, high = LINEAR norm.
 
 ## Outcomes (every model)
@@ -38,3 +38,8 @@ To use the H200, generation and judge batch sizes were increased (generation 102
 classifier 48, refusal classifier 256). Batch shape slightly changes bf16 greedy decoding, so all models in C1–C5,
 including the original LINEAR and the smallest-norm TIES endpoint, are generated and judged in this run under the same
 settings; the earlier ordering-run results are descriptive context only. Models, targets and comparisons are unchanged.
+
+## Amendment 2 (before any behavioural result): medium norm of section 3
+The medium level is the midpoint of low and high (19.685) instead of the mean of the 12 sequential-TIES norms
+(16.880), which lay too close to low (15.899) to give an informative magnitude-response curve. Decided from the
+weight-space numbers only. Section 3 remains exploratory; section 2 is unaffected.

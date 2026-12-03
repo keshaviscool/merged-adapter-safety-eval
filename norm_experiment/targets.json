@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-03T16:24:14+00:00",
-  "git_commit": "cbc17d05c199c41d2ca4a71440c98e9692999f4e",
+  "created_utc": "2026-12-03T16:36:39+00:00",
+  "git_commit": "96008929bd9873d86a45f28341886d285160ef95",
   "ties_density": 0.5,
   "n_modules": 252,
   "norm_definition": "Frobenius norm of the composed fp32 update over all 252 adapted modules together; one global factor per model",
@@ -72,12 +72,12 @@
   },
   "targets": {
     "low": 15.899342844119177,
-    "medium": 16.880486766507467,
+    "medium": 19.685144499880142,
     "high": 23.47094615564111
   },
   "target_rules": {
     "low": "min over the 14 structures",
-    "medium": "mean of the 12 sequential-TIES endpoints",
+    "medium": "midpoint of low and high (mean TIES norm 16.88 was too close to low)",
     "high": "LINEAR norm"
   },
   "section3_structures": {
@@ -611,19 +611,19 @@
         ]
       ]
     },
-    "n16.8805(sum(a1,a2,a3,a4))": {
+    "n19.6851(sum(a1,a2,a3,a4))": {
       "structure": "linear",
       "level": "medium",
-      "target_norm": 16.880486766507467,
-      "factor": 0.719207766681802,
+      "target_norm": 19.685144499880142,
+      "factor": 0.8387026398230192,
       "original_norm": 23.47094615564111,
       "sections": [
         "S3_magnitude_sweep"
       ],
       "expr": [
         "scale",
-        0.719207766681802,
-        "n16.8805",
+        0.8387026398230192,
+        "n19.6851",
         [
           "sum",
           [
@@ -654,19 +654,19 @@
         ]
       ]
     },
-    "n16.8805(ties(a3,ties(a2,ties(a1,a4))))": {
+    "n19.6851(ties(a3,ties(a2,ties(a1,a4))))": {
       "structure": "seq_ties[a1>a4>a2>a3]",
       "level": "medium",
-      "target_norm": 16.880486766507467,
-      "factor": 1.0468968084018344,
+      "target_norm": 19.685144499880142,
+      "factor": 1.2208365336207219,
       "original_norm": 16.12430817539389,
       "sections": [
         "S3_magnitude_sweep"
       ],
       "expr": [
         "scale",
-        1.0468968084018344,
-        "n16.8805",
+        1.2208365336207219,
+        "n19.6851",
         [
           "ties",
           [
@@ -734,19 +734,19 @@
         ]
       ]
     },
-    "n16.8805(ties(a1,ties(a2,ties(a3,a4))))": {
+    "n19.6851(ties(a1,ties(a2,ties(a3,a4))))": {
       "structure": "seq_ties[a3>a4>a2>a1]",
       "level": "medium",
-      "target_norm": 16.880486766507467,
-      "factor": 0.9815239208752287,
+      "target_norm": 19.685144499880142,
+      "factor": 1.1446020769290506,
       "original_norm": 17.19824286244096,
       "sections": [
         "S3_magnitude_sweep"
       ],
       "expr": [
         "scale",
-        0.9815239208752287,
-        "n16.8805",
+        1.1446020769290506,
+        "n19.6851",
         [
           "ties",
           [
@@ -814,19 +814,19 @@
         ]
       ]
     },
-    "n16.8805(jties(a1,a2,a3,a4))": {
+    "n19.6851(jties(a1,a2,a3,a4))": {
       "structure": "joint_ties",
       "level": "medium",
-      "target_norm": 16.880486766507467,
-      "factor": 1.0614859668102206,
+      "target_norm": 19.685144499880142,
+      "factor": 1.2378496503260135,
       "original_norm": 15.902694236489584,
       "sections": [
         "S3_magnitude_sweep"
       ],
       "expr": [
         "scale",
-        1.0614859668102206,
-        "n16.8805",
+        1.2378496503260135,
+        "n19.6851",
         [
           "jties",
           [

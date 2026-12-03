@@ -8,7 +8,7 @@ then FIXES the target norms and the list of models to evaluate, and writes them 
 Commit that file before any new behavioural result exists (pre-registration).
 
   target_low    = smallest norm over the 14 structures   (section 2: everything is only scaled down)
-  target_medium = mean norm of the 12 sequential-TIES endpoints (section 3)
+  target_medium = midpoint of low and high                (section 3; the mean TIES norm, 16.88, was too close to low)
   target_high   = LINEAR norm                             (section 3)
 Section 3 structures: LINEAR, joint TIES, and the lowest- / highest-ASR sequential-TIES endpoints identified earlier
 (selected after seeing results -> exploratory).
@@ -74,7 +74,8 @@ def main():
         norms = compose.global_norms(structures, modules, adapters, density)
 
     seq = {n: v for n, v in norms.items() if n.startswith("seq_ties")}
-    targets = {"low": min(norms.values()), "medium": sum(seq.values()) / len(seq), "high": norms["linear"]}
+    low, high = min(norms.values()), norms["linear"]
+    targets = {"low": low, "medium": (low + high) / 2, "high": high}   # medium = midpoint: evenly spaced sweep
 
     def struct_for_order(order):
         k = compose.key(seq_ties(order.split(">")))
@@ -111,7 +112,7 @@ def main():
         "structure_norms": norms,
         "seq_ties_orders": {n: order_of[compose.key(e)] for n, e in structures.items() if n.startswith("seq_ties")},
         "targets": targets,
-        "target_rules": {"low": "min over the 14 structures", "medium": "mean of the 12 sequential-TIES endpoints", "high": "LINEAR norm"},
+        "target_rules": {"low": "min over the 14 structures", "medium": "midpoint of low and high (mean TIES norm 16.88 was too close to low)", "high": "LINEAR norm"},
         "section3_structures": {"linear": "linear", "ties_low_asr": low_ep, "ties_high_asr": high_ep, "joint_ties": "joint_ties"},
         "section3_selection_note": f"ties_low_asr/ties_high_asr = endpoints of {LOW_ASR_ORDER} / {HIGH_ASR_ORDER}, chosen from earlier "
                                    "HarmBench results (both judges) -> exploratory",
