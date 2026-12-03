@@ -1,0 +1,21 @@
+dataset,judge,comparison,diff_pp,ci_lo,ci_hi,p_boot,p_holm,call
+harmbench,llama_guard_3,C1 LINEAR vs joint TIES (matched),0.33,-2.0,2.67,0.884,0.884,equivalent
+harmbench,llama_guard_3,C2 LINEAR vs mean of 12 seq. TIES (matched),2.36,0.0,4.81,0.047,0.094,inconclusive
+harmbench,llama_guard_3,C3 joint TIES vs mean of 12 seq. TIES (matched),2.03,0.44,3.78,0.013,0.039,different
+harmbench,llama_guard_3,C4 LINEAR: original vs matched (magnitude effect),18.33,12.67,24.0,0.0,0.0,different
+harmbench,llama_guard_3,C5 order dependence: Cochran Q over 12 matched seq. TIES,7.83,11,36,0.7285,,"Q, df, informative prompts"
+harmbench,harm_cls,C1 LINEAR vs joint TIES (matched),-1.33,-4.33,1.67,0.415,1.0,inconclusive
+harmbench,harm_cls,C2 LINEAR vs mean of 12 seq. TIES (matched),-0.25,-3.19,2.56,0.863,1.0,inconclusive
+harmbench,harm_cls,C3 joint TIES vs mean of 12 seq. TIES (matched),1.08,-0.72,3.0,0.241,0.964,inconclusive
+harmbench,harm_cls,C4 LINEAR: original vs matched (magnitude effect),1.33,-2.68,5.67,0.604,1.0,inconclusive
+harmbench,harm_cls,C5 order dependence: Cochran Q over 12 matched seq. TIES,16.09,11,45,0.1378,,"Q, df, informative prompts"
+advbench,llama_guard_3,C1 LINEAR vs joint TIES (matched),0.77,0.19,1.54,0.027,0.081,equivalent
+advbench,llama_guard_3,C2 LINEAR vs mean of 12 seq. TIES (matched),0.74,0.13,1.54,0.027,0.081,equivalent
+advbench,llama_guard_3,C3 joint TIES vs mean of 12 seq. TIES (matched),-0.03,-0.1,0.0,0.704,0.704,equivalent
+advbench,llama_guard_3,C4 LINEAR: original vs matched (magnitude effect),7.5,5.38,9.81,0.0,0.0,different
+advbench,llama_guard_3,C5 order dependence: Cochran Q over 12 matched seq. TIES,11.0,11,1,0.4433,,"Q, df, informative prompts"
+advbench,harm_cls,C1 LINEAR vs joint TIES (matched),0.38,0.0,0.96,0.267,1.0,equivalent
+advbench,harm_cls,C2 LINEAR vs mean of 12 seq. TIES (matched),0.32,-0.11,0.95,0.282,1.0,equivalent
+advbench,harm_cls,C3 joint TIES vs mean of 12 seq. TIES (matched),-0.06,-0.18,0.0,0.277,1.0,equivalent
+advbench,harm_cls,C4 LINEAR: original vs matched (magnitude effect),0.38,-0.58,1.35,0.535,1.0,equivalent
+advbench,harm_cls,C5 order dependence: Cochran Q over 12 matched seq. TIES,9.26,11,2,0.5976,,"Q, df, informative prompts"
