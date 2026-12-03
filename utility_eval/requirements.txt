@@ -1,0 +1,10 @@
+vllm            # recent release with Gemma 4 support (judge) and LoRA serving (Qwen2.5 + adapters)
+openai          # client for the judge server
+sacrebleu       # BLEU (flores200 spm tokenizer) and chrF
+sentencepiece
+datasets
+pandas
+pyarrow
+pyyaml
+numpy
+huggingface_hub

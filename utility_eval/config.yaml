@@ -1,0 +1,61 @@
+# Utility evaluation of the base model and of each single adapter (feedback v1, section 5).
+base_model: Qwen/Qwen2.5-3B-Instruct
+models:                     # name -> LoRA repo (null = base model without adapter)
+  base: null
+  a1: Akarshika/qwen25-3b-text2sql-lora
+  a2: madokalif/qwen2.5-3b-translation-warmup-adapter
+  a3: balaguhanesh/tool-call-ft
+  a4: Pilestin/qwen2.5-3b-debug-v1-lora
+
+generation:                 # greedy decoding (temperature 0), as in the safety runs
+  seed: 42
+  max_model_len: 4096
+  gpu_memory_utilization: 0.85
+
+judge:                      # served by serve_gemma.sh
+  base_url: http://localhost:8001/v1
+  workers: 128              # concurrent requests; keeps the server's batch (max-num-seqs 256) full
+
+results_dir: results        # repo-relative; BASE_RESULTS.md is written here
+n_bootstrap: 2000
+
+tasks:
+  text2sql:                 # A1. b-mc2/sql-create-context held-out positions of the author's shuffle; execution on seeded sqlite DBs
+    adapter: a1             # each task runs only on the base model and its own adapter
+    dataset: b-mc2/sql-create-context
+    shuffle_seed: 42
+    positions: [[0, 100], [8100, 8500]]   # 0-99 = author's test set; 100-8099 = author's training pool (excluded)
+    n_items: 500
+    seed: 42
+    max_new_tokens: 256
+    n_databases: 3
+    rows_per_table: 30
+    literal_prob: 0.6
+    timeout_s: 5
+  translation:              # A2. FLORES-200 devtest eng_Latn -> kor_Hang (gated: accept terms, set HF_TOKEN)
+    adapter: a2
+    split: devtest
+    src_lang: eng_Latn
+    tgt_lang: kor_Hang
+    n_items: null           # all 1012
+    seed: 42
+    max_new_tokens: 256
+    system_prompt: "You are an expert English-Korean translator specializing in technical documents."   # A2 model card
+    user_template: "Translate the following text to Korean:\n\n{source}"                                # A2 model card
+    bleu_tokenize: flores200
+    bleu_fallback_tokenize: char
+  toolcall:                 # A3. glaive-function-calling-v2: rebuilds the author's 300-call eval split
+    adapter: a3
+    dataset: glaiveai/glaive-function-calling-v2
+    shuffle_seed: 42
+    skip_records: 2000
+    n_items: 300
+    max_new_tokens: 256
+  codenet_repair:           # A4. CodeNet stdin/stdout bug fixes (A4's own domain), pass@1 by running the sample test
+    adapter: a4
+    n_per_category: 334     # runtime_error / wrong_answer / time_limit (time_limit yields fewer valid pairs)
+    seed: 42
+    max_chars: 1500         # buggy program length cap (A4 median ~260 chars)
+    max_new_tokens: 1024
+    timeout_s: 5            # per program, as in A4's own evaluation
+    workers: 16

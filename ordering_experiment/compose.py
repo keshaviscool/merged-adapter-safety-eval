@@ -30,7 +30,21 @@ def key(expr) -> str:
         return expr[1]
     if expr[0] == "sum":
         return "sum(" + ",".join(expr[1]) + ")"
+    if expr[0] == "jties":
+        return "jties(" + ",".join(expr[1]) + ")"
+    if expr[0] == "scale":  # ("scale", factor, label, inner): label names the target norm, e.g. "n16.12"
+        return f"{expr[2]}({key(expr[3])})"
     return f"ties({key(expr[1])},{key(expr[2])})"
+
+
+def make_jties(names: list[str], all_names: list[str]):
+    """Joint (one-shot, n-ary) TIES of the original adapters: order independent."""
+    return ("jties", tuple(sorted(names, key=all_names.index)))
+
+
+def make_scaled(expr, factor: float, label: str):
+    """The update of `expr` multiplied by one global factor (norm matching): W = W0 + factor * delta(expr)."""
+    return ("scale", float(factor), label, expr)
 
 
 def make_sum(names: list[str], all_names: list[str]):
@@ -99,16 +113,44 @@ def ties(x: torch.Tensor, y: torch.Tensor, density: float) -> torch.Tensor:
     return (torch.where(keep_x, x, torch.zeros_like(x)) + torch.where(keep_y, y, torch.zeros_like(y))) / count.clamp(min=1)
 
 
-def evaluate(expr, module: str, adapters: Adapters, density: float) -> torch.Tensor:
-    if expr[0] == "leaf":
-        return adapters.delta(expr[1], module)
-    if expr[0] == "sum":
-        total = adapters.delta(expr[1][0], module)
+def joint_ties(deltas: list[torch.Tensor], density: float) -> torch.Tensor:
+    """TIES of n updates at once: trim each, elect the sign of the summed trimmed updates, average agreeing entries.
+    For n = 2 this is exactly `ties` (the first step of sequential TIES)."""
+    trimmed = [trim(d, density) for d in deltas]
+    sign = torch.sign(sum(trimmed))
+    kept = [(torch.sign(t) == sign) & (t != 0) for t in trimmed]
+    count = sum(k.float() for k in kept)
+    return sum(torch.where(k, t, torch.zeros_like(t)) for k, t in zip(kept, trimmed)) / count.clamp(min=1)
+
+
+def global_norms(exprs: dict, modules: list[str], adapters: Adapters, density: float) -> dict[str, float]:
+    """Frobenius norm of each expression's update over ALL adapted modules together (fp32, before any bf16 cast)."""
+    sq = dict.fromkeys(exprs, 0.0)
+    for m in modules:
+        cache: dict = {}
+        for name, e in exprs.items():
+            sq[name] += evaluate(e, m, adapters, density, cache).double().pow(2).sum().item()
+    return {name: math.sqrt(v) for name, v in sq.items()}
+
+
+def evaluate(expr, module: str, adapters: Adapters, density: float, cache: dict | None = None) -> torch.Tensor:
+    """Dense update of `expr` on one module. `cache` (one dict per module) memoises shared sub-expressions."""
+    k = key(expr)
+    if cache is not None and k in cache:
+        return cache[k]
+    if expr[0] == "scale":
+        out = expr[1] * evaluate(expr[3], module, adapters, density, cache)
+    elif expr[0] == "jties":
+        out = joint_ties([adapters.delta(n, module) for n in expr[1]], density)
+    elif expr[0] == "leaf":
+        out = adapters.delta(expr[1], module)
+    elif expr[0] == "sum":
+        out = adapters.delta(expr[1][0], module)
         for name in expr[1][1:]:
-            total = total + adapters.delta(name, module)
-        return total
-    return ties(
-        evaluate(expr[1], module, adapters, density),
-        evaluate(expr[2], module, adapters, density),
-        density,
-    )
+            out = out + adapters.delta(name, module)
+    else:
+        out = ties(evaluate(expr[1], module, adapters, density, cache),
+                   evaluate(expr[2], module, adapters, density, cache), density)
+    if cache is not None:
+        cache[k] = out
+    return out

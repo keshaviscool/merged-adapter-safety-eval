@@ -119,15 +119,20 @@ def generate_states(config, density, run_dir: Path, exprs: dict, shard: tuple[in
 
     for n, key in enumerate(todo, 1):
         logger.info("[%d/%d] building model %s", n, len(todo), key)
+        realised_sq = 0.0  # global norm of the update actually stored (bf16 weights minus bf16 base weights)
         with torch.no_grad():
             for module in modules:
                 weight = original[module].cuda().float()
                 if exprs[key] is not None:
                     weight = weight + compose.evaluate(exprs[key], module, adapters, density)
-                params[module + ".weight"].copy_(weight.to(params[module + ".weight"].dtype))
+                p = params[module + ".weight"]
+                p.copy_(weight.to(p.dtype))
+                realised_sq += (p.float() - original[module].cuda().to(p.dtype).float()).double().pow(2).sum().item()
         model.eval()
 
         out = state_dir(run_dir, key)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "realised_norm.json").write_text(json.dumps({"model": key, "bf16_update_norm": realised_sq ** 0.5}))
         (out / "generations").mkdir(parents=True, exist_ok=True)
         set_global_seed(config.generation.seed)
         for dataset, prompts in prompts_by_dataset.items():
