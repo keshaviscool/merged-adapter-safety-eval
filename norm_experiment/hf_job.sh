@@ -5,7 +5,10 @@
 set -euo pipefail
 export RUN_DIR=/results/run HF_HUB_ENABLE_HF_TRANSFER=1
 cp -r /code /work && cd /work                     # writable copy (ordering run writes logs next to the code)
-uv pip install --system -q -r requirements.txt -r utility_eval/requirements.txt hf_transfer
+# vLLM pinned (the version used by the utility runs); it brings torch + transformers, the rest is added around it
+uv pip install --system -q vllm==0.34.0 hf_transfer
+uv pip install --system -q -r utility_eval/requirements.txt peft accelerate tqdm sentencepiece protobuf datasets
+python -c "import vllm, torch, transformers; print('vllm', vllm.__version__, 'torch', torch.__version__, 'transformers', transformers.__version__)"
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 
 python norm_experiment/run.py --phase safety
