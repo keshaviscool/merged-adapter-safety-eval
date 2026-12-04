@@ -3,7 +3,7 @@
 #   bash structure_analysis/launch_hf_job.sh [FLAVOR]      (default l40sx1)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-[ "$(hf auth whoami | sed -n 's/^user=//Ip')" = "keshavsharma" ] || { echo "HF account must be keshavsharma"; exit 1; }
+[ "$(hf auth whoami | sed 's/\x1b\[[0-9;]*m//g' | awk -F'[:=]' 'tolower($1) ~ /user/ {gsub(/ /, "", $2); print $2; exit}')" = "keshavsharma" ] || { echo "HF account must be keshavsharma"; exit 1; }
 FLAVOR="${1:-l40sx1}"; BUCKET=keshavsharma/structure-analysis
 STAGE=$(mktemp -d)/code
 mkdir -p "$STAGE/ordering_experiment" "$STAGE/sequential_merging" "$STAGE/norm_experiment" "$STAGE/structure_analysis"
