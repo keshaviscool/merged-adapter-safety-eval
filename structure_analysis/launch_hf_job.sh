@@ -3,6 +3,7 @@
 #   bash structure_analysis/launch_hf_job.sh [FLAVOR]      (default l40sx1)
 set -euo pipefail
 cd "$(dirname "$0")/.."
+[ -x env/bin/hf ] && export PATH="$PWD/env/bin:$PATH"     # needs huggingface_hub >= 2 (volume mounts for jobs)
 [ "$(hf auth whoami | sed 's/\x1b\[[0-9;]*m//g' | awk -F'[:=]' 'tolower($1) ~ /user/ {gsub(/ /, "", $2); print $2; exit}')" = "keshavsharma" ] || { echo "HF account must be keshavsharma"; exit 1; }
 FLAVOR="${1:-l40sx1}"; BUCKET=keshavsharma/structure-analysis
 STAGE=$(mktemp -d)/code

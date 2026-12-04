@@ -1,0 +1,99 @@
+{
+  "device": "cuda",
+  "n_modules": 252,
+  "structures": [
+    "linear",
+    "joint_ties",
+    "seq_ties[a1>a2>a3>a4]",
+    "seq_ties[a1>a2>a4>a3]",
+    "seq_ties[a1>a3>a2>a4]",
+    "seq_ties[a1>a3>a4>a2]",
+    "seq_ties[a1>a4>a2>a3]",
+    "seq_ties[a1>a4>a3>a2]",
+    "seq_ties[a2>a3>a1>a4]",
+    "seq_ties[a2>a3>a4>a1]",
+    "seq_ties[a2>a4>a1>a3]",
+    "seq_ties[a2>a4>a3>a1]",
+    "seq_ties[a3>a4>a1>a2]",
+    "seq_ties[a3>a4>a2>a1]"
+  ],
+  "adapters": [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+  ],
+  "density": 0.5,
+  "norm_check": {
+    "linear": {
+      "here": 23.47094615564217,
+      "targets_json": 23.47094615564111,
+      "rel_diff": 4.529709940470639e-14
+    },
+    "joint_ties": {
+      "here": 15.90269423649031,
+      "targets_json": 15.902694236489584,
+      "rel_diff": 4.574118861455645e-14
+    },
+    "seq_ties[a1>a2>a3>a4]": {
+      "here": 17.345178437381044,
+      "targets_json": 17.34517843738034,
+      "rel_diff": 4.063416270128073e-14
+    },
+    "seq_ties[a1>a2>a4>a3]": {
+      "here": 16.721806489127875,
+      "targets_json": 16.721806489127193,
+      "rel_diff": 4.085620730620576e-14
+    },
+    "seq_ties[a1>a3>a2>a4]": {
+      "here": 17.289380389077444,
+      "targets_json": 17.28938038907675,
+      "rel_diff": 3.9968028886505635e-14
+    },
+    "seq_ties[a1>a3>a4>a2]": {
+      "here": 16.38634067605025,
+      "targets_json": 16.3863406760496,
+      "rel_diff": 3.9745984281580604e-14
+    },
+    "seq_ties[a1>a4>a2>a3]": {
+      "here": 16.124308175394553,
+      "targets_json": 16.12430817539389,
+      "rel_diff": 4.1300296516055823e-14
+    },
+    "seq_ties[a1>a4>a3>a2]": {
+      "here": 15.899342844119815,
+      "targets_json": 15.899342844119177,
+      "rel_diff": 4.0190073491430667e-14
+    },
+    "seq_ties[a2>a3>a1>a4]": {
+      "here": 17.654901704266734,
+      "targets_json": 17.654901704266045,
+      "rel_diff": 3.907985046680551e-14
+    },
+    "seq_ties[a2>a3>a4>a1]": {
+      "here": 17.71698203691899,
+      "targets_json": 17.71698203691835,
+      "rel_diff": 3.6193270602780103e-14
+    },
+    "seq_ties[a2>a4>a1>a3]": {
+      "here": 16.548507859310536,
+      "targets_json": 16.548507859309883,
+      "rel_diff": 3.952393967665557e-14
+    },
+    "seq_ties[a2>a4>a3>a1]": {
+      "here": 17.238127871157342,
+      "targets_json": 17.238127871156717,
+      "rel_diff": 3.6193270602780103e-14
+    },
+    "seq_ties[a3>a4>a1>a2]": {
+      "here": 16.442721852851342,
+      "targets_json": 16.442721852850703,
+      "rel_diff": 3.885780586188048e-14
+    },
+    "seq_ties[a3>a4>a2>a1]": {
+      "here": 17.19824286244158,
+      "targets_json": 17.19824286244096,
+      "rel_diff": 3.6193270602780103e-14
+    }
+  }
+}
