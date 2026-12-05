@@ -34,6 +34,12 @@ def key(expr) -> str:
         return "jties(" + ",".join(expr[1]) + ")"
     if expr[0] == "scale":  # ("scale", factor, label, inner): label names the target norm, e.g. "n16.12"
         return f"{expr[2]}({key(expr[3])})"
+    if expr[0] in ("trimsum", "emean"):  # interventions (feedback 4.6): TIES steps switched on/off for n adapters
+        return f"{expr[0]}(" + ",".join(expr[1]) + ")"
+    if expr[0] == "trunc":  # ("trunc", k, inner): rank-k SVD truncation of every module's update
+        return f"trunc{expr[1]}({key(expr[2])})"
+    if expr[0] in ("modscale", "subadapter"):  # (op, target, factor, label, inner): label names the intervention
+        return f"{expr[3]}({key(expr[4])})"
     return f"ties({key(expr[1])},{key(expr[2])})"
 
 
@@ -140,6 +146,18 @@ def evaluate(expr, module: str, adapters: Adapters, density: float, cache: dict 
         return cache[k]
     if expr[0] == "scale":
         out = expr[1] * evaluate(expr[3], module, adapters, density, cache)
+    elif expr[0] == "trimsum":  # trim each adapter, then sum (no sign election, no averaging)
+        out = sum(trim(adapters.delta(n, module), density) for n in expr[1])
+    elif expr[0] == "emean":  # sign election + disjoint mean without trimming (joint TIES at density 1)
+        out = joint_ties([adapters.delta(n, module) for n in expr[1]], 1.0)
+    elif expr[0] == "trunc":
+        u, s, vh = torch.linalg.svd(evaluate(expr[2], module, adapters, density, cache), full_matrices=False)
+        out = (u[:, :expr[1]] * s[:expr[1]]) @ vh[:expr[1]]
+    elif expr[0] == "modscale":  # scale the update of ONE module (expr[1]) by expr[2]
+        inner = evaluate(expr[4], module, adapters, density, cache)
+        out = expr[2] * inner if module == expr[1] else inner
+    elif expr[0] == "subadapter":  # inner - c * delta(adapter) in every module
+        out = evaluate(expr[4], module, adapters, density, cache) - expr[2] * adapters.delta(expr[1], module)
     elif expr[0] == "jties":
         out = joint_ties([adapters.delta(n, module) for n in expr[1]], density)
     elif expr[0] == "leaf":

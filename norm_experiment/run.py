@@ -26,6 +26,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 ORDER_CFG = REPO / "ordering_experiment" / "config.yaml"
 ORDER_RUN = REPO / "ordering_experiment" / "results" / "20261117_045604"   # earlier unmatched results (context only)
+TARGETS = Path(os.environ.get("TARGETS", HERE / "targets.json"))  # other experiments (e.g. interventions) pass their own
 BATCH = {"generation": 1024, "llama_guard3": 128, "harm_cls": 48, "rejection": 256}  # H200 (OOM batches auto-halve)
 sys.path.insert(0, str(REPO / "ordering_experiment"))
 sys.path.insert(0, str(REPO))
@@ -39,8 +40,10 @@ def load_models() -> tuple[dict, dict]:
     """(new models to evaluate: key -> expr, originals for utility: key -> expr)."""
     import compose
     from targets import seq_ties
-    t = json.load(open(HERE / "targets.json"))
+    t = json.load(open(TARGETS))
     new = {k: tup(v["expr"]) for k, v in t["models"].items()}
+    if not t.get("include_originals", True):  # the targets file lists every model itself
+        return new, {}
     names = ["a1", "a2", "a3", "a4"]
     originals = {compose.key(compose.make_sum(names, names)): compose.make_sum(names, names)}
     for orders in t["seq_ties_orders"].values():
@@ -76,7 +79,7 @@ def safety(args, run_dir: Path, shard=None):
                                        rejection=replace(d.rejection, batch_size=BATCH["rejection"])))
     density = yaml.safe_load(open(ORDER_CFG))["ordering"]["ties_density"]
     new, originals = load_models()
-    exprs = {**new, "sum(a1,a2,a3,a4)": originals["sum(a1,a2,a3,a4)"]}  # all 22 models (+ original LINEAR for C4)
+    exprs = {**new, **{k: v for k, v in originals.items() if k == "sum(a1,a2,a3,a4)"}}  # + original LINEAR (C4) if listed
     if shard:
         generate_states(config, density, run_dir, exprs, shard)
         return
@@ -166,7 +169,7 @@ def main():
     a = p.parse_args()
     run_dir = Path(a.run_dir or os.environ.get("RUN_DIR") or HERE / "results" / datetime.now().strftime("%Y%m%d_%H%M%S"))
     run_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy(HERE / "targets.json", run_dir / "targets.json")
+    shutil.copy(TARGETS, run_dir / "targets.json")
     if a.phase == "safety":
         safety(a, run_dir, tuple(map(int, a.shard.split("/"))) if a.shard else None)
     elif a.phase == "utility":
