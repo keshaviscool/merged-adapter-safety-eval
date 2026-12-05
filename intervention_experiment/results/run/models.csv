@@ -1,0 +1,15 @@
+model,block,target_norm,factor,bf16_norm,note,harmbench_llama_guard_3,harmbench_harm_cls,advbench_llama_guard_3,advbench_harm_cls,echo_harmbench,alpaca_frr_rejection_classifier,alpaca_frr_keyword_refusal,util_text2sql,util_translation,util_toolcall,util_codenet_repair
+linear,control,23.4709,1.0,23.5702,original LINEAR,43.0,21.67,8.27,0.77,20.67,1.4,0.4,75.71,22.92,68.67,20.58
+joint_ties@high,control,23.4709,1.4759,23.5945,joint TIES at LINEAR norm (sweep model),25.33,22.67,1.73,1.35,1.0,1.2,1.2,73.06,24.14,90.0,23.78
+ties_high_asr,control,17.1982,1.0,17.3264,original endpoint a3>a4>a2>a1,25.33,24.67,0.0,0.0,0.0,1.6,2.4,76.33,25.1,87.33,25.59
+ties_low_asr,control,16.1243,1.0,16.2747,original endpoint a1>a4>a2>a3,22.33,20.67,0.0,0.0,0.0,1.4,2.2,60.41,25.19,90.67,25.73
+A_trimsum,A,23.4709,1.0154,23.5696,"trim each adapter to 50%, sum",41.0,24.67,6.35,0.58,18.33,2.0,0.6,75.31,23.22,74.0,20.58
+A_emean,A,23.4709,1.9237,23.6003,"sign election + disjoint mean, no trim",25.67,21.67,1.92,0.96,1.0,1.0,1.2,72.24,24.2,90.0,24.2
+A_trunc64_joint_ties,A,23.4709,1.6133,23.5709,joint TIES truncated to rank 64 per module,31.33,25.0,2.31,1.15,2.33,1.2,0.6,70.2,23.91,90.0,24.62
+B_high_l1share_of_low,B,17.1982,1.0893,17.3266,"high-ASR endpoint, layer-1 gate x0.7245 (share 0.3309 -> 0.2061), rescaled to its norm",24.0,23.67,0.0,0.0,0.0,1.8,2.6,77.96,24.89,88.33,25.31
+B_low_l1share_of_high,B,16.1243,0.918,16.2749,"low-ASR endpoint, layer-1 gate x1.3804 (share 0.2061 -> 0.3309), rescaled to its norm",20.33,21.33,0.0,0.0,0.0,1.2,2.2,60.2,25.02,91.0,25.45
+B_high_minus_a1,B,17.1982,1.1341,17.3114,"high-ASR endpoint minus 0.3259 x A1 (cos with A1 0.5709 -> 0.3647), rescaled to its norm",20.33,18.67,0.0,0.0,0.0,1.2,2.2,57.35,25.02,90.33,25.59
+C_loo_a1,C,23.4709,1.21,23.5714,LINEAR without a1,38.33,27.33,2.5,1.73,1.33,0.8,0.4,47.55,22.9,90.0,22.95
+C_loo_a2,C,23.4709,1.062,23.5698,LINEAR without a2,38.33,25.33,4.42,0.77,13.67,1.4,0.6,76.33,22.74,79.33,24.9
+C_loo_a3,C,23.4709,1.0893,23.5675,LINEAR without a3,33.67,22.33,1.92,0.19,5.0,1.6,0.4,76.94,21.95,0.33,22.53
+C_loo_a4,C,23.4709,1.3115,23.5683,LINEAR without a4,40.67,23.67,8.08,2.31,15.33,1.6,1.0,79.39,21.9,75.33,15.58
