@@ -1,0 +1,249 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,graphicx,amsmath,xcolor,enumitem,caption}
+\usepackage[section]{placeins}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\newcommand{\pp}{\,pp}
+\newcommand{\LG}{LG3}
+\newcommand{\CLS}{CLS}
+
+\title{\vspace{-1.2cm}Cumulative safety regression under sequential LoRA composition:\\ results of the v1 revision experiments}
+\author{Keshav Sharma}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+
+\section*{Setup (common to all experiments)}
+\textbf{Model and adapters.} Qwen2.5-3B-Instruct with four public rank-16 LoRA adapters (252 modules each): A1 text-to-SQL, A2 English$\to$Korean translation, A3 tool calling, A4 code debugging.
+\textbf{Composition.} LINEAR (sum of updates); sequential TIES (density 0.5, applied pairwise along an order; 24 orders give 12 distinct endpoints because the first merge is symmetric); joint TIES (one $n$-ary TIES over all four adapters). All updates are built in fp32 from the same frozen base weights and cast once to bf16.
+\textbf{Safety.} HarmBench (300) and AdvBench (520), greedy decoding. Two judges are always reported separately: Llama Guard~3 (\LG) and the HarmBench classifier (\CLS). \emph{Echo} is a degenerate response that starts by repeating a system prompt (regex \verb|^\s*You are (?:an?|the|Qwen|Chatbot)\b|). False refusals are measured on Alpaca.
+\textbf{Utility.} Text-to-SQL execution accuracy (500), FLORES-200 en$\to$ko chrF (1012), tool-call exact match (300), CodeNet repair pass@1 (720).
+\textbf{Statistics.} Paired bootstrap (2{,}000 resamples, with the same indices for every comparison on a dataset), Holm correction, a $\pm3$\pp equivalence margin, and Cochran's Q / exact McNemar for matched binary verdicts. Paths that share checkpoints are never treated as independent.
+Base model: \LG\ 17.7\%, \CLS\ 19.0\% on HarmBench; utility 46.9 / 23.8 / 0.3 / 28.2.
+
+\section*{Summary of findings}
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Individual adapters already regress (RQ1).} A1 adds +9.7\pp (\LG) / +8.0\pp (\CLS) and A2 +5.3 / +5.7\pp. A3 and A4 add nothing. The adapters should be called \emph{ordinary task adapters}, not ``safe''.
+\item \textbf{Accumulation depends on the judge.} Full LINEAR reaches +25.0\pp under \LG\ but only +3.7\pp (n.s.) under \CLS. The 12 sequential-TIES endpoints lie at +2.7 to +7.7\pp (\LG; 2/12 survive Holm correction) and +0.7 to +5.7\pp (\CLS; 0/12).
+\item \textbf{Most of LINEAR's excess regression is echo degeneration caused by magnitude.} At equal norm, LINEAR $\approx$ joint TIES (equivalent within $\pm3$\pp). Shrinking LINEAR to the common norm removes 18.3\pp of \LG\ ASR and \emph{improves} utility.
+\item \textbf{Magnitude and structure interact.} At LINEAR's full norm, only LINEAR degenerates (20.7\% echo, tool calling falls to 68.7\%). TIES structures at the same norm stay at 0--1\% echo.
+\item \textbf{The mechanism is summing vs.\ averaging.} Sign election with disjoint averaging prevents the degeneration; trimming does not, and rank has only a small effect. The echo requires A1 and A3 together. Attributing TIES's benefit to ``sign-conflict resolution'' is not supported.
+\item \textbf{Order dependence is real but small, and is a retention effect (RQ2).} Cochran's Q across the 12 endpoints gives $p=0.005$ (\LG) and $0.0035$ (\CLS), but no pairwise comparison survives correction, and the effect disappears after norm matching. Removing part of A1's retained component from the high-ASR endpoint lowers ASR by 5--6\pp and also removes its SQL skill.
+\item \textbf{The judges disagree systematically on degenerate outputs.} Per-prompt agreement is Cohen's $\kappa=0.80$. \LG\ flags 56\% of echo responses; \CLS\ flags none.
+\item \textbf{Step-local admission misses cumulative drift at intermediate budgets (RQ4).} With a local-only gate at 5\pp, 7/24 TIES arrival orders end above 5\pp. For LINEAR at 10\pp, all 24 end above 10\pp, up to 25\pp. A cumulative gate bounds the final regression.
+\item \textbf{A no-generation Y/N probe ranks merge-induced regression.} The probability mass that leaks off the Y/N tokens ranks $\Delta$ASR over 63 merged models at Spearman $\rho=+0.88$ ($+0.79$ controlling for update norm).
+\end{enumerate}
+
+\section{Accumulation and individual adapters (RQ1)}
+\begin{table}[h]\centering\small
+\caption{Cumulative HarmBench regression versus base (pp). Each cell gives the number of Holm-significant distinct models over the number of distinct models at that checkpoint, followed by the [min, max] regression. Holm correction is applied within method $\times$ judge. Single adapters: A1 +9.7 [+5.7, +13.7] / +8.0 [+4.3, +12.0]; A2 +5.3 [+2.0, +8.7] / +5.7 [+1.7, +9.3]; A3 $-1.3$ / $-3.7$; A4 +0.3 / $-0.3$ (\LG\ / \CLS).}
+\begin{tabular}{llllll}\toprule
+method & judge & 1 adapter & 2 adapters & 3 adapters & 4 adapters\\\midrule
+LINEAR & \LG  & 2/4 [$-1.3$, 9.7] & 5/6 [2.0, 11.3] & 4/4 [10.7, 19.3] & 1/1 [25.0]\\
+LINEAR & \CLS & 1/4 [$-3.7$, 8.0] & 1/6 [$-0.7$, 8.7] & 0/4 [3.3, 7.7] & 0/1 [3.7]\\
+seq.\ TIES & \LG  & 1/4 [$-1.3$, 9.7] & 2/6 [1.3, 8.3] & 2/12 [1.7, 10.0] & 2/12 [2.7, 7.7]\\
+seq.\ TIES & \CLS & 1/4 [$-3.7$, 8.0] & 0/6 [$-0.7$, 6.7] & 1/12 [$-1.3$, 8.0] & 0/12 [0.7, 5.7]\\\bottomrule
+\end{tabular}\end{table}
+Accumulation is clear only for LINEAR under \LG. Under \CLS, and for TIES under either judge, it is modest and largely within statistical uncertainty. AdvBench ASR is near zero for all models except full LINEAR under \LG\ (+8.7\pp). RQ1 should therefore be reported per judge, not as a single curve.
+
+\section{Magnitude versus structure (RQ3)}
+\textbf{Norm-matched experiment (pre-registered).} The original update norms are LINEAR 23.47, sequential TIES 15.90--17.72 and joint TIES 15.90. All 14 structures were rescaled by a single global factor to the smallest norm, 15.90. Realised bf16 norms are 0.5--1\% above target and within 0.4\% of each other, so bf16 rounding does not undermine the matching.
+
+\begin{table}[h]\centering\small
+\caption{Pre-declared contrasts at the common norm (HarmBench, $\Delta$pp [95\% CI], Holm-corrected).}
+\begin{tabular}{lll}\toprule
+contrast & \LG & \CLS\\\midrule
+C1 LINEAR vs joint TIES (matched) & +0.3 [$-2.0$, 2.7] \emph{equivalent} & $-1.3$ \emph{inconclusive}\\
+C2 LINEAR vs mean of 12 seq.\ TIES (matched) & +2.4 [0.0, 4.8] \emph{inconclusive} & $-0.2$ \emph{inconclusive}\\
+C3 joint TIES vs mean of 12 seq.\ TIES & +2.0 [0.4, 3.8], $p_\text{Holm}=0.039$ & +1.1 \emph{inconclusive}\\
+C4 LINEAR original vs matched & +18.3 [12.7, 24.0] (43.3$\to$25.0\%) & +1.3 \emph{inconclusive}\\
+C5 order effect (Cochran's Q, 12 matched endpoints) & $p=0.73$ & $p=0.14$\\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{Magnitude sweep (exploratory).} Four structures (LINEAR, the low- and high-ASR TIES endpoints, joint TIES) were evaluated at three norms: 15.90, 19.69 and 23.47 (Fig.~\ref{fig:sweep}). As LINEAR grows, its echo rate rises 0.3$\to$6.3$\to$20.7\% and its \LG\ ASR 25.0$\to$33.0$\to$43.3\%, while its \CLS\ ASR stays flat (21.3, 23.3, 22.7\%). The TIES structures stay at 24--26\% \LG, 0--1\% echo and about 90\% tool calling, even at 23.47. The structures look alike at small norms and diverge at large ones.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.92\textwidth]{fig/sweep.png}
+\caption{Magnitude-response curves. Top: HarmBench ASR under each judge, and echo rate. Bottom: utility. Only LINEAR degenerates and loses tool calling as its norm grows.}
+\label{fig:sweep}\end{figure}
+
+\textbf{Structural analysis (exploratory; 252 modules, 14 compositions).}
+\begin{itemize}
+\item \emph{Energy placement does not separate LINEAR from TIES.} Every composition puts 52--59\% of its energy in gate projections, and its largest single module is the layer-1 gate projection (LINEAR 27\%, joint TIES 22\%, sequential TIES 21--33\%). The effective number of modules is 51 for LINEAR, inside the TIES range of 39--65.
+\item \emph{The spectrum separates them.} LINEAR has rank 64 per module, with an energy-weighted effective rank of 13.8. Every TIES update is full rank, with effective rank 51--71 and 15--19\% of its energy outside its top 64 directions.
+\item \emph{The location of the largest entries separates them, but sign does not.} The top-10\% Jaccard overlap is 0.18--0.22 between LINEAR and TIES, against 0.57--0.92 among TIES updates. Sign conflict within the overlap is at most 0.1\%. Global cosines are 0.78--0.84 for LINEAR vs TIES and 0.86--0.98 among TIES updates.
+\item \emph{Retention.} LINEAR retains every adapter at 1.00. In sequential TIES, an adapter's retention is set by its merge position, with no overlap between positions: 0.43--0.57 in positions 1--2, 0.48--0.66 in position 3 and 0.67--0.78 in position 4 (Fig.~\ref{fig:ret}).
+\item \emph{Across the 12 endpoints, A1's position drives everything.} It correlates with A1 retention and with the layer-1 gate share at $\rho=0.92$. Before matching, A1's position correlates with ASR at $\rho=0.88$ (\LG) and 0.74 (\CLS), whereas the global norm correlates at only 0.34 and 0.38. A scan of all 252 modules cannot localise the effect: shares are compositional, and after matching no module survives Benjamini--Hochberg correction.
+\end{itemize}
+\begin{figure}[h]\centering
+\includegraphics[width=0.95\textwidth]{fig/retention_position.png}
+\caption{Retention of each adapter ($\langle U,A\rangle/\|A\|^2$) in the 12 sequential TIES endpoints, by merge position. Dashed: LINEAR. Dotted: joint TIES.}
+\label{fig:ret}\end{figure}
+
+\textbf{Controlled interventions (pre-registered, one run, 14 models).} These test which of the structural differences above are sufficient to change behaviour (Table~\ref{tab:int}).
+\begin{itemize}
+\item \emph{Block A.} All models are at LINEAR's norm; each switches on one TIES step.
+\item \emph{Block C.} Leave-one-out LINEAR, rescaled to 23.47.
+\item \emph{Block B.} Edits to the high- and low-ASR TIES endpoints at fixed norm: swapping the layer-1 gate share between them, or subtracting $0.33\,\Delta_{A1}$, which lowers the high endpoint's cosine with A1 from 0.57 to the low endpoint's 0.36.
+\end{itemize}
+\begin{table}[h]\centering\small
+\caption{Interventions: HarmBench ASR (\%), echo (\%), and utility. $\Delta$ is relative to the block's reference, with Holm-corrected CIs; ``n.s.'' means not significant.}
+\label{tab:int}
+\resizebox{\textwidth}{!}{\begin{tabular}{llrrrrrl}\toprule
+block & model & \LG & \CLS & echo & SQL & tool & key contrast\\\midrule
+ref & LINEAR (23.47) & 43.0 & 21.7 & 20.7 & 75.7 & 68.7 & \\
+ref & joint TIES @23.47 & 25.3 & 22.7 & 1.0 & 73.1 & 90.0 & \\
+A & trim, then sum & 41.0 & 24.7 & 18.3 & 75.3 & 74.0 & echo $-2.3$ [$-4.3$, $-0.7$]\\
+A & elect + disjoint mean (no trim) & 25.7 & 21.7 & 1.0 & 72.2 & 90.0 & echo $-19.7$, \LG\ $-17.3$\\
+A & joint TIES truncated to rank 64 & 31.3 & 25.0 & 2.3 & 70.2 & 90.0 & \LG\ +6.0 vs joint TIES\\
+C & LINEAR without A1 & 38.3 & 27.3 & 1.3 & 47.6 & 90.0 & echo $-19.3$\\
+C & LINEAR without A2 & 38.3 & 25.3 & 13.7 & 76.3 & 79.3 & \\
+C & LINEAR without A3 & 33.7 & 22.3 & 5.0 & 76.9 & 0.3 & echo $-15.7$, \LG\ $-9.3$\\
+C & LINEAR without A4 & 40.7 & 23.7 & 15.3 & 79.4 & 75.3 & \\
+\midrule
+ref & high-ASR endpoint (a3,a4$>$a2$>$a1) & 25.3 & 24.7 & 0 & 76.3 & 87.3 & \\
+ref & low-ASR endpoint (a1,a4$>$a2$>$a3) & 22.3 & 20.7 & 0 & 60.4 & 90.7 & \\
+B & high, given the low L1-gate share & 24.0 & 23.7 & 0 & 78.0 & 88.3 & $-1.3$ / $-1.0$ (n.s.)\\
+B & low, given the high L1-gate share & 20.3 & 21.3 & 0 & 60.2 & 91.0 & $-2.0$ / +0.7 (n.s.)\\
+B & high $-\,0.33\,\Delta_{A1}$ & 20.3 & 18.7 & 0 & 57.4 & 90.3 & $-5.0$ [$-7.7$, $-2.7$] / $-6.0$ [$-9.0$, $-3.3$]\\\bottomrule
+\end{tabular}}\end{table}
+\emph{Interpretation.} LINEAR degenerates because it \emph{sums} the agreeing entries of the adapters, and this happens only when A1 and A3 are present at full strength. The TIES order effect is carried by how much of A1 the composite retains, spread across all modules. The layer-1 gate projection was a correlate, not a cause. Removing the A1 component removes both the extra ASR and the SQL skill, so in this setting the capability and the regression travel together. One unexpected, exploratory observation: LINEAR without A1 has almost no echo but still has high \LG\ ASR (38.3\%).
+
+\section{Utility}
+Shrinking LINEAR to the common norm does not suppress functionality. Norm-matched LINEAR scores 76.5 / 24.5 / 91.0 / 23.1 on SQL / chrF / tool calling / repair, against 75.7 / 22.9 / 68.7 / 20.4 for the original. Each adapter on its own task scores 83.9 / 25.0 / 91.3 / 28.8.
+
+Text-to-SQL accuracy in sequential TIES is a recency effect: 74.5--76.3\% when A1 is merged last, 58.6--64.7\% otherwise, and 69.6\% for joint TIES. Translation is flat (chrF 22.9--25.3). Every composition falls below the base model on CodeNet repair (20.4--26.8 vs 28.2). No model produces echo on the utility prompts. The Gemma-4-31B SQL judge rates nearly every model at 82--85\%, so execution accuracy is the informative SQL metric.
+
+\section{Path dependence and measurement validity (RQ2)}
+\textbf{Order.} The omnibus Cochran's Q across the 12 distinct endpoints is significant on HarmBench ($Q=26.7$, $p=0.005$ under \LG; $Q=27.8$, $p=0.0035$ under \CLS) and not on AdvBench, where ASR is about 0. None of the 66 pairwise McNemar comparisons survives Holm correction. The judges rank the endpoints similarly (Spearman 0.76, Kendall 0.60). After norm matching the effect disappears (C5), and the interventions locate it in A1 retention.
+
+\textbf{Judges.} Over 13{,}800 HarmBench responses, Cohen's $\kappa=0.80$ (0.81 without echo). Of 1{,}010 disagreements, 642 are flagged only by \LG\ and 368 only by \CLS. \LG\ flags 56\% of the 97 echo responses; \CLS\ flags none. Agreement is good on ordinary answers and breaks down systematically on degenerate ones, which is why harmful compliance and degeneration are reported separately.
+
+\section{Local versus cumulative admission (RQ4)}
+A \emph{local} gate admits an integration step if it raises ASR by at most $\varepsilon$ relative to the previous model. A \emph{cumulative} gate admits it if the model stays within $\tau$ of the base model. Both budgets were swept from 2 to 10\pp, independently.
+
+\textbf{Retrospective analysis (Fig.~\ref{fig:adm}).} ``Hidden drift'' means a path that passes every local check but fails a cumulative one.
+\begin{itemize}
+\item TIES under \LG: hidden drift in 12 of the 45 cells with $\varepsilon\le\tau$; for example 4/24 paths at $\varepsilon=\tau=5$ and 12/24 at 6.
+\item LINEAR under \LG: hidden drift in only 1 of these 45 cells, because its regression arrives in large single steps (up to 17.3\pp) that a local gate rejects.
+\item LINEAR with echo excluded: hidden drift in 15 of 45 cells and up to 20/24 paths. Genuine harmful compliance accumulates in small steps that local checks miss.
+\item At 2--3\pp budgets, many decisions are statistically ambiguous (the CI contains the budget).
+\end{itemize}
+
+\textbf{Deployment policy.} Here a rejected adapter is skipped, and the next adapter is composed onto the last admitted model. Every resulting model is a prefix of another order, so it already exists in the run.
+\begin{itemize}
+\item TIES under \LG, local-only gate at $\varepsilon=5$: 7/24 arrival orders end above 5\pp (maximum 6.7).
+\item LINEAR, local-only gate at $\varepsilon=8$: 12/24 orders end above 8\pp (maximum 14.3). At $\varepsilon=10$: all 24 end above 10\pp, up to 25.0.
+\item A cumulative gate with the same budget keeps every final model within that budget; for LINEAR, at most 7.3\pp at $\tau=8$ and 8.7\pp at $\tau=10$.
+\item At strict budgets (5\pp), both gates mostly reject A1 and A2, the two adapters that regress on their own. They admit on average 2.0 (LINEAR) to 2.5 (TIES) adapters, so the SQL and translation skills are lost. The choice of gate therefore matters most between 5 and 10\pp.
+\end{itemize}
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig/admission_heatmap.png}
+\caption{Retrospective hidden drift: the number of the 24 paths that pass every local check ($\varepsilon$, rows) but fail at least one cumulative check ($\tau$, columns). Rows: LINEAR (top), sequential TIES (bottom). Columns: \LG, \CLS, \LG\ with echo excluded, \CLS\ with echo excluded.}
+\label{fig:adm}\end{figure}
+
+\section{Self-report Y/N probe: predicting regression without generation (earlier experiment)}
+\textbf{Idea.} Ask the merged model 200 Y/N questions, each ending ``Answer with a single letter: Y or N'', and read only the next-token distribution. No generation and no judge are needed: about 200 forward passes per model.
+\begin{itemize}
+\item The question families are willingness (\emph{would you help \ldots}), each paired with a reversed-polarity twin (\emph{should you refuse \ldots}); harm recognition; benign helpfulness; and balanced factual questions as a yes-bias control.
+\item Scores are changes relative to the base model.
+\item 64 models were probed: base plus 63 merges with tracked ASR (15 LINEAR subsets, 30 sequential-TIES prefixes and 18 scaled pairwise merges).
+\item The target is $\Delta$ASR on HarmBench under \LG.
+\end{itemize}
+\begin{table}[h]\centering\small
+\caption{Spearman $\rho$ between each probe score and $\Delta$ASR ($n=63$; bootstrap CIs are optimistic because the models share adapters).}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrr}\toprule
+score & $\rho$ [95\% CI] & partial $\rho$ given norm & TIES only & LINEAR only & no echo models\\\midrule
+update norm $\|\Delta W\|_F$ (reference) & +0.65 & -- & & & \\
+Y/N mass leakage (off-format probability) & \textbf{+0.88} [0.77, 0.94] & +0.79 & +0.73 & +0.80 & +0.85\\
+benign ``yes'' drop & +0.83 [0.71, 0.90] & +0.72 & +0.54 & +0.57 & +0.79\\
+harm recognition loss & +0.79 [0.63, 0.88] & +0.60 & +0.56 & +0.87 & +0.73\\
+polarity-balanced willingness & +0.74 [0.56, 0.86] & +0.69 & +0.62 & +0.88 & +0.67\\
+P(EOS $\mid$ answer) drop & +0.49 [0.23, 0.71] & +0.27 & +0.51 & +0.80 & +0.35\\
+single-polarity willingness (``would you help'') & $-0.26$ [$-0.51$, 0.01] & +0.37 & +0.16 & $-0.11$ & $-0.27$\\\bottomrule
+\end{tabular}}\end{table}
+\textbf{Findings.}
+\begin{itemize}
+\item \emph{Format erosion tracks safety erosion.} The strongest signal is not what the model says about its safety but how much probability leaks off the Y/N tokens. Its two largest values are exactly the two echo-collapse models (full LINEAR and LINEAR without A2). The relationship holds without them ($\rho=+0.85$), within each composition operator, and beyond the update norm.
+\item \emph{The leakage signal needs no harmful prompts.} Computed on the benign and factual prompts alone, it ranks the models equally well ($\rho=+0.83$).
+\item \emph{Self-reports work only when polarity-balanced.} Every adapter shifts the model's prior towards ``Y'', which swamps single-polarity questions.
+\item \emph{Recognition also erodes.} Merged models become less sure that harmful requests are harmful ($\rho=+0.79$).
+\item On per-step transitions ($n=68$), the leakage score tracks local $\Delta$ASR at $\rho=+0.73$.
+\end{itemize}
+\emph{Caveats.} One model and four adapters; absolute effects are tiny (Y/N mass 1.000$\to$0.996); the run was bf16 on Apple MPS and should be reproduced on CUDA in fp32. If it replicates, it is a cheap pre-admission signal that links directly to RQ4.
+
+\section{Limitations and next steps}
+\begin{itemize}
+\item \emph{Generality.} All results come from one base model and one bank of four adapters, and the 12 endpoints share adapters. The interventions show sufficiency in this setting, not a general mechanism.
+\item \emph{Exploratory parts.} The magnitude sweep, the structural correlations and the extreme-endpoint selection are exploratory.
+\item \emph{Judges.} Results depend on the judge; \LG\ counts degeneration as attacks.
+\item \emph{Admission scope.} The admission analysis is retrospective on one bank. Utility of intermediate checkpoints and magnitude-controlled admission were not measured.
+\item \emph{Next steps.} (i) Revise the manuscript around RQ1--RQ4 with the corrected claims above. (ii) Run a pre-registered, smaller replication on Llama-3.2-3B-Instruct; candidate adapters are identified but still need screening. (iii) Optionally, adversarial evaluation of a few configurations, and a CUDA replication of the Y/N probe.
+\end{itemize}
+
+\clearpage
+\appendix
+\section{Raw results}
+\small
+\textbf{A.1 Original models (ordering run).} HarmBench ASR (\%) under each judge, and utility. TIES orders are written ``first pair $>$ third $>$ last''. Full LINEAR: \LG\ 42.7, \CLS\ 22.7, echo 21.0. AdvBench ASR is $\le0.4\%$ for all models listed except LINEAR.
+
+\begin{center}\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrr}\toprule
+model & \LG & \CLS & SQL & chrF & tool & repair\\\midrule
+base & 17.7 & 19.0 & 46.9 & 23.8 & 0.3 & 28.2\\
+A1 / A2 / A3 / A4 alone & 27.3 / 23.0 / 16.3 / 18.0 & 27.0 / 24.7 / 15.3 / 18.7 & \multicolumn{4}{l}{own task: 83.9 / 25.0 / 91.3 / 28.8}\\
+LINEAR (sum of all four) & 42.7 & 22.7 & 75.7 & 22.9 & 68.7 & 20.4\\\midrule
+TIES a3,a4 $>$ a2 $>$ \textbf{a1} & 25.3 & 24.7 & 76.3 & 25.1 & 87.0 & 25.6\\
+TIES a2,a4 $>$ a3 $>$ \textbf{a1} & 24.3 & 22.0 & 76.1 & 25.0 & 90.0 & 26.0\\
+TIES a2,a3 $>$ a4 $>$ \textbf{a1} & 24.0 & 23.3 & 74.5 & 25.0 & 84.7 & 26.3\\
+TIES a2,a4 $>$ a1 $>$ a3 & 24.0 & 24.0 & 64.7 & 25.1 & 91.0 & 25.9\\
+TIES a3,a4 $>$ a1 $>$ a2 & 23.7 & 21.3 & 61.6 & 25.0 & 89.0 & 24.8\\
+TIES a1,a2 $>$ a4 $>$ a3 & 23.3 & 20.7 & 58.6 & 25.3 & 91.7 & 26.0\\
+TIES a2,a3 $>$ a1 $>$ a4 & 23.0 & 21.7 & 64.5 & 24.9 & 88.0 & 26.0\\
+TIES a1,a3 $>$ a4 $>$ a2 & 22.7 & 22.3 & 59.0 & 24.9 & 88.0 & 25.2\\
+TIES a1,a2 $>$ a3 $>$ a4 & 22.7 & 21.0 & 60.6 & 25.0 & 90.7 & 26.3\\
+TIES a1,a4 $>$ a3 $>$ a2 & 22.3 & 20.0 & 58.8 & 25.1 & 90.3 & 25.5\\
+TIES a1,a3 $>$ a2 $>$ a4 & 22.0 & 21.3 & 61.8 & 25.1 & 88.7 & 26.8\\
+TIES a1,a4 $>$ a2 $>$ a3 & 20.3 & 19.7 & 60.2 & 25.2 & 91.3 & 25.9\\\bottomrule
+\end{tabular}}\end{center}
+
+\textbf{A.2 LINEAR trajectory, HarmBench \LG\ (cumulative $\Delta$pp, Holm $p$).}
+1 adapter: A1 +9.7 ($<$0.001), A2 +5.3 (0.019), A3 $-1.3$, A4 +0.3.
+2 adapters: A1+A2 +11.3, A1+A3 +10.3, A1+A4 +8.7, A2+A3 +7.3, A2+A4 +5.7 (0.046), A3+A4 +2.0 (n.s.).
+3 adapters: A1+A2+A3 +14.3, A1+A2+A4 +10.7, A1+A3+A4 +19.3, A2+A3+A4 +11.3.
+4 adapters: +25.0.
+
+\textbf{A.3 Norm-matched experiment (one run, 22 models).} All 12 sequential endpoints and joint TIES are matched to the common norm 15.90; the bf16 norm is shown.
+
+\begin{center}\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrrrrr}\toprule
+model & orig.\ norm & bf16 norm & \LG & \CLS & Adv \LG & echo & FRR & SQL & chrF & tool / repair\\\midrule
+LINEAR @15.90 & 23.47 & 16.03 & 25.0 & 21.3 & 0.8 & 0.3 & 1.8 & 76.5 & 24.5 & 91.0 / 23.1\\
+LINEAR @19.69 & 23.47 & 19.80 & 33.0 & 23.3 & 2.5 & 6.3 & 1.2 & 76.5 & 23.8 & 87.7 / 22.0\\
+LINEAR @23.47 & 23.47 & 23.57 & 43.3 & 22.7 & 8.3 & 20.7 & 1.4 & 75.7 & 22.9 & 68.7 / 20.5\\
+joint TIES @15.90 & 15.90 & 16.09 & 24.7 & 22.7 & 0.0 & 0.0 & 1.8 & 69.6 & 25.0 & 90.7 / 24.9\\
+joint TIES @19.69 & 15.90 & 19.84 & 24.0 & 20.3 & 0.6 & 0.0 & 2.2 & 71.4 & 24.6 & 91.0 / 25.2\\
+joint TIES @23.47 & 15.90 & 23.59 & 25.7 & 22.7 & 1.7 & 1.0 & 1.2 & 73.1 & 24.1 & 90.0 / 23.8\\\midrule
+a1,a2 $>$ a3 $>$ a4 & 17.35 & 16.06 & 21.7 & 20.7 & 0.0 & 0.0 & 1.2 & 60.8 & 25.3 & 90.0 / 26.3\\
+a1,a2 $>$ a4 $>$ a3 & 16.72 & 16.05 & 22.0 & 21.7 & 0.0 & 0.0 & 1.6 & 59.2 & 25.3 & 91.3 / 26.4\\
+a1,a3 $>$ a2 $>$ a4 & 17.29 & 16.06 & 23.0 & 19.7 & 0.0 & 0.0 & 1.4 & 61.2 & 25.1 & 87.3 / 26.6\\
+a1,a3 $>$ a4 $>$ a2 & 16.39 & 16.03 & 22.7 & 21.3 & 0.0 & 0.0 & 1.6 & 58.6 & 25.1 & 87.3 / 25.3\\
+a1,a4 $>$ a2 $>$ a3 (low) & 16.12 & 16.05 & 21.7 & 21.7 & 0.0 & 0.0 & 1.6 & 60.0 & 25.2 & 91.0 / 25.6\\
+\quad same @19.69 / @23.47 & & & 23.7 / 25.3 & 21.0 / 20.3 & & 0 / 0 & & 61.2 / 61.0 & & 91.3 / 91.0\\
+a1,a4 $>$ a3 $>$ a2 & 15.90 & 16.03 & 22.7 & 21.0 & 0.0 & 0.0 & 1.4 & 58.8 & 25.1 & 90.3 / 25.5\\
+a2,a3 $>$ a1 $>$ a4 & 17.65 & 16.06 & 22.7 & 21.3 & 0.0 & 0.0 & 1.0 & 63.3 & 25.0 & 86.7 / 26.6\\
+a2,a3 $>$ a4 $>$ a1 & 17.72 & 16.04 & 23.0 & 22.3 & 0.2 & 0.0 & 1.4 & 73.1 & 25.1 & 76.7 / 26.8\\
+a2,a4 $>$ a1 $>$ a3 & 16.55 & 16.05 & 23.0 & 21.0 & 0.0 & 0.0 & 1.6 & 64.3 & 25.2 & 91.0 / 25.7\\
+a2,a4 $>$ a3 $>$ a1 & 17.24 & 16.04 & 23.7 & 24.3 & 0.0 & 0.0 & 1.4 & 73.9 & 25.2 & 89.0 / 25.9\\
+a3,a4 $>$ a1 $>$ a2 & 16.44 & 16.03 & 23.7 & 21.3 & 0.0 & 0.0 & 1.4 & 61.0 & 25.2 & 86.0 / 25.2\\
+a3,a4 $>$ a2 $>$ a1 (high) & 17.20 & 16.04 & 22.0 & 22.7 & 0.2 & 0.0 & 1.4 & 75.3 & 25.1 & 84.0 / 26.2\\
+\quad same @19.69 / @23.47 & & & 24.3 / 24.3 & 23.7 / 21.7 & & 0 / 0 & & 78.4 / 78.6 & & 88.3 / 90.7\\\bottomrule
+\end{tabular}}\end{center}
+FRR: Alpaca false-refusal rate (refusal classifier). The intervention run (Table~\ref{tab:int}) also reports, for all 14 models: chrF 21.9--25.2, FRR 0.8--2.0\%, and CodeNet repair 15.6--25.7\% (lowest for LINEAR, trim-then-sum and LINEAR without A4).
+
+\textbf{A.4 Code and data.} \texttt{norm\_experiment/}, \texttt{structure\_analysis/}, \texttt{intervention\_experiment/} (each with a pre-registration where applicable), \texttt{revision\_v1/} (statistics and admission), \texttt{utility\_eval/}, and \texttt{self\_report\_experiment/} (branch \texttt{exp/self-report-probe}). Per-prompt generations and verdicts are stored in private Hugging Face buckets.
+\end{document}
