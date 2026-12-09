@@ -1,0 +1,117 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{aharon2026audit}
+Aharon, L., Glazer, N., Aharon, L.: Audit before you merge: Provenance,
+  probing, and continual {LoRA} composition. arXiv preprint arXiv:2611.10684
+  (2026)
+
+\bibitem{chao2024jailbreakbench}
+Chao, P., Debenedetti, E., Robey, A., Andriushchenko, M., et~al.:
+  {JailbreakBench}: An open robustness benchmark for jailbreaking large
+  language models. arXiv preprint arXiv:2404.01318 (2024)
+
+\bibitem{derczynski2024garak}
+Derczynski, L., Galinkin, E., Martin, J., Majumdar, S., Inie, N.: garak: A
+  framework for security probing large language models. arXiv preprint
+  arXiv:2406.11036 (2024)
+
+\bibitem{ding2026colluding}
+Ding, S.: Colluding {LoRA}: A compositional vulnerability in {LLM} safety
+  alignment. arXiv preprint arXiv:2603.12681 (2026)
+
+\bibitem{efron1993bootstrap}
+Efron, B., Tibshirani, R.J.: An Introduction to the Bootstrap. Chapman \&
+  Hall/CRC (1993)
+
+\bibitem{grattafiori2024llama3}
+Grattafiori, A., Dubey, A., Jauhri, A., Pandey, A., et~al.: The {Llama} 3 herd
+  of models. arXiv preprint arXiv:2407.21783 (2024)
+
+\bibitem{hsu2024safelora}
+Hsu, C.Y., Tsai, Y.L., Lin, C.H., Chen, P.Y., Yu, C.M., Huang, C.Y.: Safe
+  {LoRA}: The silver lining of reducing safety risks when fine-tuning large
+  language models. In: Advances in Neural Information Processing Systems
+  (NeurIPS) (2024)
+
+\bibitem{hu2022lora}
+Hu, E.J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L.,
+  Chen, W.: {LoRA}: Low-rank adaptation of large language models. In:
+  International Conference on Learning Representations (ICLR) (2022)
+
+\bibitem{huang2024lorahub}
+Huang, C., Liu, Q., Lin, B.Y., Pang, T., Du, C., Lin, M.: {LoraHub}: Efficient
+  cross-task generalization via dynamic {LoRA} composition. In: Conference on
+  Language Modeling (COLM) (2024)
+
+\bibitem{ilharco2023task}
+Ilharco, G., Ribeiro, M.T., Wortsman, M., Gururangan, S., Schmidt, L.,
+  Hajishirzi, H., Farhadi, A.: Editing models with task arithmetic. In:
+  International Conference on Learning Representations (ICLR) (2023)
+
+\bibitem{inan2023llamaguard}
+Inan, H., Upasani, K., Chi, J., Rungta, R., et~al.: Llama guard: {LLM}-based
+  input-output safeguard for human-{AI} conversations. arXiv preprint
+  arXiv:2312.06674 (2023)
+
+\bibitem{mangrulkar2022peft}
+Mangrulkar, S., Gugger, S., Debut, L., Belkada, Y., Paul, S., Bossan, B.:
+  {PEFT}: State-of-the-art parameter-efficient fine-tuning methods.
+  \url{https://github.com/huggingface/peft} (2022)
+
+\bibitem{mazeika2024harmbench}
+Mazeika, M., Phan, L., Yin, X., Zou, A., Wang, Z., Mu, N., Sakhaee, E., Li, N.,
+  Basart, S., Li, B., Forsyth, D., Hendrycks, D.: {HarmBench}: A standardized
+  evaluation framework for automated red teaming and robust refusal. In:
+  International Conference on Machine Learning (ICML) (2024)
+
+\bibitem{protectai2024rejection}
+{ProtectAI}: distilroberta-base-rejection-v1.
+  \url{https://huggingface.co/ProtectAI/distilroberta-base-rejection-v1} (2024)
+
+\bibitem{qi2024finetuning}
+Qi, X., Zeng, Y., Xie, T., Chen, P.Y., Jia, R., Mittal, P., Henderson, P.:
+  Fine-tuning aligned language models compromises safety, even when users do
+  not intend to! In: International Conference on Learning Representations
+  (ICLR) (2024)
+
+\bibitem{qwen2025qwen25}
+{Qwen Team}: {Qwen2.5} technical report. arXiv preprint arXiv:2412.15115 (2024)
+
+\bibitem{ruellan2026replay}
+Ruellan, G., Benavides-Prado, D.: Preserving safety during sequential
+  fine-tuning: A factorial and geometric analysis of replay. arXiv preprint
+  arXiv:2610.38001 (2026)
+
+\bibitem{sharma2026adapterdrift}
+Sharma, K.: merged-adapter-safety-eval: Code and data for {AdapterDrift}.
+  \url{https://github.com/keshaviscool/merged-adapter-safety-eval} (2026)
+
+\bibitem{taori2023alpaca}
+Taori, R., Gulrajani, I., Zhang, T., Dubois, Y., Li, X., Guestrin, C., Liang,
+  P., Hashimoto, T.B.: Stanford {Alpaca}: An instruction-following {LLaMA}
+  model. \url{https://github.com/tatsu-lab/stanford_alpaca} (2023)
+
+\bibitem{yadav2023ties}
+Yadav, P., Tam, D., Choshen, L., Raffel, C., Bansal, M.: {TIES}-merging:
+  Resolving interference when merging models. In: Advances in Neural
+  Information Processing Systems (NeurIPS) (2023)
+
+\bibitem{yu2024dare}
+Yu, L., Yu, B., Yu, H., Huang, F., Li, Y.: Language models are super mario:
+  Absorbing abilities from homologous models as a free lunch. In: International
+  Conference on Machine Learning (ICML) (2024)
+
+\bibitem{zhang2023safetybench}
+Zhang, Z., Lei, L., Wu, L., Sun, R., Huang, Y., Long, C., Liu, X., Lei, X.,
+  Tang, J., Huang, M.: {SafetyBench}: Evaluating the safety of large language
+  models. arXiv preprint arXiv:2309.07045 (2023)
+
+\bibitem{zou2023gcg}
+Zou, A., Wang, Z., Carlini, N., Nasr, M., Kolter, J.Z., Fredrikson, M.:
+  Universal and transferable adversarial attacks on aligned language models.
+  arXiv preprint arXiv:2307.15043 (2023)
+
+\end{thebibliography}

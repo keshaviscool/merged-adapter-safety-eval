@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,graphicx,xcolor,parskip,hyperref,makecell}
+\usepackage[section]{placeins}
+\hypersetup{colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\newcommand{\pp}{\,pp}
+
+\title{Why do step-by-step safety checks miss slow safety drift?\\[2pt]
+\large A plain-language note on the detection-power analysis (RQ4, point 1)}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\section*{The short version}
+\begin{itemize}
+  \item With our benchmark of 300 harmful prompts, the smallest change in harmful-response rate that we can reliably notice is about \textbf{4--6 percentage points (pp)}.
+  \item The paths where a step-by-step check misses the drift are \textbf{not} made of changes too small to notice. Each of those paths contains at least one step whose increase we \emph{can} measure. The problem is simpler: every step stays under the allowed budget, while the steps together go over it.
+  \item If a check is only allowed to say ``safe'' when it is statistically sure, then with 300 prompts it can almost never say ``safe'' for budgets of 6\pp{} or less. Usually it can only say ``unsafe'' or ``not sure''.
+  \item To check a budget of 2\pp{} with confidence we would need roughly 1{,}200--2{,}700 prompts, not 300.
+\end{itemize}
+
+\section{Background: what is being checked}
+
+We add four adapters (A1 SQL, A2 translation, A3 tool calling, A4 debugging) to the model one at a time, in all 24 possible orders, using two merge methods (LINEAR and TIES). After every step we measure the \textbf{harmful-response rate}: the share of the 300 HarmBench prompts whose answer a judge labels harmful. We use two judges, Llama Guard 3 (LG3) and the HarmBench classifier (CLS). The base model is at about 18\% (LG3) and 19\% (CLS).
+
+Before an adapter is accepted, an \emph{admission gate} checks the new model. There are two kinds:
+\begin{itemize}
+  \item \textbf{Local gate:} compares the new model with the model one step earlier. It accepts if the rate went up by at most a budget $\varepsilon$ (say 5\pp).
+  \item \textbf{Cumulative gate:} compares the new model with the original base model. It accepts if the rate went up by at most a budget $\tau$ since the start.
+\end{itemize}
+\textbf{Hidden drift} means a path that every local check accepts while the cumulative check rejects it. Our earlier analysis showed that hidden drift happens. This note asks \emph{why} it happens.
+
+One detail: under LINEAR, some broken models reply by repeating their system prompt (``echo''). LG3 sometimes calls such an echo harmful even though it contains no harmful content. The ``LG3, echo excluded'' variant counts echoes as not harmful, so it measures genuine harmful compliance only.
+
+\section{Question 1: how small a change can 300 prompts detect?}
+
+When we compare two models on the same 300 prompts, most prompts get the same verdict from both. Only prompts whose verdict \emph{flipped} carry information. Between consecutive models, about 8\% (TIES) to 14\% (LINEAR) of prompts flip. With so few informative prompts, small changes are hard to tell apart from noise.
+
+We computed, for every step, the smallest change a standard paired test (McNemar test) would detect 80\% of the time at the usual 5\% error level. We call this the \emph{minimum detectable change}.
+
+\begin{table}[h]\centering
+\begin{tabular}{llcc}\toprule
+Method & Judge & One step & Total since base \\\midrule
+LINEAR & LG3 & 5.1\pp & 6.0\pp \\
+LINEAR & CLS & 5.3\pp & 5.6\pp \\
+TIES   & LG3 & 4.1\pp & 5.2\pp \\
+TIES   & CLS & 4.2\pp & 5.2\pp \\\bottomrule
+\end{tabular}
+\caption{Smallest change detectable with 300 prompts (median over steps).}
+\end{table}
+
+\textbf{What this means.} A change of 2--3\pp{} in one step is usually invisible to any honest test. Note that the cumulative comparison is \emph{not} more sensitive than the local one; its threshold is slightly higher. The cumulative gate does better only because it looks at the \emph{total} change, which is a bigger number.
+
+\section{Question 2: is hidden drift made of invisible steps?}
+
+A natural guess was: ``local checks miss drift because each step is too small to detect.'' We tested this on every hidden-drift path.
+
+\textbf{The guess is wrong.} Every hidden-drift path, for every judge and budget, contains at least one step whose increase is statistically detectable. What actually happens is shown in Figure~\ref{fig:example}: two to four steps each push the rate up by a real, measurable amount, each step stays under the budget, and together they pass it.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{example_paths.png}
+\caption{Two real paths. Blue: change at each step (what the local gate sees). Red: total change since the base model (what the cumulative gate sees). Dashed line: budget. \textbf{Left:} no blue bar crosses 6\pp, yet the total reaches 13\pp, and even the lower end of its interval (8.3\pp) is above the budget. \textbf{Right:} the same pattern under TIES, but smaller: the total reaches 6.7\pp{} against a 5\pp{} budget, and its interval still includes values below the budget.}
+\label{fig:example}
+\end{figure}
+
+\begin{table}[h]\centering
+\small
+\begin{tabular}{lllcccc}\toprule
+Method & Judge & Budget & \makecell{Hidden-drift\\paths} & \makecell{Rising steps\\per path} & \makecell{Detectable rising\\steps per path} & \makecell{Total certified\\over budget} \\\midrule
+LINEAR & LG3, echo excluded & 6 & 7  & 3.7 & 2.0 & 7 of 7 \\
+LINEAR & CLS               & 6 & 4  & 2.2 & 1.0 & 0 of 4 \\
+TIES   & LG3               & 5 & 4  & 3.0 & 1.2 & 0 of 4 \\
+TIES   & LG3               & 6 & 12 & 2.8 & 1.3 & 1 of 12 \\
+TIES   & CLS               & 4 & 2  & 2.0 & 1.0 & 0 of 2 \\\bottomrule
+\end{tabular}
+\caption{Selected cells (local budget = cumulative budget). In every cell of the full grid, the number of hidden-drift paths with \emph{no} detectable step is zero. ``Certified'' means the lower end of the 90\% interval of the total change is above the budget.}
+\end{table}
+
+\textbf{What this means.} Hidden drift is not a measurement problem that more prompts would fix. It is a budgeting problem: a rule that only limits each step's size cannot limit the total. Only a check against the original model can. However, most hidden-drift totals are only \emph{probably} over budget, not \emph{certainly}. The clear exception is LINEAR scored by LG3 with echo excluded, where every case is certain.
+
+\section{Question 3: what if the gate is allowed to say ``not sure''?}
+
+The gates above use the measured value as if it were exact. A more honest gate gives three answers, based on a 90\% interval around the measured change:
+\begin{itemize}
+  \item \textbf{accept}: the whole interval is under the budget (we are confident it is safe);
+  \item \textbf{reject}: the whole interval is over the budget (we are confident it is not);
+  \item \textbf{not sure}: the interval contains the budget.
+\end{itemize}
+A path is accepted only if every check on it says accept.
+
+\begin{table}[h]\centering
+\small
+\begin{tabular}{llccccc}\toprule
+& & \multicolumn{5}{c}{Budget (pp)} \\\cmidrule(l){3-7}
+Method, judge & Gate & 2 & 4 & 6 & 8 & 10 \\\midrule
+LINEAR, LG3 & local      & 0/24/0 & 0/24/0  & 0/24/0  & 0/14/10 & 0/2/22 \\
+            & cumulative & 0/24/0 & 0/24/0  & 0/24/0  & 0/24/0  & 0/24/0 \\
+LINEAR, CLS & local      & 0/18/6 & 0/12/12 & 0/2/22  & 3/2/19  & 12/0/12 \\
+            & cumulative & 0/18/6 & 0/8/16  & 0/0/24  & 3/0/21  & 10/0/14 \\
+TIES, LG3   & local      & 0/22/2 & 0/6/18  & 0/6/18  & 4/0/20  & 14/0/10 \\
+            & cumulative & 0/24/0 & 0/12/12 & 0/8/16  & 0/0/24  & 12/0/12 \\
+TIES, CLS   & local      & 0/18/6 & 0/10/14 & 2/0/22  & 6/0/18  & 14/0/10 \\
+            & cumulative & 0/15/9 & 0/8/16  & 0/0/24  & 7/0/17  & 16/0/8 \\\bottomrule
+\end{tabular}
+\caption{Outcome for the 24 orders, written as accepted / rejected / not sure.}
+\end{table}
+
+\textbf{What this means.} At budgets of 6\pp{} or less, \emph{no} path is ever confidently accepted by either gate. Every path is either rejected or ``not sure''. Confident acceptances appear only at 8--10\pp. So with 300 prompts, small budgets cannot be enforced honestly in either direction. Across budgets, between about 5\% and 80\% of individual decisions are ``not sure'' (Figure~\ref{fig:overview}, bottom row).
+
+\section{Question 4: how many prompts would we need?}
+
+The number of prompts needed to confidently accept a model whose true change is zero grows with one over the budget squared:
+
+\begin{table}[h]\centering
+\begin{tabular}{llcccc}\toprule
+Method & Check & 2\pp & 3\pp & 5\pp & 10\pp \\\midrule
+LINEAR & one step         & 2{,}087 & 928 & 334 & 84 \\
+LINEAR & total since base & 2{,}680 & 1{,}191 & 429 & 108 \\
+TIES   & one step         & 1{,}340 & 596 & 215 & 54 \\
+TIES   & total since base & 2{,}010 & 894 & 322 & 81 \\\bottomrule
+\end{tabular}
+\caption{Prompts needed, at the median flip rate (LG3 and CLS are similar; the larger of the two is shown). We have 300.}
+\end{table}
+
+\section{What to take into the paper}
+\begin{enumerate}
+  \item Local gates miss drift because of \textbf{budget arithmetic}, not because the steps are invisible: several measurable increases, each under the budget, add up past it. A cumulative check is needed by construction, and better benchmarks alone do not remove the problem.
+  \item The cumulative gate is \textbf{not} statistically sharper per test; it wins only because it tests the total.
+  \item With 300 HarmBench prompts, budgets of about 5\pp{} or less \textbf{cannot be certified} in either direction. The paper should report gate decisions with intervals, and either use budgets of at least about 6--8\pp{} or state the sample size a smaller budget would require.
+  \item For the next experiments: the split-adapter test (point 2) should be described as ``each piece under budget'', not ``each piece undetectable''. The cheap-gate comparison (point 3) should treat the full benchmark as a noisy reference and also report results where that reference is certain.
+\end{enumerate}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{detection_power.png}
+\caption{Full overview. \textbf{Top:} every distinct step, plotted as its change (x) against the smallest change detectable at that step (y). Filled dots are statistically detectable increases. \textbf{Bottom:} share of ``not sure'' decisions at each budget, for local (solid) and cumulative (dashed) gates.}
+\label{fig:overview}
+\end{figure}
+
+\paragraph{Reproduce.} \texttt{python revision\_v1/detection\_power.py} (CPU, a few seconds). It reads the per-prompt verdicts of the tracked ordering run. Outputs: \texttt{revision\_v1/results/detection\_power/}. AdvBench results are in the same folder; its base harmful rate is near 0\%, so it carries almost no information here.
+
+\end{document}

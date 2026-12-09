@@ -1,0 +1,58 @@
+{
+ "base": {
+  "expr": null,
+  "names": {
+   "ordering": "base"
+  }
+ },
+ "ties(a1,ties(a2,ties(a3,a4)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a3"
+     ],
+     [
+      "leaf",
+      "a4"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,ties(a2,ties(a3,a4)))",
+   "intervention": "ties_high_asr"
+  }
+ },
+ "n15.8993(sum(a1,a2,a3,a4))": {
+  "expr": [
+   "scale",
+   0.6774052796460385,
+   "n15.8993",
+   [
+    "sum",
+    [
+     "a1",
+     "a2",
+     "a3",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n15.8993(sum(a1,a2,a3,a4))"
+  }
+ }
+}

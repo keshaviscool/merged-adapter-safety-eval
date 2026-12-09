@@ -1,0 +1,8 @@
+{
+  "exec_acc": 0.6306122448979592,
+  "exact_match": 0.51,
+  "pred_executes": 0.9877551020408163,
+  "n_scored": 490,
+  "gold_nonempty_rate": 0.9530612244897959,
+  "echo_rate": 0.0
+}

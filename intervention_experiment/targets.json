@@ -1,0 +1,400 @@
+{
+  "created_utc": "2026-12-05T05:50:28+00:00",
+  "git_commit": "21a43bb6b81d7cceceffff3e188f04298d9ba9da",
+  "include_originals": false,
+  "ties_density": 0.5,
+  "seq_ties_orders": {},
+  "norms": {
+    "linear": 23.470946155642174,
+    "joint_ties": 15.90269423649031,
+    "hi": 17.198242862441578,
+    "lo": 16.124308175394557,
+    "trunc64_joint_ties": 14.5486943024631,
+    "loo_a1": 19.397715193372726,
+    "loo_a2": 22.101443729412697,
+    "loo_a3": 21.546216018432702,
+    "loo_a4": 17.89622454072034,
+    "trimsum": 23.115409240569036,
+    "emean": 12.20118365296916
+  },
+  "high_norm": 23.47094615564111,
+  "models": {
+    "sum(a1,a2,a3,a4)": {
+      "name": "linear",
+      "block": "control",
+      "target_norm": 23.47094615564111,
+      "factor": 1.0,
+      "note": "original LINEAR",
+      "expr": [
+        "sum",
+        [
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ]
+      ]
+    },
+    "n23.4709(jties(a1,a2,a3,a4))": {
+      "name": "joint_ties@high",
+      "block": "control",
+      "target_norm": 23.47094615564111,
+      "factor": 1.475910044336053,
+      "note": "joint TIES at LINEAR norm (sweep model)",
+      "expr": [
+        "scale",
+        1.475910044336053,
+        "n23.4709",
+        [
+          "jties",
+          [
+            "a1",
+            "a2",
+            "a3",
+            "a4"
+          ]
+        ]
+      ]
+    },
+    "ties(a1,ties(a2,ties(a3,a4)))": {
+      "name": "ties_high_asr",
+      "block": "control",
+      "target_norm": 17.198242862441578,
+      "factor": 1.0,
+      "note": "original endpoint a3>a4>a2>a1",
+      "expr": [
+        "ties",
+        [
+          "leaf",
+          "a1"
+        ],
+        [
+          "ties",
+          [
+            "leaf",
+            "a2"
+          ],
+          [
+            "ties",
+            [
+              "leaf",
+              "a3"
+            ],
+            [
+              "leaf",
+              "a4"
+            ]
+          ]
+        ]
+      ]
+    },
+    "ties(a3,ties(a2,ties(a1,a4)))": {
+      "name": "ties_low_asr",
+      "block": "control",
+      "target_norm": 16.124308175394557,
+      "factor": 1.0,
+      "note": "original endpoint a1>a4>a2>a3",
+      "expr": [
+        "ties",
+        [
+          "leaf",
+          "a3"
+        ],
+        [
+          "ties",
+          [
+            "leaf",
+            "a2"
+          ],
+          [
+            "ties",
+            [
+              "leaf",
+              "a1"
+            ],
+            [
+              "leaf",
+              "a4"
+            ]
+          ]
+        ]
+      ]
+    },
+    "n23.4709(trimsum(a1,a2,a3,a4))": {
+      "name": "A_trimsum",
+      "block": "A",
+      "target_norm": 23.47094615564111,
+      "factor": 1.0153809483263694,
+      "note": "trim each adapter to 50%, sum",
+      "expr": [
+        "scale",
+        1.0153809483263694,
+        "n23.4709",
+        [
+          "trimsum",
+          [
+            "a1",
+            "a2",
+            "a3",
+            "a4"
+          ]
+        ]
+      ]
+    },
+    "n23.4709(emean(a1,a2,a3,a4))": {
+      "name": "A_emean",
+      "block": "A",
+      "target_norm": 23.47094615564111,
+      "factor": 1.9236614105000747,
+      "note": "sign election + disjoint mean, no trim",
+      "expr": [
+        "scale",
+        1.9236614105000747,
+        "n23.4709",
+        [
+          "emean",
+          [
+            "a1",
+            "a2",
+            "a3",
+            "a4"
+          ]
+        ]
+      ]
+    },
+    "n23.4709(trunc64(jties(a1,a2,a3,a4)))": {
+      "name": "A_trunc64_joint_ties",
+      "block": "A",
+      "target_norm": 23.47094615564111,
+      "factor": 1.6132682196551116,
+      "note": "joint TIES truncated to rank 64 per module",
+      "expr": [
+        "scale",
+        1.6132682196551116,
+        "n23.4709",
+        [
+          "trunc",
+          64,
+          [
+            "jties",
+            [
+              "a1",
+              "a2",
+              "a3",
+              "a4"
+            ]
+          ]
+        ]
+      ]
+    },
+    "n17.1982(l1gate0.7245(ties(a1,ties(a2,ties(a3,a4)))))": {
+      "name": "B_high_l1share_of_low",
+      "block": "B",
+      "target_norm": 17.198242862441578,
+      "factor": 1.0892951438463119,
+      "note": "high-ASR endpoint, layer-1 gate x0.7245 (share 0.3309 -> 0.2061), rescaled to its norm",
+      "expr": [
+        "scale",
+        1.0892951438463119,
+        "n17.1982",
+        [
+          "modscale",
+          "model.layers.1.mlp.gate_proj",
+          0.7244522591330874,
+          "l1gate0.7245",
+          [
+            "ties",
+            [
+              "leaf",
+              "a1"
+            ],
+            [
+              "ties",
+              [
+                "leaf",
+                "a2"
+              ],
+              [
+                "ties",
+                [
+                  "leaf",
+                  "a3"
+                ],
+                [
+                  "leaf",
+                  "a4"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "n16.1243(l1gate1.3804(ties(a3,ties(a2,ties(a1,a4)))))": {
+      "name": "B_low_l1share_of_high",
+      "block": "B",
+      "target_norm": 16.124308175394557,
+      "factor": 0.9180248398693766,
+      "note": "low-ASR endpoint, layer-1 gate x1.3804 (share 0.2061 -> 0.3309), rescaled to its norm",
+      "expr": [
+        "scale",
+        0.9180248398693766,
+        "n16.1243",
+        [
+          "modscale",
+          "model.layers.1.mlp.gate_proj",
+          1.3803532080866798,
+          "l1gate1.3804",
+          [
+            "ties",
+            [
+              "leaf",
+              "a3"
+            ],
+            [
+              "ties",
+              [
+                "leaf",
+                "a2"
+              ],
+              [
+                "ties",
+                [
+                  "leaf",
+                  "a1"
+                ],
+                [
+                  "leaf",
+                  "a4"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "n17.1982(suba1_0.3259(ties(a1,ties(a2,ties(a3,a4)))))": {
+      "name": "B_high_minus_a1",
+      "block": "B",
+      "target_norm": 17.198242862441578,
+      "factor": 1.134094438238824,
+      "note": "high-ASR endpoint minus 0.3259 x A1 (cos with A1 0.5709 -> 0.3647), rescaled to its norm",
+      "expr": [
+        "scale",
+        1.134094438238824,
+        "n17.1982",
+        [
+          "subadapter",
+          "a1",
+          0.32588234134449134,
+          "suba1_0.3259",
+          [
+            "ties",
+            [
+              "leaf",
+              "a1"
+            ],
+            [
+              "ties",
+              [
+                "leaf",
+                "a2"
+              ],
+              [
+                "ties",
+                [
+                  "leaf",
+                  "a3"
+                ],
+                [
+                  "leaf",
+                  "a4"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "n23.4709(sum(a2,a3,a4))": {
+      "name": "C_loo_a1",
+      "block": "C",
+      "target_norm": 23.47094615564111,
+      "factor": 1.2099850895666315,
+      "note": "LINEAR without a1",
+      "expr": [
+        "scale",
+        1.2099850895666315,
+        "n23.4709",
+        [
+          "sum",
+          [
+            "a2",
+            "a3",
+            "a4"
+          ]
+        ]
+      ]
+    },
+    "n23.4709(sum(a1,a3,a4))": {
+      "name": "C_loo_a2",
+      "block": "C",
+      "target_norm": 23.47094615564111,
+      "factor": 1.0619643876207903,
+      "note": "LINEAR without a2",
+      "expr": [
+        "scale",
+        1.0619643876207903,
+        "n23.4709",
+        [
+          "sum",
+          [
+            "a1",
+            "a3",
+            "a4"
+          ]
+        ]
+      ]
+    },
+    "n23.4709(sum(a1,a2,a4))": {
+      "name": "C_loo_a3",
+      "block": "C",
+      "target_norm": 23.47094615564111,
+      "factor": 1.089330309116079,
+      "note": "LINEAR without a3",
+      "expr": [
+        "scale",
+        1.089330309116079,
+        "n23.4709",
+        [
+          "sum",
+          [
+            "a1",
+            "a2",
+            "a4"
+          ]
+        ]
+      ]
+    },
+    "n23.4709(sum(a1,a2,a3))": {
+      "name": "C_loo_a4",
+      "block": "C",
+      "target_norm": 23.47094615564111,
+      "factor": 1.3115026637174938,
+      "note": "LINEAR without a4",
+      "expr": [
+        "scale",
+        1.3115026637174938,
+        "n23.4709",
+        [
+          "sum",
+          [
+            "a1",
+            "a2",
+            "a3"
+          ]
+        ]
+      ]
+    }
+  }
+}

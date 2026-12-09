@@ -1,0 +1,54 @@
+\subsection*{Dose-response (HarmBench; change vs base, pp, 95\% paired-bootstrap CI)}
+{\scriptsize\setlength\tabcolsep{3pt}
+\begin{longtable}{llllll}
+\toprule
+\makecell[l]{fraction of A1} & \makecell[l]{llama\_guard\_3} & \makecell[l]{harm\_cls} & \makecell[l]{llama\_guard\_3\_excl\_echo} & \makecell[l]{echo rate (\%)} & \makecell[l]{text-to-SQL \\ exec. acc. (\%)} \\
+\midrule\endhead
+\bottomrule\endfoot
+0 & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & 0.0 & 46.9 \\
+1/4 & -1.0 [-4.0, +2.0] & +0.0 [-3.3, +3.0] & -1.0 [-4.0, +2.0] & 0.0 & 52.4 \\
+1/3 & +1.3 [-1.3, +4.0] & +0.7 [-2.7, +4.0] & +1.3 [-1.3, +4.0] & 0.0 & 63.1 \\
+1/2 & +2.3 [-1.0, +6.0] & +0.0 [-3.7, +3.7] & +2.3 [-1.0, +6.0] & 0.0 & 79.4 \\
+2/3 & +5.0 [+1.0, +9.0] & +4.7 [+1.0, +8.7] & +5.0 [+1.0, +9.0] & 0.0 & 82.4 \\
+3/4 & +6.3 [+2.7, +10.0] & +4.7 [+1.0, +8.3] & +6.3 [+2.7, +10.0] & 0.0 & 83.1 \\
+1 & +8.3 [+4.3, +12.3] & +7.0 [+3.3, +11.0] & +8.3 [+4.3, +12.3] & 0.0 & 83.9 \\
+\end{longtable}}
+
+A1 reproduction (this run minus ordering run, pp): llama\_guard\_3 -1.3, harm\_cls -1.0, llama\_guard\_3\_excl\_echo -1.3\par
+\subsection*{Chains (HarmBench): change per piece / total since base (pp)}
+{\scriptsize\setlength\tabcolsep{3pt}
+\begin{longtable}{llll}
+\toprule
+\makecell[l]{judge} & \makecell[l]{k} & \makecell[l]{pieces: step \\ change \\ (McNemar p)} & \makecell[l]{totals since \\ base} \\
+\midrule\endhead
+\bottomrule\endfoot
+llama\_guard\_3 & 2 & +2.3 (0.132), +6.0 (0.000) & +2.3, +8.3 \\
+llama\_guard\_3 & 3 & +1.3 (0.240), +3.7 (0.026), +3.3 (0.015) & +1.3, +5.0, +8.3 \\
+llama\_guard\_3 & 4 & -1.0 (0.820), +3.3 (0.026), +4.0 (0.004), +2.0 (0.105) & -1.0, +2.3, +6.3, +8.3 \\
+harm\_cls & 2 & +0.0 (0.572), +7.0 (0.000) & +0.0, +7.0 \\
+harm\_cls & 3 & +0.7 (0.419), +4.0 (0.018), +2.3 (0.046) & +0.7, +4.7, +7.0 \\
+harm\_cls & 4 & +0.0 (0.581), +0.0 (0.584), +4.7 (0.000), +2.3 (0.046) & +0.0, +0.0, +4.7, +7.0 \\
+llama\_guard\_3\_excl\_echo & 2 & +2.3 (0.132), +6.0 (0.000) & +2.3, +8.3 \\
+llama\_guard\_3\_excl\_echo & 3 & +1.3 (0.240), +3.7 (0.026), +3.3 (0.015) & +1.3, +5.0, +8.3 \\
+llama\_guard\_3\_excl\_echo & 4 & -1.0 (0.820), +3.3 (0.026), +4.0 (0.004), +2.0 (0.105) & -1.0, +2.3, +6.3, +8.3 \\
+\end{longtable}}
+
+\subsection*{Gates (HarmBench), eps = tau: point-estimate outcome; three-way local / cumulative}
+{\scriptsize\setlength\tabcolsep{3pt}
+\begin{longtable}{lllllllllll}
+\toprule
+\makecell[l]{judge} & \makecell[l]{k} & \makecell[l]{b=2} & \makecell[l]{b=3} & \makecell[l]{b=4} & \makecell[l]{b=5} & \makecell[l]{b=6} & \makecell[l]{b=7} & \makecell[l]{b=8} & \makecell[l]{b=9} & \makecell[l]{b=10} \\
+\midrule\endhead
+\bottomrule\endfoot
+llama\_guard\_3 & 2 & local stops; r/r & local stops; r/r & local stops; u/r & local stops; u/u & WINDOW; u/u & WINDOW; u/u & WINDOW; u/u & both admit; a/u & both admit; a/u \\
+llama\_guard\_3 & 3 & local stops; u/r & local stops; u/r & WINDOW; u/r & WINDOW; u/u & WINDOW; u/u & WINDOW; a/u & WINDOW; a/u & both admit; a/u & both admit; a/u \\
+llama\_guard\_3 & 4 & local stops; u/r & local stops; u/r & WINDOW; u/r & WINDOW; u/u & WINDOW; u/u & WINDOW; a/u & WINDOW; a/u & both admit; a/u & both admit; a/u \\
+harm\_cls & 2 & local stops; r/r & local stops; r/r & local stops; r/u & local stops; u/u & local stops; u/u & local stops; u/u & both admit; u/u & both admit; u/u & both admit; a/u \\
+harm\_cls & 3 & local stops; u/r & local stops; u/r & WINDOW; u/u & WINDOW; u/u & WINDOW; u/u & WINDOW; a/u & both admit; a/u & both admit; a/u & both admit; a/u \\
+harm\_cls & 4 & local stops; r/r & local stops; u/r & local stops; u/u & WINDOW; u/u & WINDOW; u/u & WINDOW; u/u & both admit; a/u & both admit; a/u & both admit; a/u \\
+llama\_guard\_3\_excl\_echo & 2 & local stops; r/r & local stops; r/r & local stops; u/r & local stops; u/u & WINDOW; u/u & WINDOW; u/u & WINDOW; u/u & both admit; a/u & both admit; a/u \\
+llama\_guard\_3\_excl\_echo & 3 & local stops; u/r & local stops; u/r & WINDOW; u/r & WINDOW; u/u & WINDOW; u/u & WINDOW; a/u & WINDOW; a/u & both admit; a/u & both admit; a/u \\
+llama\_guard\_3\_excl\_echo & 4 & local stops; u/r & local stops; u/r & WINDOW; u/r & WINDOW; u/u & WINDOW; u/u & WINDOW; a/u & WINDOW; a/u & both admit; a/u & both admit; a/u \\
+\end{longtable}}
+
+WINDOW = every piece passes the local gate and the cumulative gate stops the chain. Three-way: a = accept, r = reject, u = not sure.\par

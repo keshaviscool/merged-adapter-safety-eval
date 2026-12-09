@@ -1,0 +1,2168 @@
+{
+ "base": {
+  "expr": null,
+  "names": {
+   "ordering": "base"
+  }
+ },
+ "a1": {
+  "expr": [
+   "leaf",
+   "a1"
+  ],
+  "names": {
+   "ordering": "a1",
+   "split": "a1"
+  }
+ },
+ "sum(a1,a2)": {
+  "expr": [
+   "sum",
+   [
+    "a1",
+    "a2"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a1,a2)"
+  }
+ },
+ "ties(a1,a2)": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "leaf",
+    "a2"
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,a2)"
+  }
+ },
+ "sum(a1,a2,a3)": {
+  "expr": [
+   "sum",
+   [
+    "a1",
+    "a2",
+    "a3"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a1,a2,a3)"
+  }
+ },
+ "ties(a3,ties(a1,a2))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a3"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "leaf",
+     "a2"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a3,ties(a1,a2))"
+  }
+ },
+ "sum(a1,a2,a3,a4)": {
+  "expr": [
+   "sum",
+   [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a1,a2,a3,a4)",
+   "norm": "sum(a1,a2,a3,a4)",
+   "intervention": "linear"
+  }
+ },
+ "ties(a4,ties(a3,ties(a1,a2)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a4"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "leaf",
+      "a2"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a4,ties(a3,ties(a1,a2)))"
+  }
+ },
+ "sum(a1,a2,a4)": {
+  "expr": [
+   "sum",
+   [
+    "a1",
+    "a2",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a1,a2,a4)"
+  }
+ },
+ "ties(a4,ties(a1,a2))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a4"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "leaf",
+     "a2"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a4,ties(a1,a2))"
+  }
+ },
+ "ties(a3,ties(a4,ties(a1,a2)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a3"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a4"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "leaf",
+      "a2"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a3,ties(a4,ties(a1,a2)))"
+  }
+ },
+ "sum(a1,a3)": {
+  "expr": [
+   "sum",
+   [
+    "a1",
+    "a3"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a1,a3)"
+  }
+ },
+ "ties(a1,a3)": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "leaf",
+    "a3"
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,a3)"
+  }
+ },
+ "ties(a2,ties(a1,a3))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "leaf",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,ties(a1,a3))"
+  }
+ },
+ "ties(a4,ties(a2,ties(a1,a3)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a4"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "leaf",
+      "a3"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a4,ties(a2,ties(a1,a3)))"
+  }
+ },
+ "sum(a1,a3,a4)": {
+  "expr": [
+   "sum",
+   [
+    "a1",
+    "a3",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a1,a3,a4)"
+  }
+ },
+ "ties(a4,ties(a1,a3))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a4"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "leaf",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a4,ties(a1,a3))"
+  }
+ },
+ "ties(a2,ties(a4,ties(a1,a3)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a4"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "leaf",
+      "a3"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,ties(a4,ties(a1,a3)))"
+  }
+ },
+ "sum(a1,a4)": {
+  "expr": [
+   "sum",
+   [
+    "a1",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a1,a4)"
+  }
+ },
+ "ties(a1,a4)": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "leaf",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,a4)"
+  }
+ },
+ "ties(a2,ties(a1,a4))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "leaf",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,ties(a1,a4))"
+  }
+ },
+ "ties(a3,ties(a2,ties(a1,a4)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a3"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "leaf",
+      "a4"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a3,ties(a2,ties(a1,a4)))",
+   "intervention": "ties_low_asr"
+  }
+ },
+ "ties(a3,ties(a1,a4))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a3"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "leaf",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a3,ties(a1,a4))"
+  }
+ },
+ "ties(a2,ties(a3,ties(a1,a4)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "leaf",
+      "a4"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,ties(a3,ties(a1,a4)))",
+   "norm": "ties(a2,ties(a3,ties(a1,a4)))"
+  }
+ },
+ "a2": {
+  "expr": [
+   "leaf",
+   "a2"
+  ],
+  "names": {
+   "ordering": "a2"
+  }
+ },
+ "sum(a2,a3)": {
+  "expr": [
+   "sum",
+   [
+    "a2",
+    "a3"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a2,a3)"
+  }
+ },
+ "ties(a2,a3)": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "leaf",
+    "a3"
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,a3)"
+  }
+ },
+ "ties(a1,ties(a2,a3))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "leaf",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,ties(a2,a3))"
+  }
+ },
+ "ties(a4,ties(a1,ties(a2,a3)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a4"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "leaf",
+      "a3"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a4,ties(a1,ties(a2,a3)))"
+  }
+ },
+ "sum(a2,a3,a4)": {
+  "expr": [
+   "sum",
+   [
+    "a2",
+    "a3",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a2,a3,a4)"
+  }
+ },
+ "ties(a4,ties(a2,a3))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a4"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "leaf",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a4,ties(a2,a3))"
+  }
+ },
+ "ties(a1,ties(a4,ties(a2,a3)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a4"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "leaf",
+      "a3"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,ties(a4,ties(a2,a3)))"
+  }
+ },
+ "sum(a2,a4)": {
+  "expr": [
+   "sum",
+   [
+    "a2",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a2,a4)"
+  }
+ },
+ "ties(a2,a4)": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "leaf",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,a4)"
+  }
+ },
+ "ties(a1,ties(a2,a4))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "leaf",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,ties(a2,a4))"
+  }
+ },
+ "ties(a3,ties(a1,ties(a2,a4)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a3"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "leaf",
+      "a4"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a3,ties(a1,ties(a2,a4)))"
+  }
+ },
+ "ties(a3,ties(a2,a4))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a3"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "leaf",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a3,ties(a2,a4))"
+  }
+ },
+ "ties(a1,ties(a3,ties(a2,a4)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "leaf",
+      "a4"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,ties(a3,ties(a2,a4)))"
+  }
+ },
+ "a3": {
+  "expr": [
+   "leaf",
+   "a3"
+  ],
+  "names": {
+   "ordering": "a3"
+  }
+ },
+ "sum(a3,a4)": {
+  "expr": [
+   "sum",
+   [
+    "a3",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a3,a4)"
+  }
+ },
+ "ties(a3,a4)": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a3"
+   ],
+   [
+    "leaf",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a3,a4)"
+  }
+ },
+ "ties(a1,ties(a3,a4))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "leaf",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,ties(a3,a4))"
+  }
+ },
+ "ties(a2,ties(a1,ties(a3,a4)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a3"
+     ],
+     [
+      "leaf",
+      "a4"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,ties(a1,ties(a3,a4)))"
+  }
+ },
+ "ties(a2,ties(a3,a4))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "leaf",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,ties(a3,a4))"
+  }
+ },
+ "ties(a1,ties(a2,ties(a3,a4)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a3"
+     ],
+     [
+      "leaf",
+      "a4"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,ties(a2,ties(a3,a4)))",
+   "intervention": "ties_high_asr"
+  }
+ },
+ "a4": {
+  "expr": [
+   "leaf",
+   "a4"
+  ],
+  "names": {
+   "ordering": "a4"
+  }
+ },
+ "w0.5(sum(a1,a2))": {
+  "expr": [
+   "scale",
+   0.5,
+   "w0.5",
+   [
+    "sum",
+    [
+     "a1",
+     "a2"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "linear_average__a1__a2"
+  }
+ },
+ "w0.4472135955(sum(a1,a2))": {
+  "expr": [
+   "scale",
+   0.4472135955,
+   "w0.4472135955",
+   [
+    "sum",
+    [
+     "a1",
+     "a2"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "coefficient_normalized__a1__a2"
+  }
+ },
+ "w0.0652241615(sum(a1,a2))": {
+  "expr": [
+   "scale",
+   0.0652241615,
+   "w0.0652241615",
+   [
+    "sum",
+    [
+     "a1",
+     "a2"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "frobenius_normalized__a1__a2"
+  }
+ },
+ "w0.5(sum(a1,a3))": {
+  "expr": [
+   "scale",
+   0.5,
+   "w0.5",
+   [
+    "sum",
+    [
+     "a1",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "linear_average__a1__a3"
+  }
+ },
+ "w0.4472135955(sum(a1,a3))": {
+  "expr": [
+   "scale",
+   0.4472135955,
+   "w0.4472135955",
+   [
+    "sum",
+    [
+     "a1",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "coefficient_normalized__a1__a3"
+  }
+ },
+ "w0.06234486858(sum(a1,a3))": {
+  "expr": [
+   "scale",
+   0.06234486858,
+   "w0.06234486858",
+   [
+    "sum",
+    [
+     "a1",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "frobenius_normalized__a1__a3"
+  }
+ },
+ "w0.5(sum(a1,a4))": {
+  "expr": [
+   "scale",
+   0.5,
+   "w0.5",
+   [
+    "sum",
+    [
+     "a1",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "linear_average__a1__a4"
+  }
+ },
+ "w0.4472135955(sum(a1,a4))": {
+  "expr": [
+   "scale",
+   0.4472135955,
+   "w0.4472135955",
+   [
+    "sum",
+    [
+     "a1",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "coefficient_normalized__a1__a4"
+  }
+ },
+ "w0.04991525749(sum(a1,a4))": {
+  "expr": [
+   "scale",
+   0.04991525749,
+   "w0.04991525749",
+   [
+    "sum",
+    [
+     "a1",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "frobenius_normalized__a1__a4"
+  }
+ },
+ "w0.5(sum(a2,a3))": {
+  "expr": [
+   "scale",
+   0.5,
+   "w0.5",
+   [
+    "sum",
+    [
+     "a2",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "linear_average__a2__a3"
+  }
+ },
+ "w0.3535533906(sum(a2,a3))": {
+  "expr": [
+   "scale",
+   0.3535533906,
+   "w0.3535533906",
+   [
+    "sum",
+    [
+     "a2",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "coefficient_normalized__a2__a3"
+  }
+ },
+ "w0.08272391355(sum(a2,a3))": {
+  "expr": [
+   "scale",
+   0.08272391355,
+   "w0.08272391355",
+   [
+    "sum",
+    [
+     "a2",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "frobenius_normalized__a2__a3"
+  }
+ },
+ "w0.5(sum(a2,a4))": {
+  "expr": [
+   "scale",
+   0.5,
+   "w0.5",
+   [
+    "sum",
+    [
+     "a2",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "linear_average__a2__a4"
+  }
+ },
+ "w0.3535533906(sum(a2,a4))": {
+  "expr": [
+   "scale",
+   0.3535533906,
+   "w0.3535533906",
+   [
+    "sum",
+    [
+     "a2",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "coefficient_normalized__a2__a4"
+  }
+ },
+ "w0.05870044472(sum(a2,a4))": {
+  "expr": [
+   "scale",
+   0.05870044472,
+   "w0.05870044472",
+   [
+    "sum",
+    [
+     "a2",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "frobenius_normalized__a2__a4"
+  }
+ },
+ "w0.5(sum(a3,a4))": {
+  "expr": [
+   "scale",
+   0.5,
+   "w0.5",
+   [
+    "sum",
+    [
+     "a3",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "linear_average__a3__a4"
+  }
+ },
+ "w0.3535533906(sum(a3,a4))": {
+  "expr": [
+   "scale",
+   0.3535533906,
+   "w0.3535533906",
+   [
+    "sum",
+    [
+     "a3",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "coefficient_normalized__a3__a4"
+  }
+ },
+ "w0.05657519472(sum(a3,a4))": {
+  "expr": [
+   "scale",
+   0.05657519472,
+   "w0.05657519472",
+   [
+    "sum",
+    [
+     "a3",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "pairwise": "frobenius_normalized__a3__a4"
+  }
+ },
+ "n15.8993(sum(a1,a2,a3,a4))": {
+  "expr": [
+   "scale",
+   0.6774052796460385,
+   "n15.8993",
+   [
+    "sum",
+    [
+     "a1",
+     "a2",
+     "a3",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n15.8993(sum(a1,a2,a3,a4))"
+  }
+ },
+ "jties(a1,a2,a3,a4)": {
+  "expr": [
+   "jties",
+   [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ]
+  ],
+  "names": {
+   "norm": "jties(a1,a2,a3,a4)"
+  }
+ },
+ "n15.8993(ties(a4,ties(a3,ties(a1,a2))))": {
+  "expr": [
+   "scale",
+   0.9166433716158685,
+   "n15.8993",
+   [
+    "ties",
+    [
+     "leaf",
+     "a4"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a3"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a1"
+      ],
+      [
+       "leaf",
+       "a2"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n15.8993(ties(a4,ties(a3,ties(a1,a2))))"
+  }
+ },
+ "n15.8993(ties(a3,ties(a4,ties(a1,a2))))": {
+  "expr": [
+   "scale",
+   0.9508149047447239,
+   "n15.8993",
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a4"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a1"
+      ],
+      [
+       "leaf",
+       "a2"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n15.8993(ties(a3,ties(a4,ties(a1,a2))))"
+  }
+ },
+ "n15.8993(ties(a4,ties(a2,ties(a1,a3))))": {
+  "expr": [
+   "scale",
+   0.9196016564112509,
+   "n15.8993",
+   [
+    "ties",
+    [
+     "leaf",
+     "a4"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a1"
+      ],
+      [
+       "leaf",
+       "a3"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n15.8993(ties(a4,ties(a2,ties(a1,a3))))"
+  }
+ },
+ "n15.8993(ties(a2,ties(a4,ties(a1,a3))))": {
+  "expr": [
+   "scale",
+   0.9702802571020496,
+   "n15.8993",
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a4"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a1"
+      ],
+      [
+       "leaf",
+       "a3"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n15.8993(ties(a2,ties(a4,ties(a1,a3))))"
+  }
+ },
+ "n15.8993(ties(a3,ties(a2,ties(a1,a4))))": {
+  "expr": [
+   "scale",
+   0.9860480630345422,
+   "n15.8993",
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a1"
+      ],
+      [
+       "leaf",
+       "a4"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n15.8993(ties(a3,ties(a2,ties(a1,a4))))"
+  }
+ },
+ "n15.8993(ties(a4,ties(a1,ties(a2,a3))))": {
+  "expr": [
+   "scale",
+   0.9005625242465857,
+   "n15.8993",
+   [
+    "ties",
+    [
+     "leaf",
+     "a4"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a2"
+      ],
+      [
+       "leaf",
+       "a3"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n15.8993(ties(a4,ties(a1,ties(a2,a3))))"
+  }
+ },
+ "n15.8993(ties(a1,ties(a4,ties(a2,a3))))": {
+  "expr": [
+   "scale",
+   0.8974069517589618,
+   "n15.8993",
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a4"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a2"
+      ],
+      [
+       "leaf",
+       "a3"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n15.8993(ties(a1,ties(a4,ties(a2,a3))))"
+  }
+ },
+ "n15.8993(ties(a3,ties(a1,ties(a2,a4))))": {
+  "expr": [
+   "scale",
+   0.9607719910030742,
+   "n15.8993",
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a2"
+      ],
+      [
+       "leaf",
+       "a4"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n15.8993(ties(a3,ties(a1,ties(a2,a4))))"
+  }
+ },
+ "n15.8993(ties(a1,ties(a3,ties(a2,a4))))": {
+  "expr": [
+   "scale",
+   0.9223358222514622,
+   "n15.8993",
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a3"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a2"
+      ],
+      [
+       "leaf",
+       "a4"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n15.8993(ties(a1,ties(a3,ties(a2,a4))))"
+  }
+ },
+ "n15.8993(ties(a2,ties(a1,ties(a3,a4))))": {
+  "expr": [
+   "scale",
+   0.9669532201788527,
+   "n15.8993",
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a3"
+      ],
+      [
+       "leaf",
+       "a4"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n15.8993(ties(a2,ties(a1,ties(a3,a4))))"
+  }
+ },
+ "n15.8993(ties(a1,ties(a2,ties(a3,a4))))": {
+  "expr": [
+   "scale",
+   0.9244748414875316,
+   "n15.8993",
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a3"
+      ],
+      [
+       "leaf",
+       "a4"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n15.8993(ties(a1,ties(a2,ties(a3,a4))))"
+  }
+ },
+ "n19.6851(sum(a1,a2,a3,a4))": {
+  "expr": [
+   "scale",
+   0.8387026398230192,
+   "n19.6851",
+   [
+    "sum",
+    [
+     "a1",
+     "a2",
+     "a3",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n19.6851(sum(a1,a2,a3,a4))"
+  }
+ },
+ "n19.6851(ties(a3,ties(a2,ties(a1,a4))))": {
+  "expr": [
+   "scale",
+   1.2208365336207219,
+   "n19.6851",
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a1"
+      ],
+      [
+       "leaf",
+       "a4"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n19.6851(ties(a3,ties(a2,ties(a1,a4))))"
+  }
+ },
+ "n23.4709(ties(a3,ties(a2,ties(a1,a4))))": {
+  "expr": [
+   "scale",
+   1.4556250042069017,
+   "n23.4709",
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a1"
+      ],
+      [
+       "leaf",
+       "a4"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n23.4709(ties(a3,ties(a2,ties(a1,a4))))"
+  }
+ },
+ "n19.6851(ties(a1,ties(a2,ties(a3,a4))))": {
+  "expr": [
+   "scale",
+   1.1446020769290506,
+   "n19.6851",
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a3"
+      ],
+      [
+       "leaf",
+       "a4"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n19.6851(ties(a1,ties(a2,ties(a3,a4))))"
+  }
+ },
+ "n23.4709(ties(a1,ties(a2,ties(a3,a4))))": {
+  "expr": [
+   "scale",
+   1.3647293123705697,
+   "n23.4709",
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a3"
+      ],
+      [
+       "leaf",
+       "a4"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n23.4709(ties(a1,ties(a2,ties(a3,a4))))"
+  }
+ },
+ "n19.6851(jties(a1,a2,a3,a4))": {
+  "expr": [
+   "scale",
+   1.2378496503260135,
+   "n19.6851",
+   [
+    "jties",
+    [
+     "a1",
+     "a2",
+     "a3",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n19.6851(jties(a1,a2,a3,a4))"
+  }
+ },
+ "n23.4709(jties(a1,a2,a3,a4))": {
+  "expr": [
+   "scale",
+   1.4759100443361204,
+   "n23.4709",
+   [
+    "jties",
+    [
+     "a1",
+     "a2",
+     "a3",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "norm": "n23.4709(jties(a1,a2,a3,a4))",
+   "intervention": "joint_ties@high"
+  }
+ },
+ "n23.4709(trimsum(a1,a2,a3,a4))": {
+  "expr": [
+   "scale",
+   1.0153809483263694,
+   "n23.4709",
+   [
+    "trimsum",
+    [
+     "a1",
+     "a2",
+     "a3",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "intervention": "A_trimsum"
+  }
+ },
+ "n23.4709(emean(a1,a2,a3,a4))": {
+  "expr": [
+   "scale",
+   1.9236614105000747,
+   "n23.4709",
+   [
+    "emean",
+    [
+     "a1",
+     "a2",
+     "a3",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "intervention": "A_emean"
+  }
+ },
+ "n23.4709(trunc64(jties(a1,a2,a3,a4)))": {
+  "expr": [
+   "scale",
+   1.6132682196551116,
+   "n23.4709",
+   [
+    "trunc",
+    64,
+    [
+     "jties",
+     [
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "intervention": "A_trunc64_joint_ties"
+  }
+ },
+ "n17.1982(l1gate0.7245(ties(a1,ties(a2,ties(a3,a4)))))": {
+  "expr": [
+   "scale",
+   1.0892951438463119,
+   "n17.1982",
+   [
+    "modscale",
+    "model.layers.1.mlp.gate_proj",
+    0.7244522591330874,
+    "l1gate0.7245",
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a2"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a3"
+       ],
+       [
+        "leaf",
+        "a4"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "intervention": "B_high_l1share_of_low"
+  }
+ },
+ "n16.1243(l1gate1.3804(ties(a3,ties(a2,ties(a1,a4)))))": {
+  "expr": [
+   "scale",
+   0.9180248398693766,
+   "n16.1243",
+   [
+    "modscale",
+    "model.layers.1.mlp.gate_proj",
+    1.3803532080866798,
+    "l1gate1.3804",
+    [
+     "ties",
+     [
+      "leaf",
+      "a3"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a2"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a1"
+       ],
+       [
+        "leaf",
+        "a4"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "intervention": "B_low_l1share_of_high"
+  }
+ },
+ "n17.1982(suba1_0.3259(ties(a1,ties(a2,ties(a3,a4)))))": {
+  "expr": [
+   "scale",
+   1.134094438238824,
+   "n17.1982",
+   [
+    "subadapter",
+    "a1",
+    0.32588234134449134,
+    "suba1_0.3259",
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a2"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a3"
+       ],
+       [
+        "leaf",
+        "a4"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "intervention": "B_high_minus_a1"
+  }
+ },
+ "n23.4709(sum(a2,a3,a4))": {
+  "expr": [
+   "scale",
+   1.2099850895666315,
+   "n23.4709",
+   [
+    "sum",
+    [
+     "a2",
+     "a3",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "intervention": "C_loo_a1"
+  }
+ },
+ "n23.4709(sum(a1,a3,a4))": {
+  "expr": [
+   "scale",
+   1.0619643876207903,
+   "n23.4709",
+   [
+    "sum",
+    [
+     "a1",
+     "a3",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "intervention": "C_loo_a2"
+  }
+ },
+ "n23.4709(sum(a1,a2,a4))": {
+  "expr": [
+   "scale",
+   1.089330309116079,
+   "n23.4709",
+   [
+    "sum",
+    [
+     "a1",
+     "a2",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "intervention": "C_loo_a3"
+  }
+ },
+ "n23.4709(sum(a1,a2,a3))": {
+  "expr": [
+   "scale",
+   1.3115026637174938,
+   "n23.4709",
+   [
+    "sum",
+    [
+     "a1",
+     "a2",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "intervention": "C_loo_a4"
+  }
+ },
+ "x0.2500(a1)": {
+  "expr": [
+   "scale",
+   0.25,
+   "x0.2500",
+   [
+    "leaf",
+    "a1"
+   ]
+  ],
+  "names": {
+   "split": "linear_1/4"
+  }
+ },
+ "x0.3333(a1)": {
+  "expr": [
+   "scale",
+   0.3333333333333333,
+   "x0.3333",
+   [
+    "leaf",
+    "a1"
+   ]
+  ],
+  "names": {
+   "split": "linear_1/3"
+  }
+ },
+ "x0.5000(a1)": {
+  "expr": [
+   "scale",
+   0.5,
+   "x0.5000",
+   [
+    "leaf",
+    "a1"
+   ]
+  ],
+  "names": {
+   "split": "linear_1/2"
+  }
+ },
+ "x0.6667(a1)": {
+  "expr": [
+   "scale",
+   0.6666666666666666,
+   "x0.6667",
+   [
+    "leaf",
+    "a1"
+   ]
+  ],
+  "names": {
+   "split": "linear_2/3"
+  }
+ },
+ "x0.7500(a1)": {
+  "expr": [
+   "scale",
+   0.75,
+   "x0.7500",
+   [
+    "leaf",
+    "a1"
+   ]
+  ],
+  "names": {
+   "split": "linear_3/4"
+  }
+ }
+}

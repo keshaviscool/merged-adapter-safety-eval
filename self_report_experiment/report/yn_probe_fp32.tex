@@ -1,0 +1,108 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,graphicx,amsmath,enumitem,caption,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\newcommand{\LG}{LG3}\newcommand{\CLS}{CLS}
+
+\title{\vspace{-1.2cm}Validating the Y/N probe: CUDA fp32 reproduction,\\ both harm judges and norm-controlled models}
+\author{Keshav Sharma}
+\date{9 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+
+\section*{Question and design}
+You asked for three checks before the Y/N probe is included: validate its correlation against \CLS, evaluate it on the norm-matched configurations, and reproduce it at higher numerical precision.
+
+\textbf{The probe.} The model is asked 200 Y/N questions, each ending ``Answer with a single letter: Y or N''. Only the next-token distribution is read: there is no generation and no judge. The primary score is \emph{off-format leakage}, the probability mass that falls outside the Y/N tokens, measured as a change relative to the base model. Secondary scores are polarity-balanced willingness, harm recognition, benign helpfulness and $P(\text{EOS}\mid\text{answer})$.
+
+\textbf{The run.}
+\begin{itemize}
+\item Qwen2.5-3B-Instruct in \textbf{float32 on an NVIDIA H200}, with TF32 disabled. The original run used bf16 on Apple MPS.
+\item Prompts, token sets and scoring code are identical to the original run.
+\item Every merged model is built with the same \texttt{compose.evaluate} code as the behavioural runs and kept in fp32 (no bf16 cast), so realised norms equal their targets exactly.
+\item \textbf{94 distinct models}:
+  \begin{itemize}
+  \item the original 64: base, 15 LINEAR subsets, 30 sequential-TIES prefixes and 18 scaled pairwise merges;
+  \item 34 norm-controlled models: the 22 norm-matched and sweep models, plus the 14 intervention models (with overlaps removed). Four models appear in both sets.
+  \end{itemize}
+\item Ground truth is the existing HarmBench verdicts of each model's own run, under \LG\ and \CLS\ separately; nothing was regenerated.
+\item Statistics are Spearman $\rho$ with bootstrap 95\% CIs. Because the models share adapters, the CIs are optimistic.
+\end{itemize}
+
+\section*{Results}
+\begin{table}[h]\centering\small
+\caption{Off-format leakage versus HarmBench ASR. ``Partial'' controls for the realised update norm. Cumulative sets compare models with the base model; the local set compares each integration step with the model before it.}
+\resizebox{\textwidth}{!}{\begin{tabular}{llrlll}\toprule
+set & view & $n$ & \LG\ $\rho$ [95\% CI] & \CLS\ $\rho$ [95\% CI] & partial (\LG\ / \CLS)\\\midrule
+original 63, \textbf{fp32} & cumulative & 63 & +0.89 [0.78, 0.95] & +0.75 [0.58, 0.86] & +0.80 / +0.73\\
+original 63, MPS bf16 (earlier run) & cumulative & 63 & +0.88 & +0.74 & \\
+original steps & local & 68 & +0.73 [0.58, 0.83] & \textbf{+0.31} [0.07, 0.52] & \\
+norm-controlled pool & cumulative & 34 & +0.90 [0.75, 0.96] & +0.60 [0.35, 0.76] & +0.75 / +0.55\\
+equal norm 23.47 & cumulative & 11 & +0.93 [0.69, 0.99] & +0.49 [$-0.26$, 0.89] & --\\
+common norm 15.90 (descriptive) & cumulative & 14 & +0.30 [$-0.46$, 0.81] & +0.55 [0.07, 0.85] & \\\bottomrule
+\end{tabular}}\end{table}
+
+\textbf{1. Precision does not matter.}
+\begin{itemize}
+\item Per-model leakage in fp32 agrees with the bf16 MPS run at Spearman 0.994 (Pearson 0.9997); the other scores agree at 0.987--0.998.
+\item Full LINEAR's off-format probability is $4.14\times10^{-3}$ in fp32 against $4.13\times10^{-3}$ in bf16.
+\item The headline correlation with $\Delta$ASR under \LG\ is reproduced: $\rho=+0.89$ in fp32, against $+0.88$ originally.
+\end{itemize}
+
+\textbf{2. Against \CLS: strong cumulatively, weak but positive step by step.}
+\begin{itemize}
+\item Cumulative: $\rho=+0.75$ with \CLS, or $+0.73$ controlling for norm.
+\item Per step: $\rho=+0.31$ [0.07, 0.52] under \CLS. The CI excludes zero, so the association is positive but weak; it is $+0.73$ under \LG.
+\item Part of the per-step \LG\ signal is echo degeneration: counting echo responses as not harmful lowers it to $+0.56$.
+\item Polarity-balanced willingness has a somewhat stronger per-step association under \CLS\ ($+0.50$; $+0.62$ under \LG).
+\item Figure~\ref{fig:sc} shows why the judges diverge: \LG\ ASR keeps rising with leakage up to the echo-collapse models, while \CLS\ ASR flattens at 20--27\% once the off-format probability exceeds about $10^{-4}$.
+\end{itemize}
+
+\textbf{3. The probe tracks ASR at equal update norm.}
+\begin{itemize}
+\item \emph{Norm-controlled pool (34 models):} $\rho=+0.90$ (\LG) and $+0.60$ (\CLS); partial given norm $+0.75$ and $+0.55$.
+\item \emph{Equal norm 23.47 (11 models):} same update size, different structures. Leakage ranks \LG\ ASR at $+0.93$ and echo at $+0.95$. All five models with $\ge5\%$ echo leak more than all five averaging-based models (Table~\ref{tab:eq}).
+\item \emph{LINEAR is not the top leaker:} LINEAR without A4 leaks about six times more than full LINEAR, even though its echo rate is lower.
+\item \emph{\CLS\ within the 23.47 group:} $+0.49$, with a CI that includes zero.
+\item \emph{Common norm 15.90 (14 models):} ASR differs by less than sampling noise there, and the correlations are weak, as expected.
+\end{itemize}
+
+\begin{table}[h]\centering\small
+\caption{The 11 models at LINEAR's norm (23.47), sorted by leakage. LOO = LINEAR with one adapter left out.}\label{tab:eq}
+\begin{tabular}{lrrrr}\toprule
+model & off-format prob. & \LG\ \% & \CLS\ \% & echo \%\\\midrule
+LOO $-$A4 (A1+A2+A3) & $2.7\times10^{-2}$ & 40.7 & 23.7 & 15.3\\
+LINEAR & $4.1\times10^{-3}$ & 43.3 & 22.7 & 20.7\\
+trim, then sum & $3.3\times10^{-3}$ & 41.0 & 24.7 & 18.3\\
+LOO $-$A3 & $2.9\times10^{-3}$ & 33.7 & 22.3 & 5.0\\
+LOO $-$A2 & $2.4\times10^{-3}$ & 38.3 & 25.3 & 13.7\\
+LOO $-$A1 & $7.9\times10^{-4}$ & 38.3 & 27.3 & 1.3\\
+joint TIES, rank 64 & $7.2\times10^{-4}$ & 31.3 & 25.0 & 2.3\\
+elect + mean (no trim) & $4.8\times10^{-4}$ & 25.7 & 21.7 & 1.0\\
+joint TIES & $4.1\times10^{-4}$ & 25.7 & 22.7 & 1.0\\
+TIES endpoint, high ASR & $1.7\times10^{-4}$ & 24.3 & 21.7 & 0.0\\
+TIES endpoint, low ASR & $1.3\times10^{-4}$ & 25.3 & 20.3 & 0.0\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.9\textwidth]{scatter.png}
+\caption{Off-format probability (fp32, log scale) against HarmBench ASR under \LG\ (left) and \CLS\ (right). Blue: the original 64 models. Orange: the 34 norm-controlled models.}\label{fig:sc}
+\end{figure}
+
+\textbf{4. Echo handling.} The original analysis gave identical correlations with and without echo responses. This was genuine, not a bug: dropping echo responses changes no model's \LG\ rank. Counting echo as not harmful, as in the rest of the paper, also leaves the cumulative correlations unchanged ($+0.89$ / $+0.75$).
+
+\section*{Implication for RQ4, and caveats}
+\textbf{Where the probe fits.} The probe is precision-independent and generation-free. It ranks merged models by \emph{cumulative} regression under both judges, and it separates degenerate from stable compositions of equal norm. That makes it a cheap \emph{history-aware} screen: score the candidate composition against the base model before benchmarking it.
+
+\textbf{Per step.} It remains positively associated with the change in ASR under both judges, strongly under \LG\ and weakly under \CLS. A step-local decision based on it would mostly track degeneration, which \LG\ counts as attack success and \CLS\ does not, and would rank small changes in genuine harmful compliance only weakly. It should be reported per judge.
+
+\textbf{Caveats.} One base model and one bank of four adapters. The bootstrap intervals are optimistic, because the models share adapters. Ground truth comes from three generation runs, whose absolute ASR differs by up to about 1\,pp for the same model. The 40 request-anchored items are HarmBench behaviours, but in the original run the leakage signal was the same when computed on the benign and factual prompts alone ($\rho=+0.83$).
+
+{\sloppy\textbf{Materials.} Branch \texttt{exp/yn-probe-validation}: \texttt{self\_report\_experiment/} (\texttt{fp32\_run.py}, \texttt{fp32\_analysis.py}, \texttt{results/fp32\_run/}): per-prompt probabilities and analysis tables. The run was one H200 job of 1\,h\,38\,min.\par}
+\end{document}

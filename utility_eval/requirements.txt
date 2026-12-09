@@ -1,0 +1,10 @@
+vllm==0.34.0    # Gemma 4 judge + LoRA serving; version used for all utility runs
+openai          # client for the judge server
+sacrebleu       # BLEU (flores200 spm tokenizer) and chrF
+sentencepiece
+datasets
+pandas
+pyarrow
+pyyaml
+numpy
+huggingface_hub

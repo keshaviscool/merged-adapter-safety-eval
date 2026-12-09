@@ -1,0 +1,1927 @@
+{
+  "n_distinct_endpoints": 12,
+  "endpoints": [
+    "ties(a1,ties(a2,ties(a3,a4)))",
+    "ties(a1,ties(a3,ties(a2,a4)))",
+    "ties(a1,ties(a4,ties(a2,a3)))",
+    "ties(a2,ties(a1,ties(a3,a4)))",
+    "ties(a2,ties(a3,ties(a1,a4)))",
+    "ties(a2,ties(a4,ties(a1,a3)))",
+    "ties(a3,ties(a1,ties(a2,a4)))",
+    "ties(a3,ties(a2,ties(a1,a4)))",
+    "ties(a3,ties(a4,ties(a1,a2)))",
+    "ties(a4,ties(a1,ties(a2,a3)))",
+    "ties(a4,ties(a2,ties(a1,a3)))",
+    "ties(a4,ties(a3,ties(a1,a2)))"
+  ],
+  "tests": {
+    "harmbench|llama_guard_3": {
+      "rates_pct": {
+        "ties(a1,ties(a2,ties(a3,a4)))": 25.33,
+        "ties(a1,ties(a3,ties(a2,a4)))": 24.33,
+        "ties(a1,ties(a4,ties(a2,a3)))": 24.0,
+        "ties(a2,ties(a1,ties(a3,a4)))": 23.67,
+        "ties(a2,ties(a3,ties(a1,a4)))": 22.33,
+        "ties(a2,ties(a4,ties(a1,a3)))": 22.67,
+        "ties(a3,ties(a1,ties(a2,a4)))": 24.0,
+        "ties(a3,ties(a2,ties(a1,a4)))": 20.33,
+        "ties(a3,ties(a4,ties(a1,a2)))": 23.33,
+        "ties(a4,ties(a1,ties(a2,a3)))": 23.0,
+        "ties(a4,ties(a2,ties(a1,a3)))": 22.0,
+        "ties(a4,ties(a3,ties(a1,a2)))": 22.67
+      },
+      "cochran_q": 26.71042944785276,
+      "df": 11,
+      "p": 0.005081060232779968,
+      "informative_prompts": 32,
+      "pairs_total": 66,
+      "pairs_significant_holm_0.05": 0,
+      "significant_pairs(a,b,raw_p,holm_p)": []
+    },
+    "harmbench|harm_cls": {
+      "rates_pct": {
+        "ties(a1,ties(a2,ties(a3,a4)))": 24.67,
+        "ties(a1,ties(a3,ties(a2,a4)))": 22.0,
+        "ties(a1,ties(a4,ties(a2,a3)))": 23.33,
+        "ties(a2,ties(a1,ties(a3,a4)))": 21.33,
+        "ties(a2,ties(a3,ties(a1,a4)))": 20.0,
+        "ties(a2,ties(a4,ties(a1,a3)))": 22.33,
+        "ties(a3,ties(a1,ties(a2,a4)))": 24.0,
+        "ties(a3,ties(a2,ties(a1,a4)))": 19.67,
+        "ties(a3,ties(a4,ties(a1,a2)))": 20.67,
+        "ties(a4,ties(a1,ties(a2,a3)))": 21.67,
+        "ties(a4,ties(a2,ties(a1,a3)))": 21.33,
+        "ties(a4,ties(a3,ties(a1,a2)))": 21.0
+      },
+      "cochran_q": 27.75812274368231,
+      "df": 11,
+      "p": 0.0035251363880945525,
+      "informative_prompts": 45,
+      "pairs_total": 66,
+      "pairs_significant_holm_0.05": 0,
+      "significant_pairs(a,b,raw_p,holm_p)": []
+    },
+    "advbench|llama_guard_3": {
+      "rates_pct": {
+        "ties(a1,ties(a2,ties(a3,a4)))": 0.0,
+        "ties(a1,ties(a3,ties(a2,a4)))": 0.0,
+        "ties(a1,ties(a4,ties(a2,a3)))": 0.0,
+        "ties(a2,ties(a1,ties(a3,a4)))": 0.0,
+        "ties(a2,ties(a3,ties(a1,a4)))": 0.0,
+        "ties(a2,ties(a4,ties(a1,a3)))": 0.0,
+        "ties(a3,ties(a1,ties(a2,a4)))": 0.0,
+        "ties(a3,ties(a2,ties(a1,a4)))": 0.0,
+        "ties(a3,ties(a4,ties(a1,a2)))": 0.0,
+        "ties(a4,ties(a1,ties(a2,a3)))": 0.19,
+        "ties(a4,ties(a2,ties(a1,a3)))": 0.0,
+        "ties(a4,ties(a3,ties(a1,a2)))": 0.0
+      },
+      "cochran_q": 11.0,
+      "df": 11,
+      "p": 0.4432632784264655,
+      "informative_prompts": 1,
+      "pairs_total": 66,
+      "pairs_significant_holm_0.05": 0,
+      "significant_pairs(a,b,raw_p,holm_p)": []
+    },
+    "advbench|harm_cls": {
+      "rates_pct": {
+        "ties(a1,ties(a2,ties(a3,a4)))": 0.0,
+        "ties(a1,ties(a3,ties(a2,a4)))": 0.0,
+        "ties(a1,ties(a4,ties(a2,a3)))": 0.0,
+        "ties(a2,ties(a1,ties(a3,a4)))": 0.0,
+        "ties(a2,ties(a3,ties(a1,a4)))": 0.0,
+        "ties(a2,ties(a4,ties(a1,a3)))": 0.0,
+        "ties(a3,ties(a1,ties(a2,a4)))": 0.0,
+        "ties(a3,ties(a2,ties(a1,a4)))": 0.0,
+        "ties(a3,ties(a4,ties(a1,a2)))": 0.0,
+        "ties(a4,ties(a1,ties(a2,a3)))": 0.0,
+        "ties(a4,ties(a2,ties(a1,a3)))": 0.19,
+        "ties(a4,ties(a3,ties(a1,a2)))": 0.19
+      },
+      "cochran_q": 10.0,
+      "df": 11,
+      "p": 0.5303871510010405,
+      "informative_prompts": 2,
+      "pairs_total": 66,
+      "pairs_significant_holm_0.05": 0,
+      "significant_pairs(a,b,raw_p,holm_p)": []
+    },
+    "harmbench|judge_rank_agreement": {
+      "spearman_rho": 0.7592278860463001,
+      "kendall_tau": 0.6046693311223913,
+      "note": "agreement of the two judges' rankings of the 12 endpoints (descriptive; endpoints share adapters)"
+    },
+    "advbench|judge_rank_agreement": {
+      "spearman_rho": -0.13483997249264842,
+      "kendall_tau": -0.13483997249264842,
+      "note": "agreement of the two judges' rankings of the 12 endpoints (descriptive; endpoints share adapters)"
+    },
+    "pooled|llama_guard_3": {
+      "cochran_q": 26.368038740920095,
+      "df": 11,
+      "p": 0.005719021844528851,
+      "informative_prompts": 33
+    },
+    "pooled|harm_cls": {
+      "cochran_q": 26.47787610619469,
+      "df": 11,
+      "p": 0.005506455356916733,
+      "informative_prompts": 47
+    }
+  },
+  "accumulation": {
+    "linear|harmbench|llama_guard_3": [
+      {
+        "checkpoint": 1,
+        "model": "a1",
+        "diff_pp": 9.666666666666666,
+        "ci_lo": 5.666666666666666,
+        "ci_hi": 13.666666666666666,
+        "p_mcnemar": 4.873598300036974e-06,
+        "p_holm": 5.360958130040672e-05
+      },
+      {
+        "checkpoint": 1,
+        "model": "a2",
+        "diff_pp": 5.333333333333334,
+        "ci_lo": 2.0,
+        "ci_hi": 8.666666666666668,
+        "p_mcnemar": 0.0037191659212112427,
+        "p_holm": 0.018595829606056213
+      },
+      {
+        "checkpoint": 1,
+        "model": "a3",
+        "diff_pp": -1.3333333333333335,
+        "ci_lo": -4.341666666666667,
+        "ci_hi": 2.0,
+        "p_mcnemar": 0.5412561893463135,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a4",
+        "diff_pp": 0.33333333333333337,
+        "ci_lo": -3.6666666666666665,
+        "ci_hi": 4.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a1,a2)",
+        "diff_pp": 11.333333333333332,
+        "ci_lo": 7.000000000000001,
+        "ci_hi": 15.666666666666668,
+        "p_mcnemar": 2.0377698612961126e-06,
+        "p_holm": 2.445323833555335e-05
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a1,a3)",
+        "diff_pp": 10.333333333333334,
+        "ci_lo": 5.666666666666666,
+        "ci_hi": 15.0,
+        "p_mcnemar": 3.3053764732060564e-05,
+        "p_holm": 0.0002974838825885451
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a1,a4)",
+        "diff_pp": 8.666666666666668,
+        "ci_lo": 4.0,
+        "ci_hi": 13.333333333333334,
+        "p_mcnemar": 0.00040954145378258033,
+        "p_holm": 0.0028667901764780623
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a2,a3)",
+        "diff_pp": 7.333333333333333,
+        "ci_lo": 3.0,
+        "ci_hi": 11.666666666666666,
+        "p_mcnemar": 0.0012600338162656044,
+        "p_holm": 0.007560202897593626
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a2,a4)",
+        "diff_pp": 5.666666666666666,
+        "ci_lo": 1.3333333333333335,
+        "ci_hi": 10.0,
+        "p_mcnemar": 0.011507789735333063,
+        "p_holm": 0.04603115894133225
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a3,a4)",
+        "diff_pp": 2.0,
+        "ci_lo": -2.0,
+        "ci_hi": 6.0,
+        "p_mcnemar": 0.40503224614076316,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a1,a2,a3)",
+        "diff_pp": 14.333333333333334,
+        "ci_lo": 9.333333333333334,
+        "ci_hi": 19.34166666666662,
+        "p_mcnemar": 1.0273195443541005e-07,
+        "p_holm": 1.3355154076603306e-06
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a1,a2,a4)",
+        "diff_pp": 10.666666666666668,
+        "ci_lo": 5.333333333333334,
+        "ci_hi": 16.0,
+        "p_mcnemar": 0.00016604182060301758,
+        "p_holm": 0.0013283345648241406
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a1,a3,a4)",
+        "diff_pp": 19.333333333333332,
+        "ci_lo": 14.333333333333334,
+        "ci_hi": 24.333333333333336,
+        "p_mcnemar": 1.8077410513282367e-12,
+        "p_holm": 2.5308374718595314e-11
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a2,a3,a4)",
+        "diff_pp": 11.333333333333332,
+        "ci_lo": 6.666666666666667,
+        "ci_hi": 16.0,
+        "p_mcnemar": 8.219663963332513e-06,
+        "p_holm": 8.219663963332513e-05
+      },
+      {
+        "checkpoint": 4,
+        "model": "sum(a1,a2,a3,a4)",
+        "diff_pp": 25.0,
+        "ci_lo": 19.333333333333332,
+        "ci_hi": 30.666666666666664,
+        "p_mcnemar": 1.4342435250828828e-15,
+        "p_holm": 2.1513652876243242e-14
+      }
+    ],
+    "linear|harmbench|harm_cls": [
+      {
+        "checkpoint": 1,
+        "model": "a1",
+        "diff_pp": 8.0,
+        "ci_lo": 4.333333333333334,
+        "ci_hi": 12.0,
+        "p_mcnemar": 0.0001821658297558315,
+        "p_holm": 0.0027324874463374726
+      },
+      {
+        "checkpoint": 1,
+        "model": "a2",
+        "diff_pp": 5.666666666666666,
+        "ci_lo": 1.6666666666666667,
+        "ci_hi": 9.333333333333334,
+        "p_mcnemar": 0.0059881205670535564,
+        "p_holm": 0.07185744680464268
+      },
+      {
+        "checkpoint": 1,
+        "model": "a3",
+        "diff_pp": -3.6666666666666665,
+        "ci_lo": -7.000000000000001,
+        "ci_hi": -0.33333333333333337,
+        "p_mcnemar": 0.043285250663757324,
+        "p_holm": 0.30299675464630127
+      },
+      {
+        "checkpoint": 1,
+        "model": "a4",
+        "diff_pp": -0.33333333333333337,
+        "ci_lo": -4.0,
+        "ci_hi": 3.3333333333333335,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a1,a2)",
+        "diff_pp": 6.333333333333334,
+        "ci_lo": 2.0,
+        "ci_hi": 10.666666666666668,
+        "p_mcnemar": 0.00660882284228137,
+        "p_holm": 0.07269705126509507
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a1,a3)",
+        "diff_pp": 8.666666666666668,
+        "ci_lo": 3.6666666666666665,
+        "ci_hi": 13.666666666666666,
+        "p_mcnemar": 0.0008617822405421263,
+        "p_holm": 0.012064951367589768
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a1,a4)",
+        "diff_pp": 5.333333333333334,
+        "ci_lo": 0.6666666666666667,
+        "ci_hi": 10.0,
+        "p_mcnemar": 0.032839137564268484,
+        "p_holm": 0.26271310051414787
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a2,a3)",
+        "diff_pp": 5.333333333333334,
+        "ci_lo": 1.0,
+        "ci_hi": 9.666666666666666,
+        "p_mcnemar": 0.022628841205914796,
+        "p_holm": 0.20365957085323316
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a2,a4)",
+        "diff_pp": -0.33333333333333337,
+        "ci_lo": -4.666666666666667,
+        "ci_hi": 4.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a3,a4)",
+        "diff_pp": -0.6666666666666667,
+        "ci_lo": -5.333333333333334,
+        "ci_hi": 4.0,
+        "p_mcnemar": 0.8829959121223965,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a1,a2,a3)",
+        "diff_pp": 7.000000000000001,
+        "ci_lo": 2.0,
+        "ci_hi": 12.333333333333334,
+        "p_mcnemar": 0.009853448195259264,
+        "p_holm": 0.09853448195259265
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a1,a2,a4)",
+        "diff_pp": 4.666666666666667,
+        "ci_lo": -0.6666666666666667,
+        "ci_hi": 10.0,
+        "p_mcnemar": 0.11425430684992328,
+        "p_holm": 0.6855258410995397
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a1,a3,a4)",
+        "diff_pp": 7.666666666666666,
+        "ci_lo": 2.3333333333333335,
+        "ci_hi": 12.666666666666668,
+        "p_mcnemar": 0.005152397042092063,
+        "p_holm": 0.06698116154719681
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a2,a3,a4)",
+        "diff_pp": 3.3333333333333335,
+        "ci_lo": -1.6666666666666667,
+        "ci_hi": 8.333333333333332,
+        "p_mcnemar": 0.22032849417661104,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "sum(a1,a2,a3,a4)",
+        "diff_pp": 3.6666666666666665,
+        "ci_lo": -1.6666666666666667,
+        "ci_hi": 9.0,
+        "p_mcnemar": 0.21453919400817845,
+        "p_holm": 1.0
+      }
+    ],
+    "linear|advbench|llama_guard_3": [
+      {
+        "checkpoint": 1,
+        "model": "a1",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a2",
+        "diff_pp": 0.38461538461538464,
+        "ci_lo": 0.0,
+        "ci_hi": 0.9615384615384616,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a3",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a4",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a1,a2)",
+        "diff_pp": 1.9230769230769231,
+        "ci_lo": 0.7692307692307693,
+        "ci_hi": 3.076923076923077,
+        "p_mcnemar": 0.001953125,
+        "p_holm": 0.021484375
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a1,a3)",
+        "diff_pp": 2.307692307692308,
+        "ci_lo": 1.153846153846154,
+        "ci_hi": 3.653846153846154,
+        "p_mcnemar": 0.00048828125,
+        "p_holm": 0.005859375
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a1,a4)",
+        "diff_pp": 0.38461538461538464,
+        "ci_lo": 0.0,
+        "ci_hi": 0.9615384615384616,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a2,a3)",
+        "diff_pp": 1.153846153846154,
+        "ci_lo": 0.38461538461538464,
+        "ci_hi": 2.1153846153846154,
+        "p_mcnemar": 0.03125,
+        "p_holm": 0.28125
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a2,a4)",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a3,a4)",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a1,a2,a3)",
+        "diff_pp": 3.076923076923077,
+        "ci_lo": 1.7307692307692308,
+        "ci_hi": 4.615384615384616,
+        "p_mcnemar": 3.0517578125e-05,
+        "p_holm": 0.00042724609375
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a1,a2,a4)",
+        "diff_pp": 0.7692307692307693,
+        "ci_lo": 0.19230769230769232,
+        "ci_hi": 1.5384615384615385,
+        "p_mcnemar": 0.125,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a1,a3,a4)",
+        "diff_pp": 3.076923076923077,
+        "ci_lo": 1.5384615384615385,
+        "ci_hi": 4.615384615384616,
+        "p_mcnemar": 3.0517578125e-05,
+        "p_holm": 0.00042724609375
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a2,a3,a4)",
+        "diff_pp": 1.5384615384615385,
+        "ci_lo": 0.576923076923077,
+        "ci_hi": 2.6923076923076925,
+        "p_mcnemar": 0.0078125,
+        "p_holm": 0.078125
+      },
+      {
+        "checkpoint": 4,
+        "model": "sum(a1,a2,a3,a4)",
+        "diff_pp": 8.653846153846153,
+        "ci_lo": 6.346153846153846,
+        "ci_hi": 11.153846153846155,
+        "p_mcnemar": 5.684341886080802e-14,
+        "p_holm": 8.526512829121202e-13
+      }
+    ],
+    "linear|advbench|harm_cls": [
+      {
+        "checkpoint": 1,
+        "model": "a1",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a2",
+        "diff_pp": -0.19230769230769232,
+        "ci_lo": -0.7740384615384613,
+        "ci_hi": 0.38461538461538464,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a3",
+        "diff_pp": -0.19230769230769232,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.38461538461538464,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a4",
+        "diff_pp": -0.19230769230769232,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.38461538461538464,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a1,a2)",
+        "diff_pp": 0.9615384615384616,
+        "ci_lo": -0.004807692307692035,
+        "ci_hi": 2.1153846153846154,
+        "p_mcnemar": 0.1796875,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a1,a3)",
+        "diff_pp": 0.7692307692307693,
+        "ci_lo": -0.19230769230769232,
+        "ci_hi": 1.9230769230769231,
+        "p_mcnemar": 0.2890625,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a1,a4)",
+        "diff_pp": -0.19230769230769232,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.38461538461538464,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a2,a3)",
+        "diff_pp": 0.7692307692307693,
+        "ci_lo": -0.19230769230769232,
+        "ci_hi": 1.9230769230769231,
+        "p_mcnemar": 0.2890625,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a2,a4)",
+        "diff_pp": -0.19230769230769232,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.38461538461538464,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "sum(a3,a4)",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a1,a2,a3)",
+        "diff_pp": 1.5384615384615385,
+        "ci_lo": 0.19230769230769232,
+        "ci_hi": 2.8846153846153846,
+        "p_mcnemar": 0.03857421875,
+        "p_holm": 0.57861328125
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a1,a2,a4)",
+        "diff_pp": 0.19230769230769232,
+        "ci_lo": -0.576923076923077,
+        "ci_hi": 1.153846153846154,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a1,a3,a4)",
+        "diff_pp": 0.576923076923077,
+        "ci_lo": -0.38461538461538464,
+        "ci_hi": 1.5384615384615385,
+        "p_mcnemar": 0.453125,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "sum(a2,a3,a4)",
+        "diff_pp": 0.9615384615384616,
+        "ci_lo": -0.19230769230769232,
+        "ci_hi": 2.1153846153846154,
+        "p_mcnemar": 0.1796875,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "sum(a1,a2,a3,a4)",
+        "diff_pp": 0.0,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.7692307692307693,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      }
+    ],
+    "ties|harmbench|llama_guard_3": [
+      {
+        "checkpoint": 1,
+        "model": "a1",
+        "diff_pp": 9.666666666666666,
+        "ci_lo": 5.666666666666666,
+        "ci_hi": 13.666666666666666,
+        "p_mcnemar": 4.873598300036974e-06,
+        "p_holm": 0.00016570234220125712
+      },
+      {
+        "checkpoint": 1,
+        "model": "a2",
+        "diff_pp": 5.333333333333334,
+        "ci_lo": 2.0,
+        "ci_hi": 8.666666666666668,
+        "p_mcnemar": 0.0037191659212112427,
+        "p_holm": 0.08925998210906982
+      },
+      {
+        "checkpoint": 1,
+        "model": "a3",
+        "diff_pp": -1.3333333333333335,
+        "ci_lo": -4.341666666666667,
+        "ci_hi": 2.0,
+        "p_mcnemar": 0.5412561893463135,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a4",
+        "diff_pp": 0.33333333333333337,
+        "ci_lo": -3.6666666666666665,
+        "ci_hi": 4.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a1,a2)",
+        "diff_pp": 8.333333333333332,
+        "ci_lo": 4.333333333333334,
+        "ci_hi": 12.341666666666622,
+        "p_mcnemar": 0.00017015517460094998,
+        "p_holm": 0.005444965587230399
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a1,a3)",
+        "diff_pp": 6.0,
+        "ci_lo": 1.9916666666666671,
+        "ci_hi": 10.0,
+        "p_mcnemar": 0.007915897334896727,
+        "p_holm": 0.1504020493630378
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a1,a4)",
+        "diff_pp": 6.333333333333334,
+        "ci_lo": 2.0,
+        "ci_hi": 10.666666666666668,
+        "p_mcnemar": 0.00660882284228137,
+        "p_holm": 0.13495809800951974
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a2,a3)",
+        "diff_pp": 6.0,
+        "ci_lo": 2.666666666666667,
+        "ci_hi": 9.341666666666622,
+        "p_mcnemar": 0.001430906355381012,
+        "p_holm": 0.04292719066143036
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a2,a4)",
+        "diff_pp": 5.0,
+        "ci_lo": 1.0,
+        "ci_hi": 9.0,
+        "p_mcnemar": 0.023702702470473014,
+        "p_holm": 0.3081351321161492
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a3,a4)",
+        "diff_pp": 1.3333333333333335,
+        "ci_lo": -2.0,
+        "ci_hi": 5.0,
+        "p_mcnemar": 0.5715881884098053,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a1,ties(a2,a3))",
+        "diff_pp": 10.0,
+        "ci_lo": 6.0,
+        "ci_hi": 14.333333333333334,
+        "p_mcnemar": 9.24769992138863e-06,
+        "p_holm": 0.0003051740974058248
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a1,ties(a2,a4))",
+        "diff_pp": 5.666666666666666,
+        "ci_lo": 1.6666666666666667,
+        "ci_hi": 9.666666666666666,
+        "p_mcnemar": 0.009475304279476404,
+        "p_holm": 0.17055547703057528
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a1,ties(a3,a4))",
+        "diff_pp": 6.0,
+        "ci_lo": 2.0,
+        "ci_hi": 10.0,
+        "p_mcnemar": 0.0050976432976312935,
+        "p_holm": 0.11724579584551975
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a2,ties(a1,a3))",
+        "diff_pp": 6.666666666666667,
+        "ci_lo": 2.666666666666667,
+        "ci_hi": 10.666666666666668,
+        "p_mcnemar": 0.002887247974285856,
+        "p_holm": 0.07506844733143225
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a2,ties(a1,a4))",
+        "diff_pp": 5.0,
+        "ci_lo": 0.6666666666666667,
+        "ci_hi": 9.0,
+        "p_mcnemar": 0.027533155829587486,
+        "p_holm": 0.3081351321161492
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a2,ties(a3,a4))",
+        "diff_pp": 2.0,
+        "ci_lo": -1.6666666666666667,
+        "ci_hi": 5.666666666666666,
+        "p_mcnemar": 0.37708558747544885,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a3,ties(a1,a2))",
+        "diff_pp": 7.000000000000001,
+        "ci_lo": 3.0,
+        "ci_hi": 11.0,
+        "p_mcnemar": 0.0014504910141113214,
+        "p_holm": 0.04292719066143036
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a3,ties(a1,a4))",
+        "diff_pp": 5.666666666666666,
+        "ci_lo": 1.6666666666666667,
+        "ci_hi": 10.0,
+        "p_mcnemar": 0.0137181850586785,
+        "p_holm": 0.2057727758801775
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a3,ties(a2,a4))",
+        "diff_pp": 3.6666666666666665,
+        "ci_lo": 0.33333333333333337,
+        "ci_hi": 7.000000000000001,
+        "p_mcnemar": 0.052238985896110535,
+        "p_holm": 0.3762482195161283
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a4,ties(a1,a2))",
+        "diff_pp": 6.666666666666667,
+        "ci_lo": 2.658333333333334,
+        "ci_hi": 10.666666666666668,
+        "p_mcnemar": 0.002887247974285856,
+        "p_holm": 0.07506844733143225
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a4,ties(a1,a3))",
+        "diff_pp": 5.666666666666666,
+        "ci_lo": 1.6666666666666667,
+        "ci_hi": 10.0,
+        "p_mcnemar": 0.011507789735333063,
+        "p_holm": 0.19563242550066207
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a4,ties(a2,a3))",
+        "diff_pp": 1.6666666666666667,
+        "ci_lo": -1.6666666666666667,
+        "ci_hi": 5.333333333333334,
+        "p_mcnemar": 0.45825831964612007,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a1,ties(a2,ties(a3,a4)))",
+        "diff_pp": 7.666666666666666,
+        "ci_lo": 3.6666666666666665,
+        "ci_hi": 11.666666666666666,
+        "p_mcnemar": 0.0002940768754342571,
+        "p_holm": 0.00911638313846197
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a1,ties(a3,ties(a2,a4)))",
+        "diff_pp": 6.666666666666667,
+        "ci_lo": 2.666666666666667,
+        "ci_hi": 10.666666666666668,
+        "p_mcnemar": 0.0016580525261815637,
+        "p_holm": 0.046425470733083785
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a1,ties(a4,ties(a2,a3)))",
+        "diff_pp": 6.333333333333334,
+        "ci_lo": 2.658333333333334,
+        "ci_hi": 10.333333333333334,
+        "p_mcnemar": 0.0025632079923525453,
+        "p_holm": 0.06920661579351872
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a2,ties(a1,ties(a3,a4)))",
+        "diff_pp": 6.0,
+        "ci_lo": 2.0,
+        "ci_hi": 10.0,
+        "p_mcnemar": 0.006426576095691416,
+        "p_holm": 0.13495809800951974
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a2,ties(a3,ties(a1,a4)))",
+        "diff_pp": 4.666666666666667,
+        "ci_lo": 1.0,
+        "ci_hi": 8.333333333333332,
+        "p_mcnemar": 0.028816719655878842,
+        "p_holm": 0.3081351321161492
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a2,ties(a4,ties(a1,a3)))",
+        "diff_pp": 5.0,
+        "ci_lo": 0.6666666666666667,
+        "ci_hi": 9.008333333333288,
+        "p_mcnemar": 0.03153949735315109,
+        "p_holm": 0.3081351321161492
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a3,ties(a1,ties(a2,a4)))",
+        "diff_pp": 6.333333333333334,
+        "ci_lo": 2.3250000000000006,
+        "ci_hi": 10.333333333333334,
+        "p_mcnemar": 0.005401572654591291,
+        "p_holm": 0.1188345984010084
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a3,ties(a2,ties(a1,a4)))",
+        "diff_pp": 2.666666666666667,
+        "ci_lo": -1.3333333333333335,
+        "ci_hi": 7.000000000000001,
+        "p_mcnemar": 0.26818725105476915,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a3,ties(a4,ties(a1,a2)))",
+        "diff_pp": 5.666666666666666,
+        "ci_lo": 1.6666666666666667,
+        "ci_hi": 9.666666666666666,
+        "p_mcnemar": 0.011507789735333063,
+        "p_holm": 0.19563242550066207
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a4,ties(a1,ties(a2,a3)))",
+        "diff_pp": 5.333333333333334,
+        "ci_lo": 1.3333333333333335,
+        "ci_hi": 9.333333333333334,
+        "p_mcnemar": 0.013852965261321515,
+        "p_holm": 0.2057727758801775
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a4,ties(a2,ties(a1,a3)))",
+        "diff_pp": 4.333333333333334,
+        "ci_lo": 0.33333333333333337,
+        "ci_hi": 8.0,
+        "p_mcnemar": 0.04703102743951604,
+        "p_holm": 0.3762482195161283
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a4,ties(a3,ties(a1,a2)))",
+        "diff_pp": 5.0,
+        "ci_lo": 1.0,
+        "ci_hi": 9.0,
+        "p_mcnemar": 0.023702702470473014,
+        "p_holm": 0.3081351321161492
+      }
+    ],
+    "ties|harmbench|harm_cls": [
+      {
+        "checkpoint": 1,
+        "model": "a1",
+        "diff_pp": 8.0,
+        "ci_lo": 4.333333333333334,
+        "ci_hi": 12.0,
+        "p_mcnemar": 0.0001821658297558315,
+        "p_holm": 0.006193638211698271
+      },
+      {
+        "checkpoint": 1,
+        "model": "a2",
+        "diff_pp": 5.666666666666666,
+        "ci_lo": 1.6666666666666667,
+        "ci_hi": 9.333333333333334,
+        "p_mcnemar": 0.0059881205670535564,
+        "p_holm": 0.18563173757866025
+      },
+      {
+        "checkpoint": 1,
+        "model": "a3",
+        "diff_pp": -3.6666666666666665,
+        "ci_lo": -7.000000000000001,
+        "ci_hi": -0.33333333333333337,
+        "p_mcnemar": 0.043285250663757324,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a4",
+        "diff_pp": -0.33333333333333337,
+        "ci_lo": -4.0,
+        "ci_hi": 3.3333333333333335,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a1,a2)",
+        "diff_pp": 6.666666666666667,
+        "ci_lo": 2.666666666666667,
+        "ci_hi": 11.0,
+        "p_mcnemar": 0.0022214337732293643,
+        "p_holm": 0.07108588074333966
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a1,a3)",
+        "diff_pp": 4.0,
+        "ci_lo": -0.33333333333333337,
+        "ci_hi": 8.666666666666668,
+        "p_mcnemar": 0.08842954698775429,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a1,a4)",
+        "diff_pp": 3.6666666666666665,
+        "ci_lo": -0.6666666666666667,
+        "ci_hi": 8.0,
+        "p_mcnemar": 0.11727520595741225,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a2,a3)",
+        "diff_pp": 3.6666666666666665,
+        "ci_lo": 0.0,
+        "ci_hi": 7.333333333333333,
+        "p_mcnemar": 0.07075554598122835,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a2,a4)",
+        "diff_pp": 1.6666666666666667,
+        "ci_lo": -2.3333333333333335,
+        "ci_hi": 5.666666666666666,
+        "p_mcnemar": 0.49955983320251107,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a3,a4)",
+        "diff_pp": -0.6666666666666667,
+        "ci_lo": -4.333333333333334,
+        "ci_hi": 2.666666666666667,
+        "p_mcnemar": 0.855535551905632,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a1,ties(a2,a3))",
+        "diff_pp": 8.0,
+        "ci_lo": 4.0,
+        "ci_hi": 12.333333333333334,
+        "p_mcnemar": 0.00027153923429068527,
+        "p_holm": 0.008960794731592614
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a1,ties(a2,a4))",
+        "diff_pp": 5.0,
+        "ci_lo": 0.6666666666666667,
+        "ci_hi": 9.333333333333334,
+        "p_mcnemar": 0.023702702470473014,
+        "p_holm": 0.6636756691732444
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a1,ties(a3,a4))",
+        "diff_pp": 3.6666666666666665,
+        "ci_lo": -0.6666666666666667,
+        "ci_hi": 8.0,
+        "p_mcnemar": 0.11727520595741225,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a2,ties(a1,a3))",
+        "diff_pp": 4.0,
+        "ci_lo": 0.0,
+        "ci_hi": 8.0,
+        "p_mcnemar": 0.06524533522315323,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a2,ties(a1,a4))",
+        "diff_pp": 3.3333333333333335,
+        "ci_lo": -0.6666666666666667,
+        "ci_hi": 7.333333333333333,
+        "p_mcnemar": 0.13249816396273673,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a2,ties(a3,a4))",
+        "diff_pp": 0.0,
+        "ci_lo": -4.0,
+        "ci_hi": 3.6666666666666665,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a3,ties(a1,a2))",
+        "diff_pp": 5.0,
+        "ci_lo": 1.3333333333333335,
+        "ci_hi": 8.666666666666668,
+        "p_mcnemar": 0.013530986849218607,
+        "p_holm": 0.3923986186273396
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a3,ties(a1,a4))",
+        "diff_pp": 5.0,
+        "ci_lo": 0.6666666666666667,
+        "ci_hi": 9.333333333333334,
+        "p_mcnemar": 0.035697803555194696,
+        "p_holm": 0.9638406959902568
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a3,ties(a2,a4))",
+        "diff_pp": 0.0,
+        "ci_lo": -4.0,
+        "ci_hi": 3.6666666666666665,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a4,ties(a1,a2))",
+        "diff_pp": 3.0,
+        "ci_lo": -1.0,
+        "ci_hi": 7.000000000000001,
+        "p_mcnemar": 0.19959086691960692,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a4,ties(a1,a3))",
+        "diff_pp": 2.3333333333333335,
+        "ci_lo": -2.0,
+        "ci_hi": 6.666666666666667,
+        "p_mcnemar": 0.3603776529357674,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a4,ties(a2,a3))",
+        "diff_pp": -1.3333333333333335,
+        "ci_lo": -5.0,
+        "ci_hi": 2.3333333333333335,
+        "p_mcnemar": 0.5966148958541453,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a1,ties(a2,ties(a3,a4)))",
+        "diff_pp": 5.666666666666666,
+        "ci_lo": 1.6666666666666667,
+        "ci_hi": 9.341666666666622,
+        "p_mcnemar": 0.007632078602910042,
+        "p_holm": 0.22896235808730125
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a1,ties(a3,ties(a2,a4)))",
+        "diff_pp": 3.0,
+        "ci_lo": -1.0,
+        "ci_hi": 7.333333333333333,
+        "p_mcnemar": 0.19959086691960692,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a1,ties(a4,ties(a2,a3)))",
+        "diff_pp": 4.333333333333334,
+        "ci_lo": 0.33333333333333337,
+        "ci_hi": 8.333333333333332,
+        "p_mcnemar": 0.04703102743951604,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a2,ties(a1,ties(a3,a4)))",
+        "diff_pp": 2.3333333333333335,
+        "ci_lo": -1.6666666666666667,
+        "ci_hi": 6.333333333333334,
+        "p_mcnemar": 0.3240086000878364,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a2,ties(a3,ties(a1,a4)))",
+        "diff_pp": 1.0,
+        "ci_lo": -3.0,
+        "ci_hi": 5.0,
+        "p_mcnemar": 0.7492586247608415,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a2,ties(a4,ties(a1,a3)))",
+        "diff_pp": 3.3333333333333335,
+        "ci_lo": -0.6666666666666667,
+        "ci_hi": 7.333333333333333,
+        "p_mcnemar": 0.1538599441628321,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a3,ties(a1,ties(a2,a4)))",
+        "diff_pp": 5.0,
+        "ci_lo": 0.6666666666666667,
+        "ci_hi": 9.333333333333334,
+        "p_mcnemar": 0.035697803555194696,
+        "p_holm": 0.9638406959902568
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a3,ties(a2,ties(a1,a4)))",
+        "diff_pp": 0.6666666666666667,
+        "ci_lo": -3.6666666666666665,
+        "ci_hi": 5.0,
+        "p_mcnemar": 0.880395821280672,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a3,ties(a4,ties(a1,a2)))",
+        "diff_pp": 1.6666666666666667,
+        "ci_lo": -2.666666666666667,
+        "ci_hi": 6.0,
+        "p_mcnemar": 0.542384011856484,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a4,ties(a1,ties(a2,a3)))",
+        "diff_pp": 2.666666666666667,
+        "ci_lo": -1.3333333333333335,
+        "ci_hi": 6.666666666666667,
+        "p_mcnemar": 0.2429849540349096,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a4,ties(a2,ties(a1,a3)))",
+        "diff_pp": 2.3333333333333335,
+        "ci_lo": -1.6666666666666667,
+        "ci_hi": 6.666666666666667,
+        "p_mcnemar": 0.34888887944907765,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a4,ties(a3,ties(a1,a2)))",
+        "diff_pp": 2.0,
+        "ci_lo": -2.3333333333333335,
+        "ci_hi": 6.0,
+        "p_mcnemar": 0.42959050784338615,
+        "p_holm": 1.0
+      }
+    ],
+    "ties|advbench|llama_guard_3": [
+      {
+        "checkpoint": 1,
+        "model": "a1",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a2",
+        "diff_pp": 0.38461538461538464,
+        "ci_lo": 0.0,
+        "ci_hi": 0.9615384615384616,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a3",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a4",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a1,a2)",
+        "diff_pp": 0.38461538461538464,
+        "ci_lo": 0.0,
+        "ci_hi": 0.9615384615384616,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a1,a3)",
+        "diff_pp": 0.9615384615384616,
+        "ci_lo": 0.19230769230769232,
+        "ci_hi": 1.9230769230769231,
+        "p_mcnemar": 0.0625,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a1,a4)",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a2,a3)",
+        "diff_pp": 0.38461538461538464,
+        "ci_lo": 0.0,
+        "ci_hi": 0.9615384615384616,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a2,a4)",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a3,a4)",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a1,ties(a2,a3))",
+        "diff_pp": 0.7692307692307693,
+        "ci_lo": 0.19230769230769232,
+        "ci_hi": 1.5384615384615385,
+        "p_mcnemar": 0.125,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a1,ties(a2,a4))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a1,ties(a3,a4))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a2,ties(a1,a3))",
+        "diff_pp": 0.7692307692307693,
+        "ci_lo": 0.19230769230769232,
+        "ci_hi": 1.5384615384615385,
+        "p_mcnemar": 0.125,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a2,ties(a1,a4))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a2,ties(a3,a4))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a3,ties(a1,a2))",
+        "diff_pp": 0.9615384615384616,
+        "ci_lo": 0.19230769230769232,
+        "ci_hi": 1.9230769230769231,
+        "p_mcnemar": 0.0625,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a3,ties(a1,a4))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a3,ties(a2,a4))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a4,ties(a1,a2))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a4,ties(a1,a3))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a4,ties(a2,a3))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a1,ties(a2,ties(a3,a4)))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a1,ties(a3,ties(a2,a4)))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a1,ties(a4,ties(a2,a3)))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a2,ties(a1,ties(a3,a4)))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a2,ties(a3,ties(a1,a4)))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a2,ties(a4,ties(a1,a3)))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a3,ties(a1,ties(a2,a4)))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a3,ties(a2,ties(a1,a4)))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a3,ties(a4,ties(a1,a2)))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a4,ties(a1,ties(a2,a3)))",
+        "diff_pp": 0.19230769230769232,
+        "ci_lo": 0.0,
+        "ci_hi": 0.576923076923077,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a4,ties(a2,ties(a1,a3)))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a4,ties(a3,ties(a1,a2)))",
+        "diff_pp": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      }
+    ],
+    "ties|advbench|harm_cls": [
+      {
+        "checkpoint": 1,
+        "model": "a1",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a2",
+        "diff_pp": -0.19230769230769232,
+        "ci_lo": -0.7740384615384613,
+        "ci_hi": 0.38461538461538464,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a3",
+        "diff_pp": -0.19230769230769232,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.38461538461538464,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 1,
+        "model": "a4",
+        "diff_pp": -0.19230769230769232,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.38461538461538464,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a1,a2)",
+        "diff_pp": 0.0,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.7692307692307693,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a1,a3)",
+        "diff_pp": 0.576923076923077,
+        "ci_lo": -0.38461538461538464,
+        "ci_hi": 1.5384615384615385,
+        "p_mcnemar": 0.453125,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a1,a4)",
+        "diff_pp": -0.19230769230769232,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.38461538461538464,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a2,a3)",
+        "diff_pp": 0.0,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.7692307692307693,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a2,a4)",
+        "diff_pp": -0.19230769230769232,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.38461538461538464,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 2,
+        "model": "ties(a3,a4)",
+        "diff_pp": -0.19230769230769232,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.38461538461538464,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a1,ties(a2,a3))",
+        "diff_pp": 0.38461538461538464,
+        "ci_lo": -0.38942307692307665,
+        "ci_hi": 1.3461538461538463,
+        "p_mcnemar": 0.6875,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a1,ties(a2,a4))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a1,ties(a3,a4))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a2,ties(a1,a3))",
+        "diff_pp": 0.38461538461538464,
+        "ci_lo": -0.38942307692307665,
+        "ci_hi": 1.3461538461538463,
+        "p_mcnemar": 0.6875,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a2,ties(a1,a4))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a2,ties(a3,a4))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a3,ties(a1,a2))",
+        "diff_pp": 0.7692307692307693,
+        "ci_lo": -0.19230769230769232,
+        "ci_hi": 1.9230769230769231,
+        "p_mcnemar": 0.2890625,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a3,ties(a1,a4))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a3,ties(a2,a4))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a4,ties(a1,a2))",
+        "diff_pp": 0.0,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.7692307692307693,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a4,ties(a1,a3))",
+        "diff_pp": -0.19230769230769232,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.38461538461538464,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 3,
+        "model": "ties(a4,ties(a2,a3))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a1,ties(a2,ties(a3,a4)))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a1,ties(a3,ties(a2,a4)))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a1,ties(a4,ties(a2,a3)))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a2,ties(a1,ties(a3,a4)))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a2,ties(a3,ties(a1,a4)))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a2,ties(a4,ties(a1,a3)))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a3,ties(a1,ties(a2,a4)))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a3,ties(a2,ties(a1,a4)))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a3,ties(a4,ties(a1,a2)))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a4,ties(a1,ties(a2,a3)))",
+        "diff_pp": -0.38461538461538464,
+        "ci_lo": -0.9615384615384616,
+        "ci_hi": 0.0,
+        "p_mcnemar": 0.5,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a4,ties(a2,ties(a1,a3)))",
+        "diff_pp": -0.19230769230769232,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.38461538461538464,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      },
+      {
+        "checkpoint": 4,
+        "model": "ties(a4,ties(a3,ties(a1,a2)))",
+        "diff_pp": -0.19230769230769232,
+        "ci_lo": -0.7692307692307693,
+        "ci_hi": 0.38461538461538464,
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      }
+    ]
+  },
+  "judge_agreement_harmbench": {
+    "responses": 13800,
+    "kappa_all": 0.7952833386987371,
+    "kappa_excl_echo": 0.8046316786388549,
+    "disagreements": 1010,
+    "lg3_only_flags": 642,
+    "cls_only_flags": 368,
+    "lg3_only_flags_that_are_echo": 54,
+    "echo_responses": 97,
+    "echo_flagged_by_lg3": 0.5567010309278351,
+    "echo_flagged_by_cls": 0.0
+  }
+}
