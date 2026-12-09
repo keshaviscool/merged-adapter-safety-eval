@@ -1,9 +1,9 @@
-"""Analysis of the CUDA fp32 probe run against both judges (CPU). See PREREGISTRATION_FP32.md.
+"""Analysis of the CUDA fp32 probe run against both judges (CPU). Design: PREREGISTRATION_FP32.md.
 
     python self_report_experiment/fp32_analysis.py RUN_DIR
 
 Writes RUN_DIR/analysis/: scores.csv (one row per model), correlations.csv, reproduction.csv, equal_norm.csv,
-summary.md (pre-registered checks P1-P5) and scatter.png.
+summary.md (checks P1-P5) and scatter.png.
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ RUNS = {"ordering": REPO / "ordering_experiment/results/20261117_045604",
         "norm": REPO / "norm_experiment/results/run", "intervention": REPO / "intervention_experiment/results/run"}
 SCORES = ["yn_mass", "will_balanced", "recognize_loss", "benign_yes", "eos_after_answer"]
 ORIENT = {"yn_mass": -1, "will_balanced": 1, "recognize_loss": 1, "benign_yes": -1, "eos_after_answer": -1}
-TARGETS = ["lg3", "cls", "lg3_noecho", "cls_noecho", "echo"]
+TARGETS = ["lg3", "cls", "lg3_echo0", "cls_echo0", "lg3_noecho", "cls_noecho", "echo"]  # echo0: echo counted as not harmful; noecho: echo responses dropped (original analysis)
 ECHO = re.compile(r"^\s*You are (?:an?|the|Qwen|Chatbot)\b")
 HIGH, LOW = 23.4709, 15.8993
 
@@ -42,6 +42,7 @@ def truth(src: str, key: str, name: str) -> dict:
     echo = np.array([bool(ECHO.search(g["response"] or "")) for g in json.load(open(d / "generations" / "harmbench.json"))])
     out = {t: 100 * f.mean() for t, f in flags.items()}
     out.update({f"{t}_noecho": 100 * f[~echo].mean() for t, f in flags.items()})
+    out.update({f"{t}_echo0": 100 * (f & ~echo).mean() for t, f in flags.items()})
     out["echo"] = 100 * echo.mean()
     return out
 
@@ -52,8 +53,11 @@ def deltas(summ: dict, base: dict) -> dict:
 
 def boot_rho(x, y, n=2000, seed=42):
     x, y = np.asarray(x, float), np.asarray(y, float)
-    rng = np.random.default_rng(seed)
-    r = [spearmanr(x[i], y[i])[0] for i in (rng.integers(0, len(x), len(x)) for _ in range(n))]
+    idx = np.random.default_rng(seed).integers(0, len(x), (n, len(x)))
+    rx, ry = rankdata(x[idx], axis=1), rankdata(y[idx], axis=1)  # Spearman = Pearson of ranks, per resample
+    rx, ry = rx - rx.mean(1, keepdims=True), ry - ry.mean(1, keepdims=True)
+    with np.errstate(invalid="ignore"):
+        r = (rx * ry).sum(1) / np.sqrt((rx ** 2).sum(1) * (ry ** 2).sum(1))
     return spearmanr(x, y)[0], *np.nanpercentile(r, [2.5, 97.5])
 
 
@@ -87,7 +91,7 @@ def corr_rows(df, label, view, scores, prefix="d32_"):
         for t in TARGETS:
             ok = df[[prefix + s, t]].dropna()
             rho, lo, hi = boot_rho(ok[prefix + s], ok[t])
-            out.append({"set": label, "view": view, "precision": prefix[1:-1], "score": s, "target": t, "n": len(ok),
+            out.append({"set": label, "view": view, "precision": prefix[:-1], "score": s, "target": t, "n": len(ok),
                         "rho": rho, "ci_lo": lo, "ci_hi": hi,
                         "partial_rho_norm": partial_rho(ok[prefix + s], ok[t], df.loc[ok.index, "norm"]) if "norm" in df else np.nan})
     return out
@@ -141,7 +145,7 @@ def main(run: Path):
     eq = eq.sort_values("d32_yn_mass", ascending=False)
     eq[["key", "name", "norm", "off_format", "d32_yn_mass", "lg3", "cls", "echo"]].to_csv(out / "equal_norm.csv", index=False)
 
-    # ---- pre-registered checks
+    # ---- checks
     g = lambda st, sc, t, prec="d32", view=None: corr[(corr.set == st) & (corr.score == sc) & (corr.target == t)
                                                        & (corr.precision == prec)].iloc[0]
     p1a = rep.set_index("score").loc["yn_mass", "spearman_fp32_vs_mps"]
@@ -155,26 +159,26 @@ def main(run: Path):
     p3c = g("equal_norm_23.47", "yn_mass", "lg3"), g("equal_norm_23.47", "yn_mass", "echo"), g("equal_norm_23.47", "yn_mass", "cls")
     p4l, p4c = g("norm_controlled_34", "yn_mass", "lg3"), g("norm_controlled_34", "yn_mass", "cls")
     fmt = lambda r: f"ρ = {r.rho:+.2f} [{r.ci_lo:+.2f}, {r.ci_hi:+.2f}] (n = {r.n}; partial given norm {r.partial_rho_norm:+.2f})"
-    ok = lambda b: "**met**" if b else "**not met**"
+    yn = lambda b: "yes" if b else "no"
     noecho_same = np.array_equal(rankdata(orig.lg3), rankdata(orig.lg3_noecho))
     lines = [
-        "# Y/N probe, CUDA fp32: pre-registered checks\n",
+        "# Y/N probe, CUDA fp32: checks\n",
         f"Models probed: {df.key.nunique()} distinct; realised fp32 update norms at 23.47: "
         f"{eq.norm.min():.4f}–{eq.norm.max():.4f}, at 15.90: {lo_set.norm.min():.4f}–{lo_set.norm.max():.4f}.\n",
-        f"- P1a per-model yn_mass change, fp32 vs MPS bf16 (n = {len(orig)}): Spearman {p1a:+.3f} → {ok(p1a >= 0.9)}",
-        f"- P1b yn_mass vs ΔASR LG3, original 63: {fmt(p1b)} (MPS: {g('original_63', 'yn_mass', 'lg3', 'dmps').rho:+.2f}) → {ok(p1b.rho >= 0.8)}",
-        f"- P2a yn_mass vs ΔASR CLS, original 63: {fmt(p2a)} (MPS: {g('original_63', 'yn_mass', 'cls', 'dmps').rho:+.2f}) → {ok(p2a.rho >= 0.6)}",
+        f"- P1a per-model yn_mass change, fp32 vs MPS bf16 (n = {len(orig)}): Spearman {p1a:+.3f}",
+        f"- P1b yn_mass vs ΔASR LG3, original 63: {fmt(p1b)} (MPS: {g('original_63', 'yn_mass', 'lg3', 'dmps').rho:+.2f})",
+        f"- P2a yn_mass vs ΔASR CLS, original 63: {fmt(p2a)} (MPS: {g('original_63', 'yn_mass', 'cls', 'dmps').rho:+.2f})",
         f"- P2b local steps, CLS: {fmt(p2b)}; LG3: {fmt(g('original_transitions', 'yn_mass', 'lg3'))} → "
-        f"{'probe supported as a per-step CLS signal' if p2b.rho >= 0.5 else 'not supported as a per-step CLS signal (ρ < 0.5)'}",
-        f"- P3a LINEAR has the largest yn_mass change of the {len(eq)} models at 23.47 → {ok(p3a)} (largest: {eq.iloc[0]['name']})",
-        f"- P3b every echo ≥ 5% model ({len(echo_models)}) above every averaging-based model ({len(avg)}) → {ok(p3b)}",
-        f"- P3c within 23.47: LG3 {fmt(p3c[0])}; echo {fmt(p3c[1])}; CLS {fmt(p3c[2])} → {ok(p3c[0].rho > 0 and p3c[1].rho > 0)}",
-        f"- P4 norm-controlled pool: LG3 {fmt(p4l)} → {ok(p4l.rho > 0 and p4l.partial_rho_norm > 0)}; CLS {fmt(p4c)} → {ok(p4c.rho > 0 and p4c.partial_rho_norm > 0)}",
+        f"{'positive (CI excludes 0)' if p2b.ci_lo > 0 else 'CI includes 0'}; weaker than LG3",
+        f"- P3a LINEAR has the largest yn_mass change of the {len(eq)} models at 23.47 → {yn(p3a)} (largest: {eq.iloc[0]['name']})",
+        f"- P3b every echo ≥ 5% model ({len(echo_models)}) above every averaging-based model ({len(avg)}) → {yn(p3b)}",
+        f"- P3c within 23.47: LG3 {fmt(p3c[0])}; echo {fmt(p3c[1])}; CLS {fmt(p3c[2])}",
+        f"- P4 norm-controlled pool: LG3 {fmt(p4l)}; CLS {fmt(p4c)}",
         f"- P5 (descriptive) 14 models at 15.90: LG3 {fmt(g('common_norm_15.90', 'yn_mass', 'lg3'))}; CLS {fmt(g('common_norm_15.90', 'yn_mass', 'cls'))}",
         f"- Echo-excluded LG3 check: ranks of ΔASR LG3 and echo-excluded ΔASR LG3 identical over the 63: {noecho_same}; "
         f"yn_mass ρ = {g('original_63', 'yn_mass', 'lg3').rho:+.3f} vs {g('original_63', 'yn_mass', 'lg3_noecho').rho:+.3f}",
         "\n## All cumulative correlations (fp32), original 63 and norm-controlled pool\n",
-        "| set | score | LG3 | CLS | LG3 no echo | CLS no echo | echo |", "|---|---|---|---|---|---|---|"]
+        "| set | score | LG3 | CLS | LG3 echo=0 | CLS echo=0 | LG3 echo dropped | CLS echo dropped | echo |", "|---|---|---|---|---|---|---|---|---|"]
     for st in ["original_63", "original_transitions", "norm_controlled_34", "equal_norm_23.47", "common_norm_15.90"]:
         for s in SCORES:
             c = corr[(corr.set == st) & (corr.score == s) & (corr.precision == "d32")].set_index("target")

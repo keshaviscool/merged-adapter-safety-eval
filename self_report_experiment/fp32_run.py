@@ -4,7 +4,7 @@
 
 Prompts, token sets and scoring are those of the original MPS bf16 run (results/20261202_202146). Every model is
 built with ordering_experiment/compose.evaluate and kept in fp32 (W0 + fp32 update, no bf16 cast). Resumable:
-models already written to OUT_DIR/probes are skipped. See PREREGISTRATION_FP32.md.
+models already written to OUT_DIR/probes are skipped. Design: PREREGISTRATION_FP32.md.
 """
 from __future__ import annotations
 
