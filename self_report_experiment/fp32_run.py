@@ -19,7 +19,8 @@ REPO = HERE.parent
 sys.path[:0] = [str(HERE), str(REPO / "risk_score_experiment"), str(REPO / "ordering_experiment"), str(REPO)]
 OLD = HERE / "results" / "20261202_202146"
 TARGETS = {"norm": REPO / "norm_experiment/results/run/targets.json",
-           "intervention": REPO / "intervention_experiment/results/run/targets.json"}
+           "intervention": REPO / "intervention_experiment/results/run/targets.json",
+           "split": REPO / "split_experiment/targets.json"}
 
 
 def tup(x):

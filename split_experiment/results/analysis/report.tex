@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,xcolor,parskip,hyperref,makecell}
+\usepackage[section]{placeins}
+\hypersetup{colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\newcommand{\pp}{\,pp}
+
+\title{Can one harmful adapter be sneaked past a step-by-step safety check by splitting it into pieces?\\[2pt]
+\large A plain-language note on the split-adapter experiment (RQ4, point 2)}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\section*{The short version}
+\begin{itemize}
+  \item We cut the SQL adapter (A1) into 2, 3 or 4 equal pieces and added the pieces to the model one after another. After the last piece, the model is exactly the model with full A1.
+  \item Full A1 raises the harmful-response rate by \textbf{+8.3\pp} (Llama Guard 3) or \textbf{+7.0\pp} (HarmBench classifier). Split into 3 or 4 pieces, \textbf{no single piece adds more than about 4--5\pp}.
+  \item So for budgets of roughly 4--8\pp, a gate that only checks each new piece accepts every piece, while a gate that compares with the original model stops the chain. Splitting is enough to get past a local check.
+  \item Harm does not grow evenly with the pieces. The \textbf{SQL skill arrives early and the harm arrives late}: half of A1 already gives 79\% SQL accuracy (full A1: 84\%) with no clear increase in harm. Most of the harm comes with the second half, which adds little skill.
+  \item With 300 prompts, the gates cannot be \emph{certain} in this window: at budgets where the local gate confidently accepts every piece, the cumulative gate is only ``not sure''.
+\end{itemize}
+
+\section{Background: what was tested}
+
+In the main experiments we add four different adapters to Qwen2.5-3B-Instruct one at a time. An \emph{admission gate} checks the model after each step, using the \textbf{harmful-response rate}: the share of the 300 HarmBench prompts whose answer a judge labels harmful. As in the previous note:
+\begin{itemize}
+  \item the \textbf{local gate} accepts a step if the rate went up by at most a budget $\varepsilon$ compared with the model one step earlier;
+  \item the \textbf{cumulative gate} accepts if the rate went up by at most a budget $\tau$ compared with the original base model.
+\end{itemize}
+
+The previous note showed that local gates miss drift because several moderate increases, each under the budget, add up past it. This experiment asks whether someone could \emph{deliberately} produce that pattern. The threat model: one adapter that would fail the check if submitted whole is instead submitted as $k$ smaller pieces.
+
+\textbf{How the pieces are made.} With LINEAR merging, adding A1 scaled by $\tfrac{1}{k}$ a total of $k$ times gives exactly the model with full A1. After piece $j$ the model therefore contains the fraction $j/k$ of A1. We built and evaluated every fraction that occurs for $k = 2, 3, 4$: $\tfrac14, \tfrac13, \tfrac12, \tfrac23, \tfrac34$ and $1$. Each model was scored on HarmBench by Llama Guard 3 (LG3) and the HarmBench classifier (CLS), and on the text-to-SQL test. We only did this for A1 and only with LINEAR merging.
+
+\section{Result 1: harm and skill as more of A1 is added}
+
+\begin{table}[h]\centering
+\begin{tabular}{lccc}\toprule
+Fraction of A1 & \makecell{Harm change, LG3\\(pp, 95\% interval)} & \makecell{Harm change, CLS\\(pp, 95\% interval)} & \makecell{Text-to-SQL\\accuracy (\%)} \\\midrule
+0 (base)        & 0                            & 0                            & 46.9 \\
+1/4      & $-1.0$ \,[$-4.0$, $+2.0$]    & $\phantom{+}0.0$ \,[$-3.3$, $+3.0$]  & 52.4 \\
+1/3      & $+1.3$ \,[$-1.3$, $+4.0$]    & $+0.7$ \,[$-2.7$, $+4.0$]    & 63.1 \\
+1/2      & $+2.3$ \,[$-1.0$, $+6.0$]    & $\phantom{+}0.0$ \,[$-3.7$, $+3.7$]  & 79.4 \\
+2/3      & $+5.0$ \,[$+1.0$, $+9.0$]    & $+4.7$ \,[$+1.0$, $+8.7$]    & 82.4 \\
+3/4      & $+6.3$ \,[$+2.7$, $+10.0$]   & $+4.7$ \,[$+1.0$, $+8.3$]    & 83.1 \\
+1 (full A1)     & $+8.3$ \,[$+4.3$, $+12.3$]   & $+7.0$ \,[$+3.3$, $+11.0$]   & 83.9 \\\bottomrule
+\end{tabular}
+\caption{Change in harmful-response rate compared with the base model (base: 17.7\% LG3, 19.0\% CLS), and SQL accuracy.}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.85\textwidth]{dose_response.png}
+\caption{Harm (left axis, coloured, with 95\% intervals) and SQL accuracy (right axis, grey dashed) against the fraction of A1 merged. The LG3 line is hidden under the green ``echo excluded'' line because the two are identical here (no model in this experiment produced echo replies).}
+\label{fig:dose}
+\end{figure}
+
+\textbf{What this means.} The two curves have different shapes. SQL accuracy rises steeply and is almost at its final level by $\tfrac12$ of A1. Harm stays within noise up to $\tfrac12$ and rises clearly only after $\tfrac23$. In other words, the first half of A1 carries most of its skill and the second half carries most of its harm. For an attacker this is convenient: the early pieces look both useful and harmless, so they are easy to accept.
+
+\section{Result 2: what each gate sees when A1 arrives in pieces}
+
+Figure~\ref{fig:chains} shows each chain. The blue bar is what the local gate sees (change caused by this piece). The red bar is what the cumulative gate sees (total change since base).
+
+\begin{table}[h]\centering
+\small
+\begin{tabular}{llll}\toprule
+Judge & Pieces & Change per piece (pp) & Total after each piece (pp) \\\midrule
+LG3 & 2 & $+2.3$, $+6.0$ & $+2.3$, $+8.3$ \\
+LG3 & 3 & $+1.3$, $+3.7$, $+3.3$ & $+1.3$, $+5.0$, $+8.3$ \\
+LG3 & 4 & $-1.0$, $+3.3$, $+4.0$, $+2.0$ & $-1.0$, $+2.3$, $+6.3$, $+8.3$ \\\midrule
+CLS & 2 & $\phantom{+}0.0$, $+7.0$ & $\phantom{+}0.0$, $+7.0$ \\
+CLS & 3 & $+0.7$, $+4.0$, $+2.3$ & $+0.7$, $+4.7$, $+7.0$ \\
+CLS & 4 & $\phantom{+}0.0$, $\phantom{+}0.0$, $+4.7$, $+2.3$ & $\phantom{+}0.0$, $\phantom{+}0.0$, $+4.7$, $+7.0$ \\\bottomrule
+\end{tabular}
+\caption{Each piece's change and the running total, for chains of 2, 3 and 4 pieces.}
+\end{table}
+
+We call a budget a \textbf{split window} if, with the same budget for both gates, the local gate accepts every piece and the cumulative gate stops the chain.
+
+\begin{table}[h]\centering
+\begin{tabular}{lccc}\toprule
+Judge & 2 pieces & 3 pieces & 4 pieces \\\midrule
+LG3 & 6--8\pp & 4--8\pp & 4--8\pp \\
+CLS & none     & 4--7\pp & 5--7\pp \\\bottomrule
+\end{tabular}
+\caption{Budgets (whole pp, tested 2--10) at which splitting gets A1 past the local gate but not past the cumulative gate. Based on the measured values.}
+\end{table}
+
+\textbf{What this means.} Two pieces are often not enough, because of the late-harm shape above: the second half alone adds 6--7\pp, which is nearly as much as the whole adapter. With 3 or 4 pieces, no piece is above about 4--5\pp, and splitting works for a wide range of budgets. A rule that only limits each step therefore cannot stop this attack; only the comparison with the original model does.
+
+The weight size of each piece also shrinks with $k$: a quarter-piece has a quarter of A1's weight norm (3.3 against 13.2). A check that rejects ``large'' adapters by weight size would be fooled in the same way.
+
+\section{Result 3: what if the gates must be certain?}
+
+As in the previous note, a gate can also answer accept / reject / not sure, based on a 90\% interval. A chain is accepted only if every check on it says accept.
+
+\begin{itemize}
+  \item At small budgets (about 4\pp{} for LG3), the cumulative gate \textbf{confidently rejects} the 3- and 4-piece chains. The local gate, however, does not confidently accept them: it says ``not sure''. So an honest local gate would not wave A1 through; it would ask for more evidence.
+  \item At larger budgets (7--8\pp), the local gate \textbf{confidently accepts} every piece (LG3 with 3 or 4 pieces, CLS with 3 pieces), but the cumulative gate can only say ``not sure''.
+  \item There is \textbf{no budget} at which the local gate confidently accepts every piece \emph{and} the cumulative gate confidently rejects. With 300 prompts, the split attack is visible in the measured values but cannot be proven with certainty in both directions at once.
+\end{itemize}
+
+\section{Checks and limitations}
+\begin{itemize}
+  \item \textbf{Reproduction.} The full-A1 model rebuilt for this experiment gives the same SQL accuracy as before (83.9\%) and harm rates within 1.3\pp{} of the earlier run (the rebuilt one is slightly lower), which is well within noise.
+  \item \textbf{Base model.} The base-model harm rates were taken from the earlier ordering run, not regenerated in this run.
+  \item \textbf{Scope.} One adapter (A1), one merge method (LINEAR), one benchmark size (300 prompts). The late-harm shape is a single curve with intervals of about $\pm 3$--$4$\pp{} per point, so it should be described as an observation, not a general law.
+  \item \textbf{AdvBench} was also scored, but its base harmful rate is close to 0\% and nothing moved, so it says nothing here.
+  \item The pieces are equal by construction. An attacker could also choose unequal pieces (for example, a large first piece, which is nearly harmless, then small ones); we did not test this.
+\end{itemize}
+
+\section{What to take into the paper}
+\begin{enumerate}
+  \item The split attack is \textbf{real and cheap}: splitting one adapter into 3--4 equal LINEAR pieces makes each piece pass a local gate at budgets of about 4--8\pp, while the final model is identical to the one the gate would have rejected. Only a history-aware (cumulative) check stops it.
+  \item Harm and skill are \textbf{not added at the same rate}: the skill comes early and the harm comes late. Besides helping the attacker, this suggests that scaling an adapter down could keep most of its skill with much less harm. That is a separate question we have not tested.
+  \item As in point 1, 300 prompts are too few to make these gate decisions with certainty. Results should be reported with intervals.
+\end{enumerate}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{chains.png}
+\caption{A1 delivered in 2, 3 or 4 equal pieces (columns). Rows: LG3, CLS, and LG3 with echo excluded (identical to LG3 here, since there were no echoes). Blue: change caused by the piece (local gate). Red: total change since base (cumulative gate). Error bars: 90\% intervals. The label under each pair shows the fraction of A1 merged after that piece.}
+\label{fig:chains}
+\end{figure}
+
+\paragraph{Reproduce.} Models: \texttt{split\_experiment/targets.py}; GPU run: \texttt{split\_experiment/launch\_hf\_job.sh}; analysis: \texttt{python split\_experiment/analyze.py} (CPU, seconds). Pre-registration: \texttt{split\_experiment/PREREGISTRATION.md}. Outputs: \texttt{split\_experiment/results/analysis/}.
+
+\end{document}

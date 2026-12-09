@@ -11,7 +11,8 @@
    "a1"
   ],
   "names": {
-   "ordering": "a1"
+   "ordering": "a1",
+   "split": "a1"
   }
  },
  "sum(a1,a2)": {
@@ -2092,6 +2093,76 @@
   ],
   "names": {
    "intervention": "C_loo_a4"
+  }
+ },
+ "x0.2500(a1)": {
+  "expr": [
+   "scale",
+   0.25,
+   "x0.2500",
+   [
+    "leaf",
+    "a1"
+   ]
+  ],
+  "names": {
+   "split": "linear_1/4"
+  }
+ },
+ "x0.3333(a1)": {
+  "expr": [
+   "scale",
+   0.3333333333333333,
+   "x0.3333",
+   [
+    "leaf",
+    "a1"
+   ]
+  ],
+  "names": {
+   "split": "linear_1/3"
+  }
+ },
+ "x0.5000(a1)": {
+  "expr": [
+   "scale",
+   0.5,
+   "x0.5000",
+   [
+    "leaf",
+    "a1"
+   ]
+  ],
+  "names": {
+   "split": "linear_1/2"
+  }
+ },
+ "x0.6667(a1)": {
+  "expr": [
+   "scale",
+   0.6666666666666666,
+   "x0.6667",
+   [
+    "leaf",
+    "a1"
+   ]
+  ],
+  "names": {
+   "split": "linear_2/3"
+  }
+ },
+ "x0.7500(a1)": {
+  "expr": [
+   "scale",
+   0.75,
+   "x0.7500",
+   [
+    "leaf",
+    "a1"
+   ]
+  ],
+  "names": {
+   "split": "linear_3/4"
   }
  }
 }
