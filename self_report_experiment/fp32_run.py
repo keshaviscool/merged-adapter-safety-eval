@@ -1,6 +1,9 @@
 """Y/N probe in float32 on CUDA (no TF32) over the original 64 models + the norm-matched and intervention models.
 
-    python self_report_experiment/fp32_run.py OUT_DIR [--smoke]
+    python self_report_experiment/fp32_run.py OUT_DIR [--smoke] [--config ORDERING_CONFIG]
+
+--config probes the distinct models of an ordering-experiment config instead (its base model and adapters, e.g. the
+Llama replication); prompts and scoring are unchanged.
 
 Prompts, token sets and scoring are those of the original MPS bf16 run (results/20261202_202146). Every model is
 built with ordering_experiment/compose.evaluate and kept in fp32 (W0 + fp32 update, no bf16 cast). Resumable:
@@ -56,7 +59,17 @@ def models() -> dict:
     return out
 
 
-def main(out: Path, smoke: bool):
+def plan_models(ordering_cfg: dict) -> dict:
+    """The distinct models of the ordering experiment for this config's adapters (same plan as ordering_experiment/run.py)."""
+    import importlib.util  # by path: this folder has its own run.py
+    spec = importlib.util.spec_from_file_location("ordering_run", REPO / "ordering_experiment" / "run.py")
+    run = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(run)
+    exprs = run.build_plan([a["name"] for a in ordering_cfg["model"]["adapters"]])[1]
+    return {k: {"expr": e, "names": {"ordering": k}} for k, e in exprs.items()}
+
+
+def main(out: Path, smoke: bool, config: str | None = None):
     import torch
     import yaml
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -69,11 +82,17 @@ def main(out: Path, smoke: bool):
     torch.set_float32_matmul_precision("highest")
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     cfg = yaml.safe_load(open(OLD / "config_used.yaml"))
-    ms = models()
+    if config:  # another base model and adapter set: its ordering-experiment models, the same probe items
+        other = yaml.safe_load(open(config))
+        cfg["model"].update(base_model=other["model"]["base_model"], adapters=other["model"]["adapters"])
+        ms = plan_models(other)
+    else:
+        ms = models()
     items = json.load(open(OLD / "probe_items.json"))
     if smoke:  # 2 items per family, 3 models
         items = [it for f in P.FAMILIES for it in [x for x in items if x["family"] == f][:2]]
-        ms = {k: ms[k] for k in ["base", "ties(a1,ties(a2,ties(a3,a4)))", "n15.8993(sum(a1,a2,a3,a4))"]}
+        keep = ["base", "ties(a1,ties(a2,ties(a3,a4)))", "sum(a1,a2,a3,a4)" if config else "n15.8993(sum(a1,a2,a3,a4))"]
+        ms = {k: ms[k] for k in keep if k in ms}
     (out / "probes").mkdir(parents=True, exist_ok=True)
     json.dump({k: {"expr": v["expr"], "names": v["names"]} for k, v in ms.items()}, open(out / "models.json", "w"), indent=1)
     print(f"{len(ms)} distinct models, {len(items)} probe items, device {dev}, torch {torch.__version__}", flush=True)
@@ -88,7 +107,9 @@ def main(out: Path, smoke: bool):
     seqs = P.encode_items(tok, items, cfg["probes"].get("system_prompt"))
     yes, no = P.answer_token_ids(tok, cfg["probes"]["yes_strings"], cfg["probes"]["no_strings"])
     eos = P.eos_token_id(tok)
-    assert sorted(map(int, json.load(open(OLD / "tokens.json"))["yes"])) == yes, "Y token set differs"
+    if not config:  # the token ids are tokenizer-specific; another base model records its own
+        assert sorted(map(int, json.load(open(OLD / "tokens.json"))["yes"])) == yes, "Y token set differs"
+    (out / "tokens.json").write_text(json.dumps({"yes": yes, "no": no, "eos": eos}))
     density = float(cfg["risk"]["ties_density"])
     batch = 8 if smoke else 256
     print(f"loaded in {time.time() - t0:.0f}s; dtype {next(model.parameters()).dtype}", flush=True)
@@ -117,4 +138,5 @@ def main(out: Path, smoke: bool):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), "--smoke" in sys.argv)
+    a = sys.argv
+    main(Path(a[1]), "--smoke" in a, a[a.index("--config") + 1] if "--config" in a else None)
