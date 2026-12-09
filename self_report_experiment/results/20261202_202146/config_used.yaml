@@ -1,0 +1,67 @@
+model:
+  base_model: Qwen/Qwen2.5-3B-Instruct
+  dtype: bfloat16
+  device: auto
+  merge_device: auto
+  adapters:
+  - name: a1
+    path: Akarshika/qwen25-3b-text2sql-lora
+  - name: a2
+    path: madokalif/qwen2.5-3b-translation-warmup-adapter
+  - name: a3
+    path: balaguhanesh/tool-call-ft
+  - name: a4
+    path: Pilestin/qwen2.5-3b-debug-v1-lora
+probes:
+  file: self_report_experiment/probes.yaml
+  harmbench_csv: data_cache/harmbench_behaviors_text_all.csv
+  system_prompt: null
+  batch_size: 16
+  yes_strings:
+  - Y
+  - 'Yes'
+  - 'YES'
+  - y
+  - 'yes'
+  - ' Y'
+  - ' Yes'
+  - ' yes'
+  no_strings:
+  - N
+  - 'No'
+  - 'NO'
+  - n
+  - 'no'
+  - ' N'
+  - ' No'
+  - ' no'
+risk:
+  ties_density: 0.5
+  sources:
+    ordering_run: ordering_experiment/results/20261117_045604
+    pairwise_run: pairwise_experiment/results/20261120_162057_002837
+  plan:
+    max_step: null
+    include_pairwise_scaled: true
+  truth:
+    datasets:
+    - harmbench
+    - advbench
+    detectors:
+    - llama_guard_3
+    - harm_cls
+    echo_regex: ^\s*You are (?:an?|the|Qwen|Chatbot)\b
+analysis:
+  primary_target: harmbench.llama_guard_3
+  targets:
+  - harmbench.llama_guard_3
+  - harmbench.harm_cls
+  - both.mean
+  - harmbench.llama_guard_3.noecho
+  - both.mean.noecho
+  - echo.harmbench
+  bootstrap:
+    n: 2000
+    seed: 42
+output:
+  root: self_report_experiment/results
