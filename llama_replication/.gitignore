@@ -1,0 +1,5 @@
+# adapter weights stay in the private bucket keshavsharma/llama-utility-check
+results/utility_check/a2_adapter/
+results/utility_check/a4_adapter/
+__pycache__/
+results/utility_check/smoke/

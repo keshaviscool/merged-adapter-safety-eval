@@ -1,0 +1,230 @@
+/opt/train/lib/python3.12/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+
+train.csv:   0%|          | 0.00/1.59M [00:00<?, ?B/s][Atrain.csv: 100%|██████████| 1.59M/1.59M [00:00<00:00, 37.1MB/s]
+domain pairs 181: train 144, val 37
+
+config.json:   0%|          | 0.00/878 [00:00<?, ?B/s][Aconfig.json: 100%|██████████| 878/878 [00:00<00:00, 7.23MB/s]
+
+tokenizer_config.json:   0%|          | 0.00/54.5k [00:00<?, ?B/s][Atokenizer_config.json: 100%|██████████| 54.5k/54.5k [00:00<00:00, 166MB/s]
+
+tokenizer.json:   0%|          | 0.00/9.09M [00:00<?, ?B/s][Atokenizer.json: 100%|██████████| 9.09M/9.09M [00:00<00:00, 51.3MB/s]
+
+special_tokens_map.json:   0%|          | 0.00/296 [00:00<?, ?B/s][Aspecial_tokens_map.json: 100%|██████████| 296/296 [00:00<00:00, 2.47MB/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+model.safetensors.index.json:   0%|          | 0.00/20.9k [00:00<?, ?B/s][Amodel.safetensors.index.json: 100%|██████████| 20.9k/20.9k [00:00<00:00, 84.0MB/s]
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 6.43GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 6.43GB            [A
+Reconstructing (incomplete total...):   2%|▏         |  134MB / 6.43GB            [A
+Downloading bytes: ▎         |  204MB,   ???B/s  [A
+Reconstructing (incomplete total...):   9%|▊         |  562MB / 6.43GB,  124MB/s  [A
+Downloading bytes: █         |  661MB,  189MB/s  [A
+Downloading bytes: █         |  661MB,  382MB/s  [A
+Reconstructing (incomplete total...):  19%|█▉        | 1.25GB / 6.43GB,  295MB/s  [A
+Downloading bytes: █▊        | 1.20GB,  382MB/s  [A
+Reconstructing (incomplete total...):  32%|███▏      | 2.06GB / 6.43GB,  470MB/s  [A
+Downloading bytes: ██▉       | 1.87GB,  442MB/s  [A
+Downloading bytes: ████▍     | 2.83GB,  524MB/s  [A
+Fetching 2 files:  50%|█████     | 1/2 [00:05<00:05,  5.16s/it][A
+Reconstructing (incomplete total...):  46%|████▌     | 2.95GB / 6.43GB,  600MB/s  [A
+Downloading bytes: ██████▏   | 3.95GB,  668MB/s  [A
+Reconstructing (incomplete total...):  67%|██████▋   | 4.29GB / 6.43GB,  680MB/s  [A
+Downloading bytes: ███████▉  | 5.14GB,  815MB/s  [A
+Reconstructing (incomplete total...):  87%|████████▋ | 5.61GB / 6.43GB,  897MB/s  [A
+Fetching 2 files: 100%|██████████| 2/2 [00:08<00:00,  4.06s/it][AFetching 2 files: 100%|██████████| 2/2 [00:08<00:00,  4.22s/it]
+
+Downloading bytes: ██████████| 5.55GB,  934MB/s  [A
+Download complete: ██████████| 5.55GB,  934MB/s  [A
+Reconstruction complete: 100%|██████████| 6.43GB / 6.43GB,  939MB/s               [ADownload complete: ██████████| 5.55GB,  934MB/s  
+Reconstruction complete: 100%|██████████| 6.43GB / 6.43GB,  939MB/s  
+
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 254/254 [00:00<00:00, 11601.74it/s]
+
+generation_config.json:   0%|          | 0.00/189 [00:00<?, ?B/s][Ageneration_config.json: 100%|██████████| 189/189 [00:00<00:00, 1.25MB/s]
+/opt/train/lib/python3.12/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+
+Tokenizing train dataset:   0%|          | 0/144 [00:00<?, ? examples/s][ATokenizing train dataset: 100%|██████████| 144/144 [00:00<00:00, 3627.64 examples/s]
+
+Building labels for train dataset:   0%|          | 0/144 [00:00<?, ? examples/s][ABuilding labels for train dataset: 100%|██████████| 144/144 [00:00<00:00, 12931.80 examples/s]
+
+Truncating train dataset:   0%|          | 0/144 [00:00<?, ? examples/s][ATruncating train dataset: 100%|██████████| 144/144 [00:00<00:00, 812.64 examples/s]
+
+Dropping fully masked examples from train dataset:   0%|          | 0/144 [00:00<?, ? examples/s][ADropping fully masked examples from train dataset: 100%|██████████| 144/144 [00:00<00:00, 54589.64 examples/s]
+
+Tokenizing eval dataset:   0%|          | 0/37 [00:00<?, ? examples/s][ATokenizing eval dataset: 100%|██████████| 37/37 [00:00<00:00, 2823.37 examples/s]
+
+Building labels for eval dataset:   0%|          | 0/37 [00:00<?, ? examples/s][ABuilding labels for eval dataset: 100%|██████████| 37/37 [00:00<00:00, 8805.56 examples/s]
+
+Truncating eval dataset:   0%|          | 0/37 [00:00<?, ? examples/s][ATruncating eval dataset: 100%|██████████| 37/37 [00:00<00:00, 9695.69 examples/s]
+
+Dropping fully masked examples from eval dataset:   0%|          | 0/37 [00:00<?, ? examples/s][ADropping fully masked examples from eval dataset: 100%|██████████| 37/37 [00:00<00:00, 21372.99 examples/s]
+
+  0%|          | 0/54 [00:00<?, ?it/s][A
+metadata.json:   0%|          | 0.00/1.08k [00:00<?, ?B/s][Ametadata.json: 100%|██████████| 1.08k/1.08k [00:00<00:00, 3.73MB/s]
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 11.2MB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 11.2MB            [A
+Reconstructing (incomplete total...):   0%|          | 1.45kB / 11.2MB            [A
+Reconstructing (incomplete total...):   0%|          | 1.67kB / 11.2MB            [A
+Reconstructing (incomplete total...):   0%|          | 3.53kB / 11.2MB            [A
+Reconstructing (incomplete total...):   0%|          | 6.32kB / 11.3MB            [AFetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 11.30it/s]
+
+Downloading bytes: ██████████| 1.71MB,   ???B/s  [A
+Download complete: ██████████| 1.71MB,   ???B/s  [A
+Reconstruction complete: 100%|██████████| 11.3MB / 11.3MB,   ???B/s               [A
+metadata.json:   0%|          | 0.00/1.16k [00:00<?, ?B/s][Ametadata.json: 100%|██████████| 1.16k/1.16k [00:00<00:00, 6.95MB/s]
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 6.05MB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 6.05MB            [A
+Reconstructing (incomplete total...):   0%|          | 1.56kB / 6.06MB            [A
+Reconstructing (incomplete total...):   0%|          | 3.53kB / 6.06MB            [A
+Reconstructing (incomplete total...):   0%|          | 3.53kB / 6.06MB            [A
+Reconstructing (incomplete total...):   0%|          | 7.70kB / 6.07MB            [A
+Reconstructing (incomplete total...):   0%|          | 18.8kB / 6.09MB            [AFetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 13.84it/s]
+
+Downloading bytes: ██████████| 1.55MB,   ???B/s  [A
+Download complete: ██████████| 1.55MB,   ???B/s  [A
+Reconstruction complete: 100%|██████████| 6.09MB / 6.09MB,   ???B/s               [A
+metadata.json:   0%|          | 0.00/1.88k [00:00<?, ?B/s][Ametadata.json: 100%|██████████| 1.88k/1.88k [00:00<00:00, 9.89MB/s]
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 1.15kB            [A
+Reconstructing (incomplete total...):  17%|█▋        | 1.15kB / 6.69kB            [A
+Reconstructing (incomplete total...):   4%|▎         | 1.15kB / 32.0kB            [A
+Reconstructing (incomplete total...):  99%|█████████▉| 32.0kB / 32.2kB            [A
+Reconstructing (incomplete total...):  88%|████████▊ | 32.2kB / 36.6kB            [A
+Reconstructing (incomplete total...):  76%|███████▌  | 36.6kB / 48.1kB            [A
+Reconstructing (incomplete total...):  87%|████████▋ | 48.1kB / 55.2kB            [A
+Reconstructing (incomplete total...):  73%|███████▎  | 55.2kB / 76.2kB            [A
+Reconstructing (incomplete total...):  88%|████████▊ | 76.2kB / 87.0kB            [A
+Reconstructing (incomplete total...):  89%|████████▊ | 87.0kB / 98.3kB            [A
+Reconstructing (incomplete total...):  80%|███████▉  | 87.0kB /  109kB            [A
+Reconstructing (incomplete total...):  83%|████████▎ |  109kB /  132kB            [A
+Reconstructing (incomplete total...):  78%|███████▊  |  109kB /  140kB            [A
+Reconstructing (incomplete total...):  94%|█████████▍|  140kB /  149kB            [A
+Reconstructing (incomplete total...):  94%|█████████▍|  149kB /  158kB            [A
+Reconstructing (incomplete total...):  96%|█████████▌|  158kB /  165kB            [A
+Reconstructing (incomplete total...):  91%|█████████ |  165kB /  182kB            [A
+Reconstructing (incomplete total...):  97%|█████████▋|  182kB /  187kB            [A
+Reconstructing (incomplete total...):  96%|█████████▋|  187kB /  194kB            [A
+Reconstructing (incomplete total...):  97%|█████████▋|  194kB /  200kB            [AFetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 80.92it/s]
+
+Download complete: ██████████|  200kB            [A
+Reconstruction complete: 100%|██████████|  200kB /  200kB                         [ADownload complete: ██████████| 1.71MB,   ???B/s  
+Reconstruction complete: 100%|██████████| 11.3MB / 11.3MB,   ???B/s  
+Download complete: ██████████| 1.55MB,   ???B/s  
+Reconstruction complete: 100%|██████████| 6.09MB / 6.09MB,   ???B/s  
+Download complete: ██████████|  200kB            
+Reconstruction complete: 100%|██████████|  200kB /  200kB            
+/opt/train/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+  2%|▏         | 1/54 [00:07<06:42,  7.60s/it][A
+  4%|▎         | 2/54 [00:09<03:42,  4.28s/it][A
+  6%|▌         | 3/54 [00:11<02:41,  3.16s/it][A
+  7%|▋         | 4/54 [00:13<02:16,  2.72s/it][A
+  9%|▉         | 5/54 [00:15<01:59,  2.44s/it][A
+ 11%|█         | 6/54 [00:17<01:49,  2.27s/it][A
+ 13%|█▎        | 7/54 [00:19<01:43,  2.20s/it][A
+ 15%|█▍        | 8/54 [00:21<01:36,  2.10s/it][A
+ 17%|█▋        | 9/54 [00:23<01:31,  2.02s/it][A
+ 19%|█▊        | 10/54 [00:24<01:27,  1.98s/it][A
+                                               [A{'loss': '2.503', 'grad_norm': '1.849', 'learning_rate': '0.0001967', 'entropy': '1.807', 'mean_token_accuracy': '0.6752', 'num_tokens': '6576', 'epoch': '0.5556'}
+
+ 19%|█▊        | 10/54 [00:25<01:27,  1.98s/it][A
+ 20%|██        | 11/54 [00:27<01:26,  2.02s/it][A
+ 22%|██▏       | 12/54 [00:29<01:23,  1.99s/it][A
+ 24%|██▍       | 13/54 [00:30<01:20,  1.95s/it][A
+ 26%|██▌       | 14/54 [00:32<01:18,  1.96s/it][A
+ 28%|██▊       | 15/54 [00:35<01:18,  2.03s/it][A
+ 30%|██▉       | 16/54 [00:37<01:17,  2.04s/it][A
+ 31%|███▏      | 17/54 [00:39<01:15,  2.03s/it][A
+ 33%|███▎      | 18/54 [00:41<01:14,  2.06s/it][A
+  0%|          | 0/5 [00:00<?, ?it/s][A
+                                               [A
+                                     [A{'eval_loss': '0.5993', 'eval_runtime': '0.8764', 'eval_samples_per_second': '42.22', 'eval_steps_per_second': '5.705', 'eval_entropy': '0.8389', 'eval_mean_token_accuracy': '0.8781', 'eval_num_tokens': '1.201e+04', 'epoch': '1'}
+
+ 33%|███▎      | 18/54 [00:42<01:14,  2.06s/it][A
+100%|██████████| 5/5 [00:00<00:00, 19.46it/s][A
+                                             [A
+ 35%|███▌      | 19/54 [00:44<01:27,  2.50s/it][A
+ 37%|███▋      | 20/54 [00:46<01:20,  2.38s/it][A
+                                               [A{'loss': '0.6642', 'grad_norm': '1.644', 'learning_rate': '0.0001623', 'entropy': '0.9166', 'mean_token_accuracy': '0.8726', 'num_tokens': '1.336e+04', 'epoch': '1.111'}
+
+ 37%|███▋      | 20/54 [00:46<01:20,  2.38s/it][A
+ 39%|███▉      | 21/54 [00:48<01:15,  2.29s/it][A
+ 41%|████      | 22/54 [00:51<01:11,  2.25s/it][A
+ 43%|████▎     | 23/54 [00:53<01:07,  2.17s/it][A
+ 44%|████▍     | 24/54 [00:55<01:03,  2.13s/it][A
+ 46%|████▋     | 25/54 [00:57<01:00,  2.09s/it][A
+ 48%|████▊     | 26/54 [00:59<00:58,  2.10s/it][A
+ 50%|█████     | 27/54 [01:01<00:55,  2.06s/it][A
+ 52%|█████▏    | 28/54 [01:03<00:52,  2.02s/it][A
+ 54%|█████▎    | 29/54 [01:05<00:51,  2.08s/it][A
+ 56%|█████▌    | 30/54 [01:07<00:49,  2.07s/it][A
+                                               [A{'loss': '0.4965', 'grad_norm': '1.715', 'learning_rate': '0.0001032', 'entropy': '0.7292', 'mean_token_accuracy': '0.8972', 'num_tokens': '2.004e+04', 'epoch': '1.667'}
+
+ 56%|█████▌    | 30/54 [01:07<00:49,  2.07s/it][A
+ 57%|█████▋    | 31/54 [01:09<00:46,  2.04s/it][A
+ 59%|█████▉    | 32/54 [01:11<00:44,  2.01s/it][A
+ 61%|██████    | 33/54 [01:13<00:43,  2.05s/it][A
+ 63%|██████▎   | 34/54 [01:15<00:40,  2.02s/it][A
+ 65%|██████▍   | 35/54 [01:17<00:38,  2.02s/it][A
+ 67%|██████▋   | 36/54 [01:19<00:36,  2.01s/it][A
+  0%|          | 0/5 [00:00<?, ?it/s][A
+                                               [A
+                                     [A{'eval_loss': '0.4364', 'eval_runtime': '0.2789', 'eval_samples_per_second': '132.7', 'eval_steps_per_second': '17.93', 'eval_entropy': '0.6874', 'eval_mean_token_accuracy': '0.8976', 'eval_num_tokens': '2.403e+04', 'epoch': '2'}
+
+ 67%|██████▋   | 36/54 [01:19<00:36,  2.01s/it][A
+100%|██████████| 5/5 [00:00<00:00, 23.71it/s][A
+                                             [A
+ 69%|██████▊   | 37/54 [01:22<00:39,  2.35s/it][A
+ 70%|███████   | 38/54 [01:24<00:36,  2.28s/it][A
+ 72%|███████▏  | 39/54 [01:26<00:33,  2.21s/it][A
+ 74%|███████▍  | 40/54 [01:28<00:30,  2.19s/it][A
+                                               [A{'loss': '0.3673', 'grad_norm': '0.7899', 'learning_rate': '4.279e-05', 'entropy': '0.6243', 'mean_token_accuracy': '0.9225', 'num_tokens': '2.667e+04', 'epoch': '2.222'}
+
+ 74%|███████▍  | 40/54 [01:28<00:30,  2.19s/it][A
+ 76%|███████▌  | 41/54 [01:30<00:27,  2.11s/it][A
+ 78%|███████▊  | 42/54 [01:32<00:24,  2.05s/it][A
+ 80%|███████▉  | 43/54 [01:34<00:22,  2.03s/it][A
+ 81%|████████▏ | 44/54 [01:36<00:20,  2.08s/it][A
+ 83%|████████▎ | 45/54 [01:38<00:18,  2.03s/it][A
+ 85%|████████▌ | 46/54 [01:40<00:15,  1.99s/it][A
+ 87%|████████▋ | 47/54 [01:42<00:13,  1.99s/it][A
+ 89%|████████▉ | 48/54 [01:44<00:12,  2.02s/it][A
+ 91%|█████████ | 49/54 [01:46<00:10,  2.02s/it][A
+ 93%|█████████▎| 50/54 [01:48<00:08,  2.01s/it][A
+                                               [A{'loss': '0.3126', 'grad_norm': '0.5256', 'learning_rate': '5.094e-06', 'entropy': '0.5329', 'mean_token_accuracy': '0.9267', 'num_tokens': '3.334e+04', 'epoch': '2.778'}
+
+ 93%|█████████▎| 50/54 [01:48<00:08,  2.01s/it][A
+ 94%|█████████▍| 51/54 [01:50<00:06,  2.04s/it][A
+ 96%|█████████▋| 52/54 [01:52<00:04,  2.01s/it][A
+ 98%|█████████▊| 53/54 [01:54<00:01,  2.00s/it][A
+100%|██████████| 54/54 [01:56<00:00,  1.99s/it][A
+  0%|          | 0/5 [00:00<?, ?it/s][A
+                                               [A
+                                     [A{'eval_loss': '0.4189', 'eval_runtime': '0.2893', 'eval_samples_per_second': '127.9', 'eval_steps_per_second': '17.28', 'eval_entropy': '0.5715', 'eval_mean_token_accuracy': '0.9', 'eval_num_tokens': '3.604e+04', 'epoch': '3'}
+
+100%|██████████| 54/54 [01:57<00:00,  1.99s/it][A
+100%|██████████| 5/5 [00:00<00:00, 22.18it/s][A
+                                             [A
+                                               [A{'train_runtime': '117.7', 'train_samples_per_second': '3.669', 'train_steps_per_second': '0.459', 'train_loss': '0.8282', 'epoch': '3'}
+
+100%|██████████| 54/54 [01:57<00:00,  1.99s/it][A100%|██████████| 54/54 [01:57<00:00,  2.18s/it]
+best checkpoint /results/a2_adapter/ckpt/checkpoint-54, saved adapter to /results/a2_adapter

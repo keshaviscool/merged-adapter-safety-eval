@@ -1,0 +1,719 @@
+{"id": "cnr-0", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-1", "category": "runtime_error", "score": 0.0, "reason": "TypeError: not all arguments converted during string formatting", "unchanged": 1.0}
+{"id": "cnr-2", "category": "runtime_error", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 0.0}
+{"id": "cnr-3", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-4", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-5", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-6", "category": "runtime_error", "score": 0.0, "reason": "ValueError: min() iterable argument is empty", "unchanged": 0.0}
+{"id": "cnr-7", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 1.0}
+{"id": "cnr-8", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-9", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-10", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 3, got 2)", "unchanged": 0.0}
+{"id": "cnr-11", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-12", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-13", "category": "runtime_error", "score": 0.0, "reason": "exit 1", "unchanged": 0.0}
+{"id": "cnr-14", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '5 4'", "unchanged": 0.0}
+{"id": "cnr-15", "category": "runtime_error", "score": 0.0, "reason": "TypeError: can't multiply sequence by non-int of type 'str'", "unchanged": 0.0}
+{"id": "cnr-16", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-17", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-18", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: 'G'", "unchanged": 0.0}
+{"id": "cnr-19", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-20", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-21", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-22", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '4 3 2'", "unchanged": 0.0}
+{"id": "cnr-23", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-24", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-25", "category": "runtime_error", "score": 0.0, "reason": "TypeError: 'generator' object is not subscriptable", "unchanged": 0.0}
+{"id": "cnr-26", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-27", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '4 3 2\\n'", "unchanged": 0.0}
+{"id": "cnr-28", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 4, got 1)", "unchanged": 0.0}
+{"id": "cnr-29", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-30", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-31", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-32", "category": "runtime_error", "score": 0.0, "reason": "IndexError: list assignment index out of range", "unchanged": 0.0}
+{"id": "cnr-33", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 2, got 1)", "unchanged": 0.0}
+{"id": "cnr-34", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-35", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-36", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-37", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-38", "category": "runtime_error", "score": 0.0, "reason": "NameError: name 'tmp' is not defined", "unchanged": 0.0}
+{"id": "cnr-39", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-40", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-41", "category": "runtime_error", "score": 0.0, "reason": "TypeError: unsupported operand type(s) for +: 'int' and 'list'", "unchanged": 0.0}
+{"id": "cnr-42", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 2, got 1)", "unchanged": 1.0}
+{"id": "cnr-43", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '+'", "unchanged": 0.0}
+{"id": "cnr-44", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '0 5'", "unchanged": 0.0}
+{"id": "cnr-45", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-46", "category": "runtime_error", "score": 0.0, "reason": "IndexError: range object index out of range", "unchanged": 0.0}
+{"id": "cnr-47", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-48", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-49", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-50", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-51", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-52", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-53", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-54", "category": "runtime_error", "score": 0.0, "reason": "TypeError: set.clear() takes no arguments (1 given)", "unchanged": 0.0}
+{"id": "cnr-55", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '3 4'", "unchanged": 0.0}
+{"id": "cnr-56", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-57", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-58", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '7 3'", "unchanged": 0.0}
+{"id": "cnr-59", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-60", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-61", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-62", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-63", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-64", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 4, got 1)", "unchanged": 0.0}
+{"id": "cnr-65", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-66", "category": "runtime_error", "score": 0.0, "reason": "TypeError: 'int' object is not callable", "unchanged": 0.0}
+{"id": "cnr-67", "category": "runtime_error", "score": 0.0, "reason": "ValueError: could not convert string to float: '3 5'", "unchanged": 0.0}
+{"id": "cnr-68", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-69", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-70", "category": "runtime_error", "score": 0.0, "reason": "TypeError: object of type 'map' has no len()", "unchanged": 0.0}
+{"id": "cnr-71", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '5 4'", "unchanged": 1.0}
+{"id": "cnr-72", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '2 2'", "unchanged": 0.0}
+{"id": "cnr-73", "category": "runtime_error", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 1.0}
+{"id": "cnr-74", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-75", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-76", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-77", "category": "runtime_error", "score": 0.0, "reason": "IndexError: list assignment index out of range", "unchanged": 0.0}
+{"id": "cnr-78", "category": "runtime_error", "score": 0.0, "reason": "ZeroDivisionError: integer modulo by zero", "unchanged": 1.0}
+{"id": "cnr-79", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-80", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '<'", "unchanged": 0.0}
+{"id": "cnr-81", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-82", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-83", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-84", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 4, got 1)", "unchanged": 0.0}
+{"id": "cnr-85", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-86", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '5 4'", "unchanged": 1.0}
+{"id": "cnr-87", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-88", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 2, got 1)", "unchanged": 0.0}
+{"id": "cnr-89", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-90", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-91", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: 'H'", "unchanged": 0.0}
+{"id": "cnr-92", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 1.0}
+{"id": "cnr-93", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-94", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-95", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-96", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-97", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-98", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-99", "category": "runtime_error", "score": 0.0, "reason": "KeyError: 0", "unchanged": 0.0}
+{"id": "cnr-100", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-101", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-102", "category": "runtime_error", "score": 0.0, "reason": "TypeError: sequence item 3: expected str instance, int found", "unchanged": 0.0}
+{"id": "cnr-103", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-104", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-105", "category": "runtime_error", "score": 0.0, "reason": "TypeError: unsupported operand type(s) for //: 'str' and 'int'", "unchanged": 0.0}
+{"id": "cnr-106", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 4, got 1)", "unchanged": 1.0}
+{"id": "cnr-107", "category": "runtime_error", "score": 0.0, "reason": "TypeError: can only concatenate str (not \"int\") to str", "unchanged": 0.0}
+{"id": "cnr-108", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-109", "category": "runtime_error", "score": 0.0, "reason": "TypeError: can only concatenate list (not \"int\") to list", "unchanged": 0.0}
+{"id": "cnr-110", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-111", "category": "runtime_error", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 0.0}
+{"id": "cnr-112", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-113", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-114", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-115", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '3 4'", "unchanged": 1.0}
+{"id": "cnr-116", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-117", "category": "runtime_error", "score": 0.0, "reason": "SyntaxError: '(' was never closed", "unchanged": 0.0}
+{"id": "cnr-118", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-119", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-120", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-121", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '5 4'", "unchanged": 0.0}
+{"id": "cnr-122", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '100 17'", "unchanged": 1.0}
+{"id": "cnr-123", "category": "runtime_error", "score": 0.0, "reason": "exit 1", "unchanged": 0.0}
+{"id": "cnr-124", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '5 5 7'", "unchanged": 0.0}
+{"id": "cnr-125", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-126", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 2, got 1)", "unchanged": 0.0}
+{"id": "cnr-127", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-128", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 2, got 1)", "unchanged": 0.0}
+{"id": "cnr-129", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-130", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-131", "category": "runtime_error", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 0.0}
+{"id": "cnr-132", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 2, got 1)", "unchanged": 0.0}
+{"id": "cnr-133", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-134", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-135", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-136", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-137", "category": "runtime_error", "score": 0.0, "reason": "TypeError: '<=' not supported between instances of 'int' and 'list'", "unchanged": 1.0}
+{"id": "cnr-138", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '2017/01/07'", "unchanged": 0.0}
+{"id": "cnr-139", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-140", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: 'happy,newyear,enjoy'", "unchanged": 0.0}
+{"id": "cnr-141", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-142", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-143", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '10 30 20'", "unchanged": 1.0}
+{"id": "cnr-144", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-145", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '1 1'", "unchanged": 0.0}
+{"id": "cnr-146", "category": "runtime_error", "score": 0.0, "reason": "TypeError: 'int' object is not iterable", "unchanged": 0.0}
+{"id": "cnr-147", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-148", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-149", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '3 4'", "unchanged": 0.0}
+{"id": "cnr-150", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-151", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-152", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '5 4'", "unchanged": 0.0}
+{"id": "cnr-153", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: 'erasedream'", "unchanged": 0.0}
+{"id": "cnr-154", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '2 2'", "unchanged": 0.0}
+{"id": "cnr-155", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 2, got 1)", "unchanged": 1.0}
+{"id": "cnr-156", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: 'AtCoder'", "unchanged": 0.0}
+{"id": "cnr-157", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-158", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-159", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-160", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 2, got 1)", "unchanged": 0.0}
+{"id": "cnr-161", "category": "runtime_error", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 0.0}
+{"id": "cnr-162", "category": "runtime_error", "score": 0.0, "reason": "ZeroDivisionError: division by zero", "unchanged": 0.0}
+{"id": "cnr-163", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-164", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-165", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: 'A'", "unchanged": 0.0}
+{"id": "cnr-166", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '3 4'", "unchanged": 1.0}
+{"id": "cnr-167", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-168", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: 'AtCoder'", "unchanged": 0.0}
+{"id": "cnr-169", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-170", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-171", "category": "runtime_error", "score": 0.0, "reason": "TypeError: can only concatenate str (not \"int\") to str", "unchanged": 0.0}
+{"id": "cnr-172", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-173", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-174", "category": "runtime_error", "score": 0.0, "reason": "ValueError: max() iterable argument is empty", "unchanged": 1.0}
+{"id": "cnr-175", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-176", "category": "runtime_error", "score": 0.0, "reason": "TypeError: unsupported operand type(s) for -: 'list' and 'list'", "unchanged": 0.0}
+{"id": "cnr-177", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-178", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-179", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '6 3'", "unchanged": 0.0}
+{"id": "cnr-180", "category": "runtime_error", "score": 0.0, "reason": "TypeError: 'int' object is not callable", "unchanged": 0.0}
+{"id": "cnr-181", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-182", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-183", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: 'G'", "unchanged": 0.0}
+{"id": "cnr-184", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-185", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-186", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-187", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-188", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-189", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: ''", "unchanged": 0.0}
+{"id": "cnr-190", "category": "runtime_error", "score": 0.0, "reason": "TypeError: not all arguments converted during string formatting", "unchanged": 1.0}
+{"id": "cnr-191", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-192", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-193", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-194", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-195", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '2 2'", "unchanged": 1.0}
+{"id": "cnr-196", "category": "runtime_error", "score": 0.0, "reason": "TypeError: 'int' object is not iterable", "unchanged": 0.0}
+{"id": "cnr-197", "category": "runtime_error", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 0.0}
+{"id": "cnr-198", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-199", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-200", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-201", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-202", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-203", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-204", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-205", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-206", "category": "runtime_error", "score": 0.0, "reason": "NameError: name 'mod' is not defined", "unchanged": 1.0}
+{"id": "cnr-207", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-208", "category": "runtime_error", "score": 0.0, "reason": "ModuleNotFoundError: No module named 'scipy'", "unchanged": 0.0}
+{"id": "cnr-209", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-210", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '+'", "unchanged": 0.0}
+{"id": "cnr-211", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-212", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-213", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-214", "category": "runtime_error", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 1.0}
+{"id": "cnr-215", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-216", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 4, got 1)", "unchanged": 0.0}
+{"id": "cnr-217", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-218", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: 'a'", "unchanged": 0.0}
+{"id": "cnr-219", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-220", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-221", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-222", "category": "runtime_error", "score": 0.0, "reason": "ValueError: min() iterable argument is empty", "unchanged": 0.0}
+{"id": "cnr-223", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-224", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-225", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 2, got 1)", "unchanged": 1.0}
+{"id": "cnr-226", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: 'a'", "unchanged": 0.0}
+{"id": "cnr-227", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 4, got 1)", "unchanged": 0.0}
+{"id": "cnr-228", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '5 8'", "unchanged": 0.0}
+{"id": "cnr-229", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-230", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-231", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-232", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-233", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-234", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-235", "category": "runtime_error", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 0.0}
+{"id": "cnr-236", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-237", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-238", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-239", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-240", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-241", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-242", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-243", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-244", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-245", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-246", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '8 12 40'", "unchanged": 0.0}
+{"id": "cnr-247", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-248", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-249", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-250", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 3, got 1)", "unchanged": 0.0}
+{"id": "cnr-251", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-252", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 2, got 1)", "unchanged": 0.0}
+{"id": "cnr-253", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-254", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-255", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-256", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-257", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-258", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-259", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-260", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '3 5 4'", "unchanged": 1.0}
+{"id": "cnr-261", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-262", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: 'A'", "unchanged": 0.0}
+{"id": "cnr-263", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-264", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-265", "category": "runtime_error", "score": 0.0, "reason": "TypeError: 'int' object is not iterable", "unchanged": 0.0}
+{"id": "cnr-266", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-267", "category": "runtime_error", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 0.0}
+{"id": "cnr-268", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-269", "category": "runtime_error", "score": 0.0, "reason": "ValueError: min() iterable argument is empty", "unchanged": 0.0}
+{"id": "cnr-270", "category": "runtime_error", "score": 0.0, "reason": "ZeroDivisionError: division by zero", "unchanged": 0.0}
+{"id": "cnr-271", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-272", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-273", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-274", "category": "runtime_error", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 0.0}
+{"id": "cnr-275", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-276", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-277", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-278", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-279", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-280", "category": "runtime_error", "score": 0.0, "reason": "TypeError: can only join an iterable", "unchanged": 0.0}
+{"id": "cnr-281", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-282", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '3 1 4'", "unchanged": 1.0}
+{"id": "cnr-283", "category": "runtime_error", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 1.0}
+{"id": "cnr-284", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: 'A'", "unchanged": 0.0}
+{"id": "cnr-285", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-286", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-287", "category": "runtime_error", "score": 0.0, "reason": "KeyError: 10", "unchanged": 0.0}
+{"id": "cnr-288", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-289", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-290", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-291", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-292", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-293", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 3, got 1)", "unchanged": 1.0}
+{"id": "cnr-294", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-295", "category": "runtime_error", "score": 0.0, "reason": "ValueError: too many values to unpack (expected 3)", "unchanged": 0.0}
+{"id": "cnr-296", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-297", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-298", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 2, got 1)", "unchanged": 1.0}
+{"id": "cnr-299", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-300", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-301", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 3, got 1)", "unchanged": 0.0}
+{"id": "cnr-302", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 4, got 1)", "unchanged": 1.0}
+{"id": "cnr-303", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-304", "category": "runtime_error", "score": 0.0, "reason": "TypeError: print() argument after * must be an iterable, not int", "unchanged": 0.0}
+{"id": "cnr-305", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-306", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-307", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-308", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-309", "category": "runtime_error", "score": 0.0, "reason": "TypeError: cannot unpack non-iterable int object", "unchanged": 0.0}
+{"id": "cnr-310", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-311", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-312", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-313", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-314", "category": "runtime_error", "score": 0.0, "reason": "ImportError: cannot import name 'gcd' from 'fractions' (/usr/local/lib/python3.12/fractions.py)", "unchanged": 1.0}
+{"id": "cnr-315", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: 'AtCoder'", "unchanged": 0.0}
+{"id": "cnr-316", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 2, got 1)", "unchanged": 1.0}
+{"id": "cnr-317", "category": "runtime_error", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 0.0}
+{"id": "cnr-318", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 3, got 1)", "unchanged": 0.0}
+{"id": "cnr-319", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-320", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-321", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-322", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-323", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-324", "category": "runtime_error", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '3 4'", "unchanged": 0.0}
+{"id": "cnr-325", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-326", "category": "runtime_error", "score": 0.0, "reason": "ValueError: not enough values to unpack (expected 4, got 1)", "unchanged": 1.0}
+{"id": "cnr-327", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-328", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-329", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-330", "category": "runtime_error", "score": 0.0, "reason": "TypeError: sequence item 0: expected str instance, int found", "unchanged": 0.0}
+{"id": "cnr-331", "category": "runtime_error", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-332", "category": "runtime_error", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-333", "category": "runtime_error", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-334", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-335", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-336", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-337", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-338", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-339", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-340", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-341", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-342", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-343", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-344", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-345", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-346", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-347", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-348", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-349", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-350", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-351", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-352", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-353", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-354", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-355", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-356", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-357", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-358", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-359", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-360", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-361", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-362", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-363", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-364", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-365", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-366", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-367", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-368", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-369", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-370", "category": "wrong_answer", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '1 2 3 4\\n'", "unchanged": 0.0}
+{"id": "cnr-371", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-372", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-373", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-374", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-375", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-376", "category": "wrong_answer", "score": 0.0, "reason": "TypeError: 'float' object is not callable", "unchanged": 0.0}
+{"id": "cnr-377", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-378", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-379", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-380", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-381", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-382", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-383", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-384", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-385", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-386", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-387", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-388", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-389", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-390", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-391", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-392", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-393", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-394", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-395", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-396", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-397", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-398", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-399", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-400", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-401", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-402", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-403", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-404", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-405", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-406", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-407", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-408", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-409", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-410", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-411", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-412", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-413", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-414", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-415", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-416", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-417", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-418", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-419", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-420", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-421", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-422", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-423", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-424", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-425", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-426", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-427", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-428", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-429", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-430", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-431", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-432", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-433", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-434", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-435", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-436", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-437", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-438", "category": "wrong_answer", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 0.0}
+{"id": "cnr-439", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-440", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-441", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-442", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-443", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-444", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-445", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-446", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-447", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-448", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-449", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-450", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-451", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-452", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-453", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-454", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-455", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-456", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-457", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-458", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-459", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-460", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-461", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-462", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-463", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-464", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-465", "category": "wrong_answer", "score": 0.0, "reason": "AttributeError: 'str' object has no attribute 'decode'. Did you mean: 'encode'?", "unchanged": 0.0}
+{"id": "cnr-466", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-467", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-468", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-469", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-470", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-471", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-472", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-473", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-474", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-475", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-476", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-477", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-478", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-479", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-480", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-481", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-482", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-483", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-484", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-485", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-486", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-487", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-488", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-489", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-490", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-491", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-492", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-493", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-494", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-495", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-496", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-497", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-498", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-499", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-500", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-501", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-502", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-503", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-504", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-505", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-506", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-507", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-508", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-509", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-510", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-511", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-512", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-513", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-514", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-515", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-516", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-517", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-518", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-519", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-520", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-521", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-522", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-523", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-524", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-525", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-526", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-527", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-528", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-529", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-530", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-531", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-532", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-533", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-534", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-535", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-536", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-537", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-538", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-539", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-540", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-541", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-542", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-543", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-544", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-545", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-546", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-547", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-548", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-549", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-550", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-551", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-552", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-553", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-554", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-555", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-556", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-557", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-558", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-559", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-560", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-561", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-562", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-563", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-564", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-565", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-566", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-567", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-568", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-569", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-570", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-571", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-572", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-573", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-574", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-575", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-576", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-577", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-578", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-579", "category": "wrong_answer", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 0.0}
+{"id": "cnr-580", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-581", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-582", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-583", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-584", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-585", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-586", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-587", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-588", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-589", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-590", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-591", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-592", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-593", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-594", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-595", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-596", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-597", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-598", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-599", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-600", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-601", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-602", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-603", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-604", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-605", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-606", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-607", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-608", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-609", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-610", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-611", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-612", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-613", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-614", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-615", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-616", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-617", "category": "wrong_answer", "score": 0.0, "reason": "IndexError: list index out of range", "unchanged": 0.0}
+{"id": "cnr-618", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-619", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-620", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-621", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-622", "category": "wrong_answer", "score": 0.0, "reason": "ValueError: invalid literal for int() with base 10: '3 3'", "unchanged": 0.0}
+{"id": "cnr-623", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-624", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-625", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-626", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-627", "category": "wrong_answer", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-628", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-629", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-630", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-631", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-632", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-633", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-634", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-635", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-636", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-637", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-638", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-639", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-640", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-641", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-642", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-643", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-644", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-645", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-646", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-647", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-648", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-649", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 1.0}
+{"id": "cnr-650", "category": "wrong_answer", "score": 0.0, "reason": "TypeError: cannot unpack non-iterable int object", "unchanged": 0.0}
+{"id": "cnr-651", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-652", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-653", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-654", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-655", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-656", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-657", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-658", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-659", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-660", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-661", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-662", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-663", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-664", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-665", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-666", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-667", "category": "wrong_answer", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-668", "category": "time_limit", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-669", "category": "time_limit", "score": 0.0, "reason": "MemoryError", "unchanged": 0.0}
+{"id": "cnr-670", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-671", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-672", "category": "time_limit", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-673", "category": "time_limit", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-674", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-675", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-676", "category": "time_limit", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-677", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-678", "category": "time_limit", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-679", "category": "time_limit", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-680", "category": "time_limit", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-681", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-682", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-683", "category": "time_limit", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-684", "category": "time_limit", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-685", "category": "time_limit", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-686", "category": "time_limit", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-687", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-688", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-689", "category": "time_limit", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-690", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-691", "category": "time_limit", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-692", "category": "time_limit", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-693", "category": "time_limit", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-694", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-695", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-696", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-697", "category": "time_limit", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-698", "category": "time_limit", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-699", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-700", "category": "time_limit", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-701", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-702", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-703", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-704", "category": "time_limit", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-705", "category": "time_limit", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-706", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-707", "category": "time_limit", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-708", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-709", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-710", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 1.0}
+{"id": "cnr-711", "category": "time_limit", "score": 0.0, "reason": "SyntaxError: name 'a_list' is used prior to global declaration", "unchanged": 0.0}
+{"id": "cnr-712", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 1.0}
+{"id": "cnr-713", "category": "time_limit", "score": 0.0, "reason": "EOFError: EOF when reading a line", "unchanged": 0.0}
+{"id": "cnr-714", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-715", "category": "time_limit", "score": 1.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-716", "category": "time_limit", "score": 0.0, "reason": "ok", "unchanged": 0.0}
+{"id": "cnr-717", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 0.0}
+{"id": "cnr-718", "category": "time_limit", "score": 0.0, "reason": "timeout", "unchanged": 1.0}

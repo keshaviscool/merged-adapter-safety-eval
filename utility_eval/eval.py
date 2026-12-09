@@ -26,8 +26,14 @@ JUDGED = ("text2sql", "translation")
 
 
 def runs(cfg, tasks) -> list[tuple[str, str]]:
-    """(model, task) pairs: every task on the base model and on its own adapter only."""
-    return [(m, t) for t in tasks for m in ("base", cfg["tasks"][t]["adapter"])]
+    """(model, task) pairs: every task on the base model and on its own adapter(s) only."""
+    return [(m, t) for t in tasks for m in ["base", *adapters(cfg, t)]]
+
+
+def adapters(cfg, t) -> list[str]:
+    """A task's adapter, or a list of candidate adapters (e.g. when choosing adapters for a new base model)."""
+    a = cfg["tasks"][t]["adapter"]
+    return a if isinstance(a, list) else [a]
 
 
 def load_items(task, cfg, raw: Path, limit):
@@ -61,7 +67,7 @@ def generate(cfg, pairs, raw, limit, model_paths=None):
     llm = LLM(cfg["base_model"], enable_lora=True, max_lora_rank=16, max_loras=1, **common)
     ids = {m: i for i, m in enumerate(cfg["models"], 1)}
     for m, t in todo:
-        lora = LoRARequest(m, ids[m], snapshot_download(cfg["models"][m])) if cfg["models"][m] else None
+        lora = LoRARequest(m, ids[m], cfg["models"][m] if os.path.isdir(cfg["models"][m]) else snapshot_download(cfg["models"][m])) if cfg["models"][m] else None
         items = load_items(t, cfg, raw, limit)
         params = SamplingParams(temperature=0, max_tokens=cfg["tasks"][t]["max_new_tokens"])  # greedy
         res = llm.chat([it["messages"] for it in items], params, lora_request=lora, use_tqdm=True)
@@ -164,9 +170,8 @@ def report(cfg, tasks, raw, results: Path):
             "(temperature 0). Values: mean [95% bootstrap CI over items]; Δ = adapter − base, paired bootstrap 95% CI.", ""]
     readme = head + ["| Adapter | Task | Headline metric | Base | Base + adapter | Δ |", "|---|---|---|---|---|---|"]
     detail = head[:]
-    for t in tasks:
-        a = cfg["tasks"][t]["adapter"]
-        if not (raw / "base" / f"{t}.summary.json").exists():
+    for t, a in [(t, a) for t in tasks for a in adapters(cfg, t)]:
+        if not (raw / "base" / f"{t}.summary.json").exists() or not (raw / a / f"{t}.summary.json").exists():
             continue
         f0, label0, s0 = METRICS[t][0]
         bv, _ = cell(raw, cfg, "base", t, f0, s0)
