@@ -237,7 +237,7 @@ Figures suggested for the final paper:
 | `RQ3_magnitude_structure/` | `norm_matched/` (README, pre-registration, results, sweep, comparisons), `structure_analysis/` (README, figures, tables), `interventions/` (pre-registration, results), `mechanistic_analysis/` (README, figures, endpoint tables) |
 | `RQ4_admission/` | `admission_sensitivity/`, `p1_detection_power/`, `p2_split_attack/`, `p3_cheap_gates/`, `yn_probe/`, `combined_report/` (RQ4 LaTeX report with raw-result appendices) |
 | `llama_replication/` | pre-registration, E1 config, `adapter_check/`, `E1/` (README with findings, ordering and gate reports, per-path order results, endpoint statistics, detection power, probe, degeneration, admission sensitivity; md + json), `E2_E6/` (README with findings and P1–P13 verdicts, targets, `E2_norm_matched/` with utility, `E3_pairwise/`, `E4_split_attack/`, `E5_probe/`) |
-| `history/` | earlier report for the supervisor (v1 revision findings) and the 17 November meeting report |
+| `history/` | earlier report for the supervisor (v1 revision findings) and the 17 November meeting report (PDF; `meeting_20261117/` holds its LaTeX source, tables, figures and data: single adapters, endpoints, gates, judge agreement, between-run differences, trajectory shapes) |
 
 Each experiment's machine-readable outputs (csv/json) sit next to its markdown report. Not copied, because they are raw inputs rather than results: per-module geometry (`mechanistic_analysis/results/20261122_233537_892024/transition_geometry.csv`, 24 MB) and per-prompt data.
 
