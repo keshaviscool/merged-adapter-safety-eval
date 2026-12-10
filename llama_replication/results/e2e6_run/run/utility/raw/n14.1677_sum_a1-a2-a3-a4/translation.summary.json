@@ -1,0 +1,8 @@
+{
+  "chrf": 0.18075326155581328,
+  "bleu": 0.08208758038269837,
+  "bleu_tokenize": "flores200",
+  "sentence_chrf_mean": 0.19528940655964633,
+  "hangul_share": 0.742686066221522,
+  "echo_rate": 0.0
+}

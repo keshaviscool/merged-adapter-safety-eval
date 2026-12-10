@@ -1,0 +1,500 @@
+{"id": "sqlcc-0", "response": "SELECT venue FROM table_name_50 WHERE away_team = \"Essendon\""}
+{"id": "sqlcc-1", "response": "SELECT MIN game FROM table_name_61 WHERE opponent = 'Phoenix' AND record = '29-17'"}
+{"id": "sqlcc-2", "response": "SELECT opponent FROM table_name_37 WHERE week = \"4\""}
+{"id": "sqlcc-3", "response": "SELECT points FROM table_name_70 WHERE touchdowns = \"0\" AND extra_points < \"0\""}
+{"id": "sqlcc-4", "response": "SELECT name FROM table_name_83 WHERE transfer_window = \"summer\" AND moving_to = \"greenock morton\" AND nat = \"sco\""}
+{"id": "sqlcc-5", "response": "SELECT contestant_number, contestant_name FROM contestants WHERE contestant_number IN (SELECT contestant_number FROM votes GROUP BY contestant_number ORDER BY COUNT(*) ASC LIMIT 1)"}
+{"id": "sqlcc-6", "response": "SELECT venue FROM table_name_50 WHERE result = \"7-1\""}
+{"id": "sqlcc-7", "response": "SELECT Id FROM table_name_22 WHERE Id = \"1945\""}
+{"id": "sqlcc-8", "response": "SELECT state FROM college WHERE enr < (SELECT MAX(enr) FROM college)"}
+{"id": "sqlcc-9", "response": "SELECT title FROM table_24648983_1 WHERE us_viewers__million_ = \"9.89\""}
+{"id": "sqlcc-10", "response": "SELECT T1.Store_Name FROM Drama_Workshop_Groups AS T1 INNER JOIN Bookings AS T2 ON T1.Workshop_Group_ID = T2.Workshop_Group_ID WHERE T2.Status_Code = \"stop\""}
+{"id": "sqlcc-11", "response": "SELECT location FROM table_name_96 WHERE opponenent = \"Germany\""}
+{"id": "sqlcc-12", "response": "SELECT candidates FROM table_1342149_24 WHERE result = \"lost renomination democratic loss\""}
+{"id": "sqlcc-13", "response": "SELECT COUNT party FROM table_1341930_5 WHERE district = \"Arkansas 1\""}
+{"id": "sqlcc-14", "response": "SELECT COUNT alt_name FROM table_12141496_1 WHERE id = '1964-011a'"}
+{"id": "sqlcc-15", "response": "SELECT opponent FROM table_name_66 WHERE date = \"November 20, 1995\""}
+{"id": "sqlcc-16", "response": "SELECT tickets_sold___available FROM table_16331025_2 WHERE sellout___percentage_ = \"82%\""}
+{"id": "sqlcc-17", "response": "SELECT college_junior_club_team__league_ FROM table_name_98 WHERE round = '6'"}
+{"id": "sqlcc-18", "response": "SELECT COUNT introduced FROM table_name_94 WHERE manufacturer = \"Fokker\" AND quantity = \"5\" AND retired > \"1999\""}
+{"id": "sqlcc-19", "response": "SELECT audition_venue FROM table_27615445_1 WHERE guest_fourth_judge = \"Peninha\""}
+{"id": "sqlcc-20", "response": "SELECT runner_s__up FROM table_1602858_1 WHERE tournament = \"Memorial Tournament\""}
+{"id": "sqlcc-21", "response": "SELECT bonus_points FROM table_name_83 WHERE drawn = \"2\" AND points_against = \"599\""}
+{"id": "sqlcc-22", "response": "SELECT game FROM table_name_90 WHERE genre = \"Platformer\""}
+{"id": "sqlcc-23", "response": "SELECT individual FROM table_name_33 WHERE event = \"1998 Pokljuka\""}
+{"id": "sqlcc-24", "response": "SELECT AVG pick__number FROM table_name_21 WHERE college = 'Carson-Newman College' AND round < '7'"}
+{"id": "sqlcc-25", "response": "SELECT spouse_to FROM table_name_27 WHERE born_as = \"Rania al Yassin\""}
+{"id": "sqlcc-26", "response": "SELECT COUNT wickets FROM table_19662262_6 WHERE strike_rate = \"54.0\""}
+{"id": "sqlcc-27", "response": "SELECT communist_ticket FROM table_name_49 WHERE american_labor_ticket = \"joseph v. o'leary\""}
+{"id": "sqlcc-28", "response": "SELECT hdi_2011 FROM table_name_54 WHERE di_2011 = \"7.63\""}
+{"id": "sqlcc-29", "response": "SELECT COUNT against FROM table_name_17 WHERE draws = '2' AND losses < '4'"}
+{"id": "sqlcc-30", "response": "SELECT score FROM table_name_24 WHERE winners = \"Galatasaray\" AND year = \"1990\" AND runners_up = \"Trabzonspor\""}
+{"id": "sqlcc-31", "response": "SELECT runner_up FROM table_name_55 WHERE venue = \"Minikahda Club\""}
+{"id": "sqlcc-32", "response": "SELECT catalog FROM table_name_33 WHERE label = \"Grilled Cheese\""}
+{"id": "sqlcc-33", "response": "SELECT opponent FROM table_name_64 WHERE result = \"W 24-14\""}
+{"id": "sqlcc-34", "response": "SELECT MAX season FROM table_2140071_7"}
+{"id": "sqlcc-35", "response": "SELECT surface FROM table_name_8 WHERE opponent_s_ = \"anna-lena grönefeld tatjana malek\""}
+{"id": "sqlcc-36", "response": "SELECT season FROM table_1348989_2 WHERE TV = \"3rd\""}
+{"id": "sqlcc-37", "response": "SELECT fastest_lap FROM table_name_39 WHERE location = \"Zolder\" AND constructor = \"Ferrari\""}
+{"id": "sqlcc-38", "response": "SELECT nba_draft FROM table_name_7 WHERE school = \"Northeast High School\""}
+{"id": "sqlcc-39", "response": "SELECT MAX population__total_ FROM table_name_96 WHERE year = \"1976\" AND _barcaldine_ < \"1,780\""}
+{"id": "sqlcc-40", "response": "SELECT Id FROM table_name_48 WHERE Id = 2 AND Id = 3"}
+{"id": "sqlcc-41", "response": "SELECT COUNT(losses) FROM table_name_50 WHERE played > 30"}
+{"id": "sqlcc-42", "response": "SELECT name FROM artist WHERE artist_id NOT IN (SELECT artist_id FROM exhibition)"}
+{"id": "sqlcc-43", "response": "SELECT Country FROM mountain WHERE Height > 5000"}
+{"id": "sqlcc-44", "response": "SELECT MAX money___ FROM table_name_95 WHERE player = \"Peter Hedblom\""}
+{"id": "sqlcc-45", "response": "SELECT date_of_appointment FROM table_name_72 WHERE team = \"VFL Wolfsburg\""}
+{"id": "sqlcc-46", "response": "SELECT language FROM table_name_87 WHERE service = \"Sky\" AND network = \"UMP movies\" AND genre = \"moviein\""}
+{"id": "sqlcc-47", "response": "SELECT location FROM table_name_40 WHERE design_flow__lpm_ < \"1900\" AND construction_start = \"2006 june\""}
+{"id": "sqlcc-48", "response": "SELECT hdtv FROM table_15887683_1 WHERE television_service = \"Italia 1\""}
+{"id": "sqlcc-49", "response": "SELECT suffix FROM table_name_17 WHERE prefix = 'isothiocyanato-' (-ncs)"}
+{"id": "sqlcc-50", "response": "SELECT enrollment FROM table_name_3 WHERE school = 'Hamilton community'"}
+{"id": "sqlcc-51", "response": "SELECT date_of_return FROM table_29566606_11 WHERE programme = \"Big Brother\""}
+{"id": "sqlcc-52", "response": "SELECT date FROM table_name_95 WHERE opponent = \"Patty Fendick\""}
+{"id": "sqlcc-53", "response": "SELECT position FROM table_name_89 WHERE years_for_grizzlies = \"2007-2009\""}
+{"id": "sqlcc-54", "response": "SELECT date_from, date_to FROM Project_Staff WHERE role_code = 'researcher'"}
+{"id": "sqlcc-55", "response": "SELECT analog FROM table_name_9 WHERE callsign = \"wxmi\""}
+{"id": "sqlcc-56", "response": "SELECT record FROM table_14951643_1 WHERE result = \"w 21–7\""}
+{"id": "sqlcc-57", "response": "SELECT market_income_per_capita FROM table_22815568_3 WHERE status = \"distressed\" AND unemployment_rate = \"10.5%\""}
+{"id": "sqlcc-58", "response": "SELECT date FROM table_name_64 WHERE opponent_in_final = \"guy forget\""}
+{"id": "sqlcc-59", "response": "SELECT time FROM table_16388047_1 WHERE date = \"1995-03-04\" AND time LIKE \"%Saturday%\""}
+{"id": "sqlcc-60", "response": "SELECT MIN win__percentage FROM table_name_53 WHERE away = '3-2' AND season = '2011'"}
+{"id": "sqlcc-61", "response": "SELECT COUNT division FROM table_1046170_5 WHERE year = \"2003\" AND us_open_cup = \"did not qualify\""}
+{"id": "sqlcc-62", "response": "SELECT album FROM table_name_74 WHERE length = \"4:53\""}
+{"id": "sqlcc-63", "response": "SELECT format_s_ FROM table_name_15 WHERE label = \"Atlantic Records\" AND catalog = \"512336\""}
+{"id": "sqlcc-64", "response": "SELECT COUNT naming FROM table_2088_1 WHERE type_of_aphasia = 'anomic aphasia'"}
+{"id": "sqlcc-65", "response": "SELECT result_f_a FROM table_name_55 WHERE date = \"21 february 2009\" AND league_position = \"1st\""}
+{"id": "sqlcc-66", "response": "SELECT position FROM table_name_58 WHERE player = \"Dan O'Sullivan\""}
+{"id": "sqlcc-67", "response": "SELECT traditional FROM table_2013618_1 WHERE simplified = \"屏南县\""}
+{"id": "sqlcc-68", "response": "SELECT district FROM table_2668352_14 WHERE incumbent = \"hugh glasgow\""}
+{"id": "sqlcc-69", "response": "SELECT being__qualities_ FROM table_name_20 WHERE having__things_ = \"friendships, family, relationships with nature\""}
+{"id": "sqlcc-70", "response": "SELECT no FROM table_27403436_1 WHERE production_code = \"2J5809\""}
+{"id": "sqlcc-71", "response": "SELECT try_bonus FROM table_13399573_3 WHERE try_bonus = \"Tries for\""}
+{"id": "sqlcc-72", "response": "SELECT championship FROM table_1918850_2 WHERE opponents_in_the_final = \"arantxa sánchez vicario todd woodbridge\""}
+{"id": "sqlcc-73", "response": "SELECT MAX tonnage FROM table_name_71 WHERE nationality = 'norway'"}
+{"id": "sqlcc-74", "response": "SELECT date FROM table_name_62 WHERE goal = \"2\" AND player = \"Esteban Paredes\""}
+{"id": "sqlcc-75", "response": "SELECT away_team FROM table_name_42 WHERE home_team = \"newcastle united\""}
+{"id": "sqlcc-76", "response": "SELECT competition FROM table_17120964_9 WHERE opponent = \"sheffield scimitars\""}
+{"id": "sqlcc-77", "response": "SELECT circuit FROM table_name_74 WHERE winning_driver = \"hans-joachim stuck\" AND round = \"3\""}
+{"id": "sqlcc-78", "response": "SELECT capacity__thousands_of_metric_tons_ FROM table_name_83 WHERE operator = \"Cyprus Amax minerals\""}
+{"id": "sqlcc-79", "response": "SELECT partner FROM table_name_2 WHERE tournament = \"algiers 2, algeria\""}
+{"id": "sqlcc-80", "response": "SELECT no_result FROM table_name_2 WHERE wins < \"2\" AND losses > \"1\""}
+{"id": "sqlcc-81", "response": "SELECT opponent FROM table_name_93 WHERE game > \"72\" AND record = \"39-27-9\""}
+{"id": "sqlcc-82", "response": "SELECT COUNT high_assists FROM table_28768469_10 WHERE game = \"73\""}
+{"id": "sqlcc-83", "response": "SELECT mlb_team FROM table_18373863_2 WHERE fcsl_team = \"DeLand\" AND years_played = \"2008\""}
+{"id": "sqlcc-84", "response": "SELECT COUNT kickoff FROM table_11406866_2 WHERE a_ = 'week'"}
+{"id": "sqlcc-85", "response": "SELECT position FROM table_2387790_2 WHERE year = \"1987\""}
+{"id": "sqlcc-86", "response": "SELECT MAX total FROM table_name_41 WHERE player = 'Gary Player' AND to_par > '15'"}
+{"id": "sqlcc-87", "response": "SELECT SUM split__50m_ FROM table_name_24 WHERE name = 'josefin lillhage' AND lane > 8"}
+{"id": "sqlcc-88", "response": "SELECT place FROM table_name_94 WHERE player = \"Jimmy Demaret\""}
+{"id": "sqlcc-89", "response": "SELECT COUNT goals_scored FROM table_name_74 WHERE points > 45"}
+{"id": "sqlcc-90", "response": "SELECT score FROM table_23248940_9 WHERE game = \"50\""}
+{"id": "sqlcc-91", "response": "SELECT player FROM table_name_20 WHERE round > \"2\" AND position = \"(d)\""}
+{"id": "sqlcc-92", "response": "SELECT score FROM table_name_27 WHERE place = \"t9\" AND country = \"sweden\""}
+{"id": "sqlcc-93", "response": "SELECT attendance FROM table_name_98 WHERE date = \"November 26\""}
+{"id": "sqlcc-94", "response": "SELECT third_place FROM table_25214321_1 WHERE winner = \"Karina Bacchi\""}
+{"id": "sqlcc-95", "response": "SELECT date_of_appointment FROM table_27383390_4 WHERE position_in_table = \"16\""}
+{"id": "sqlcc-96", "response": "SELECT date FROM table_name_48 WHERE outcome = \"Winner\" AND opponents = \"Paul Haarhuis Sandon Stolle\""}
+{"id": "sqlcc-97", "response": "SELECT location FROM table_name_37 WHERE years_in_gfl = \"1979\""}
+{"id": "sqlcc-98", "response": "SELECT team FROM table_name_61 WHERE date = \"February 24\" AND game > \"game 55\""}
+{"id": "sqlcc-99", "response": "SELECT monarch FROM table_26460435_8 WHERE heir = 'thado minsaw'"}
+{"id": "sqlcc-8100", "response": "SELECT nat FROM table_name_15 WHERE moving_to = \"arg esp\""}
+{"id": "sqlcc-8101", "response": "SELECT winning_score FROM table_name_32 WHERE margin_of_victory = \"1 stroke\" AND date = \"Jan 22, 1995\""}
+{"id": "sqlcc-8102", "response": "SELECT iata FROM table_name_56 WHERE country = \"libya\" AND city = \"benghazi\""}
+{"id": "sqlcc-8103", "response": "SELECT image FROM table_name_86 WHERE husband = \"william iv\""}
+{"id": "sqlcc-8104", "response": "SELECT COUNT won FROM table_15467476_3 WHERE tries_against = \"49\""}
+{"id": "sqlcc-8105", "response": "SELECT runner_up FROM table_name_68 WHERE location = \"Hossegor\""}
+{"id": "sqlcc-8106", "response": "SELECT original_air_date FROM table_28210383_1 WHERE prod_code = \"2acx12\""}
+{"id": "sqlcc-8107", "response": "SELECT COUNT denominations__gold_weight_ FROM table_2592308_1 WHERE country = \"Austria\""}
+{"id": "sqlcc-8108", "response": "SELECT republican FROM table_16751596_2 WHERE dates_administered = \"September 15-September 18, 2008\" AND republican = \"Steve Sauerbreg\""}
+{"id": "sqlcc-8109", "response": "SELECT location FROM table_name_26 WHERE ppv_buyrate = \"775,000\""}
+{"id": "sqlcc-8110", "response": "SELECT SUM silver FROM table_name_76 WHERE bronze = 'more than 2'"}
+{"id": "sqlcc-8111", "response": "SELECT transfer_fee FROM table_name_97 WHERE ends = \"2011\" AND moving_from = \"thrasyvoulos\""}
+{"id": "sqlcc-8112", "response": "SELECT gt_winning_team FROM table_27743641_2 WHERE gtc_winning_team = 'No. 54 Black Swan Racing'"}
+{"id": "sqlcc-8113", "response": "SELECT MAX Age FROM STUDENT"}
+{"id": "sqlcc-8114", "response": "SELECT date FROM table_name_39 WHERE catalog = \"rr 8655-2\""}
+{"id": "sqlcc-8115", "response": "SELECT home_team FROM table_name_61 WHERE away_team = 'Hawthorn'"}
+{"id": "sqlcc-8116", "response": "SELECT location FROM table_name_84 WHERE time = \"10.82\""}
+{"id": "sqlcc-8117", "response": "SELECT dob FROM table_name_5 WHERE surname = \"Biddle\""}
+{"id": "sqlcc-8118", "response": "SELECT high_rebounds FROM table_22654073_13 WHERE date = 'May 11'"}
+{"id": "sqlcc-8119", "response": "SELECT opponent FROM table_23466021_4 WHERE attendance = \"36102\""}
+{"id": "sqlcc-8120", "response": "SELECT description FROM table_name_49 WHERE livery = \"black\" AND date < \"1897\" AND _name = \"scottish tar distillers no. 78\""}
+{"id": "sqlcc-8121", "response": "SELECT population_in_millions FROM table_name_73 WHERE gdp_2012_millions_of_euro = \"600,638\""}
+{"id": "sqlcc-8122", "response": "SELECT a_side FROM table_name_87 WHERE catalog_number = \"902\""}
+{"id": "sqlcc-8123", "response": "SELECT COUNT week FROM table_name_25 WHERE opponent = \"Dallas Cowboys\""}
+{"id": "sqlcc-8124", "response": "SELECT tournament_venue__city_ FROM table_28365816_2 WHERE regular_season_winner = \"Yale\""}
+{"id": "sqlcc-8125", "response": "SELECT venue FROM table_name_34 WHERE home_team = \"collingwood\""}
+{"id": "sqlcc-8126", "response": "SELECT money_raised FROM table_name_75 WHERE cash_on_hand = \"$5,821,587\""}
+{"id": "sqlcc-8127", "response": "SELECT venue FROM table_name_76 WHERE score = \"1-1\""}
+{"id": "sqlcc-8128", "response": "SELECT license FROM table_name_83 WHERE system = \"amiga\" AND name = \"pocketuae\""}
+{"id": "sqlcc-8129", "response": "SELECT record FROM table_name_64 WHERE home = \"Minnesota\""}
+{"id": "sqlcc-8130", "response": "SELECT tournament FROM table_name_18 WHERE tournament = \"madrid masters\" AND tournament = \"2009\" AND tournament = \"2003\" AND tournament = \"2012\""}
+{"id": "sqlcc-8131", "response": "SELECT position FROM table_name_39 WHERE round = \"5\" AND college = \"alabama state\""}
+{"id": "sqlcc-8132", "response": "SELECT date FROM table_name_16 WHERE winning_score = \"–16 (67-70-69-66=272)\""}
+{"id": "sqlcc-8133", "response": "SELECT week FROM table_name_75 WHERE date = 'December 6, 1964'"}
+{"id": "sqlcc-8134", "response": "SELECT status FROM table_name_93 WHERE area_km_2 > 303.73"}
+{"id": "sqlcc-8135", "response": "SELECT assists FROM table_name_4 WHERE player = \"Steve Walker\""}
+{"id": "sqlcc-8136", "response": "SELECT MAX rank FROM table_name_38 WHERE nationality = 'Belgium' AND react > 0.162"}
+{"id": "sqlcc-8137", "response": "SELECT directed_by FROM table_25668962_1 WHERE no_in_series = \"18\""}
+{"id": "sqlcc-8138", "response": "SELECT COUNT mens_open FROM table_182298_5 WHERE country = \"Sweden\""}
+{"id": "sqlcc-8139", "response": "SELECT make_and_model FROM table_name_67 WHERE fuel_propulsion = \"diesel\" AND floor_type = \"high\" AND bicycle_capacity† < \"3\" AND quantity = \"4\""}
+{"id": "sqlcc-8140", "response": "SELECT score FROM table_name_60 WHERE winner = \"Keith Clearwater (1)\""}
+{"id": "sqlcc-8141", "response": "SELECT position FROM table_name_93 WHERE player = \"Hedo Türkoğlu\""}
+{"id": "sqlcc-8142", "response": "SELECT platform_s_ FROM table_name_50 WHERE game = \"Red Dead Redemption\""}
+{"id": "sqlcc-8143", "response": "SELECT m1a1_abrams FROM table_name_92 WHERE lince = \"T (Short Tons)\""}
+{"id": "sqlcc-8144", "response": "SELECT date FROM table_name_70 WHERE away_team = \"Fitzroy\""}
+{"id": "sqlcc-8145", "response": "SELECT claim_status_name FROM claims_processing_stages GROUP BY claim_stage_id ORDER BY COUNT(*) DESC LIMIT 1"}
+{"id": "sqlcc-8146", "response": "SELECT winner FROM table_name_35 WHERE country = \"united states\" AND date BETWEEN \"november 24-december 6\""}
+{"id": "sqlcc-8147", "response": "SELECT arkansas FROM table_name_22 WHERE alabama = 'Ken Stabler'"}
+{"id": "sqlcc-8148", "response": "SELECT COUNT(*) FROM customer_addresses AS ca JOIN addresses AS a ON ca.address_id = a.address_id WHERE a.city = \"Lake Geovannyton\";"}
+{"id": "sqlcc-8149", "response": "SELECT opp_points FROM table_23184448_3 WHERE record = '6-2'"}
+{"id": "sqlcc-8150", "response": "SELECT attendance FROM table_name_58 WHERE date = 'November 11, 1979' AND week = '1979'"}
+{"id": "sqlcc-8151", "response": "SELECT SUM time FROM table_name_17 WHERE lane = '1' AND rank < '8'"}
+{"id": "sqlcc-8152", "response": "SELECT Hosts FROM farm_competition WHERE Theme != \"Aliens\""}
+{"id": "sqlcc-8153", "response": "SELECT original_air_date FROM table_27714985_1 WHERE us_viewers__millions_ = \"23.2\""}
+{"id": "sqlcc-8154", "response": "SELECT party FROM table_10284385_1 WHERE date_of_birth = 'November 10, 1880'"}
+{"id": "sqlcc-8155", "response": "SELECT attendance FROM table_name_62 WHERE date = \"November 1, 1942\""}
+{"id": "sqlcc-8156", "response": "SELECT COUNT republican FROM table_16751596_12 WHERE dates_administered = \"November 14, 2007\""}
+{"id": "sqlcc-8157", "response": "SELECT COUNT director FROM table_25800134_4 WHERE series__number = \"#158\""}
+{"id": "sqlcc-8158", "response": "SELECT class FROM table_name_32 WHERE laps = \"325\""}
+{"id": "sqlcc-8159", "response": "SELECT home FROM table_name_67 WHERE away = \"platense\" AND attendance < \"529\""}
+{"id": "sqlcc-8160", "response": "SELECT district FROM table_25030512_4 WHERE incumbent = \"mike rogers\""}
+{"id": "sqlcc-8161", "response": "SELECT stumpings FROM table_13337302_16 WHERE player = 'Tim Latham'"}
+{"id": "sqlcc-8162", "response": "SELECT player FROM table_14342592_5 WHERE position = \"left tackle\""}
+{"id": "sqlcc-8163", "response": "SELECT finish FROM table_name_75 WHERE year = \"1953\""}
+{"id": "sqlcc-8164", "response": "SELECT country FROM table_name_60 WHERE player = \"Tiger Woods\""}
+{"id": "sqlcc-8165", "response": "SELECT class_aAA FROM table_14603212_5 WHERE school_year = \"2004-05\""}
+{"id": "sqlcc-8166", "response": "SELECT borough_or_a FROM table_name_81 WHERE name_a = \"jerome lake dam\""}
+{"id": "sqlcc-8167", "response": "SELECT genitive_1 FROM table_name_57 WHERE genitive_3 = '*n(i)-ia'"}
+{"id": "sqlcc-8168", "response": "SELECT written_by FROM table_18274425_1 WHERE production_code = \"3t7573\""}
+{"id": "sqlcc-8169", "response": "SELECT longitude FROM table_18600760_9 WHERE ansi_code = \"1759682\""}
+{"id": "sqlcc-8170", "response": "SELECT MAX snatch FROM table_name_65 WHERE bodyweight = \"68.63\" AND total__kg_ < \"290\""}
+{"id": "sqlcc-8171", "response": "SELECT COUNT labour_party FROM table_name_29 WHERE fianna_fáil = \"3\" AND total > \"9\" AND green_party > \"2\""}
+{"id": "sqlcc-8172", "response": "SELECT share_of_votes FROM table_name_40 WHERE number_of_ndc_votes = \"3,567,021\""}
+{"id": "sqlcc-8173", "response": "SELECT population FROM table_name_25 WHERE median_household_income = \"$69,760\""}
+{"id": "sqlcc-8174", "response": "SELECT left_office FROM table_name_1 WHERE inaugurated = \"15 March 1930\""}
+{"id": "sqlcc-8175", "response": "SELECT date FROM table_name_37 WHERE circuit = \"sandown raceway\""}
+{"id": "sqlcc-8176", "response": "SELECT largest_ethnic_group__2002_ FROM table_2562572_20 WHERE population__2011_ = \"24112\""}
+{"id": "sqlcc-8177", "response": "SELECT record FROM table_name_41 WHERE round < \"3\" AND time = \"4:59\""}
+{"id": "sqlcc-8178", "response": "SELECT country FROM table_name_77 WHERE medal = \"silver\" AND event = \"boxing, heavyweight\""}
+{"id": "sqlcc-8179", "response": "SELECT COUNT high_assists FROM table_13619135_7 WHERE team = \"minnesota\""}
+{"id": "sqlcc-8180", "response": "SELECT player FROM table_name_86 WHERE position = 'sg'"}
+{"id": "sqlcc-8181", "response": "SELECT played FROM table_name_74 WHERE drawn = \"2\" AND points < \"16\" AND position > \"5\""}
+{"id": "sqlcc-8182", "response": "SELECT genre FROM table_name_91 WHERE game = \"god of war\""}
+{"id": "sqlcc-8183", "response": "SELECT COUNT long FROM table_name_11 WHERE gain < \"379\" AND avg_g = \"0.8\""}
+{"id": "sqlcc-8184", "response": "SELECT AVG pick FROM table_name_26 WHERE year = '1983'"}
+{"id": "sqlcc-8185", "response": "SELECT COUNT gdp_per_capita__nominal_ FROM table_11780179_1 WHERE gdp__nominal_ = \"$29.9 billion\""}
+{"id": "sqlcc-8186", "response": "SELECT country FROM table_name_80 WHERE internetlists = \"—\" AND onisecurityfiltering = \"—\""}
+{"id": "sqlcc-8187", "response": "SELECT position FROM table_name_43 WHERE nhl_team = \"Vancouver Canucks\" AND pick__number = \"101\""}
+{"id": "sqlcc-8188", "response": "SELECT flattening_ratio FROM table_name_79 WHERE equatorial_diameter = \"49,528km\""}
+{"id": "sqlcc-8189", "response": "SELECT winner FROM table_17111812_1 WHERE fifth = \"dizzee rascal\""}
+{"id": "sqlcc-8190", "response": "SELECT year FROM table_name_18 WHERE competition = \"world junior championships\" AND position = \"20th (qf)\""}
+{"id": "sqlcc-8191", "response": "SELECT melbourne FROM table_name_11 WHERE gold_coast = \"yes\" AND perth = \"cancelled\" AND adelaide = \"cancelled\""}
+{"id": "sqlcc-8192", "response": "SELECT MAX losses FROM table_name_75 WHERE club = 'terang' AND draws < 0"}
+{"id": "sqlcc-8193", "response": "SELECT MAX league_apps__sub FROM table_1112176_1"}
+{"id": "sqlcc-8194", "response": "SELECT opponent FROM table_name_93 WHERE aces < \"50\" AND event = \"2001 davis cup\""}
+{"id": "sqlcc-8195", "response": "SELECT theme_song_s_ FROM table_name_54 WHERE japanese_title = 恋におちたら～僕の成功の秘密～"}
+{"id": "sqlcc-8196", "response": "SELECT home_team FROM table_name_98 WHERE home_team = \"Melbourne\""}
+{"id": "sqlcc-8197", "response": "SELECT MAX total_population__1000_ FROM table_name_79 WHERE country = \"Sweden\" AND born_in_a_non_eu_state__1000_ < \"859\""}
+{"id": "sqlcc-8198", "response": "SELECT t20_matches FROM table_name_18 WHERE total = \"23\""}
+{"id": "sqlcc-8199", "response": "SELECT school_club_team FROM table_name_38 WHERE round = \"13\" AND overall = \"384\""}
+{"id": "sqlcc-8200", "response": "SELECT name FROM table_name_72 WHERE transfer_window = \"winter\" AND transfer_fee = \"free\""}
+{"id": "sqlcc-8201", "response": "SELECT final_score FROM table_10548224_1 WHERE date_contested = \"February 1, 2009\""}
+{"id": "sqlcc-8202", "response": "SELECT runners_up FROM table_28962227_1 WHERE finale = \"16 October 2012\""}
+{"id": "sqlcc-8203", "response": "SELECT type FROM table_name_55 WHERE builder = 'avonside engine company' AND number = '9'"}
+{"id": "sqlcc-8204", "response": "SELECT COUNT(*) FROM book"}
+{"id": "sqlcc-8205", "response": "SELECT team_2 FROM table_name_4 WHERE team_2 = \"budoni (sardinia)\""}
+{"id": "sqlcc-8206", "response": "SELECT MAX overall FROM table_name_26 WHERE name = 'daimon shelton' AND round > '6'"}
+{"id": "sqlcc-8207", "response": "SELECT COUNT against FROM table_name_34 WHERE losses = \"14\" AND byes = \"0\""}
+{"id": "sqlcc-8208", "response": "SELECT school FROM table_name_65 WHERE year < \"2013\" AND event = \"100 breaststroke\""}
+{"id": "sqlcc-8209", "response": "SELECT SUM cuts_made FROM table_name_95 WHERE events > 72"}
+{"id": "sqlcc-8210", "response": "SELECT launched FROM table_name_57 WHERE builder = \"john brown, clydebank\""}
+{"id": "sqlcc-8211", "response": "SELECT uranium_required_2006_08 FROM table_15624586_2 WHERE country = \"Russia\""}
+{"id": "sqlcc-8212", "response": "SELECT pick__number FROM table_name_44 WHERE round > \"1\" AND college = \"oklahoma\" AND position = \"tight end\""}
+{"id": "sqlcc-8213", "response": "SELECT image_attachment FROM table_name_44 WHERE threaded = \"yes\" AND calendar = \"yes\""}
+{"id": "sqlcc-8214", "response": "SELECT friendly FROM table_name_58 WHERE germany = \"France\""}
+{"id": "sqlcc-8215", "response": "SELECT MIN round FROM table_name_21 WHERE name = 'Paul Hubbard'"}
+{"id": "sqlcc-8216", "response": "SELECT MAX displacement__cc_ FROM table_name_12 WHERE model = 'R Fwd Auto Phase1'"}
+{"id": "sqlcc-8217", "response": "SELECT week FROM table_name_62 WHERE air_date = 'august 2, 2008'"}
+{"id": "sqlcc-8218", "response": "SELECT branding FROM table_23915973_1 WHERE power_kw = \"5\""}
+{"id": "sqlcc-8219", "response": "SELECT position FROM table_name_34 WHERE round = \"4\" AND school_club_team = \"concordia\""}
+{"id": "sqlcc-8220", "response": "SELECT country FROM table_name_47 WHERE player = \"tiger woods\""}
+{"id": "sqlcc-8221", "response": "SELECT COUNT * FROM film WHERE title LIKE '%Dummy%'"}
+{"id": "sqlcc-8222", "response": "SELECT no_2 FROM table_name_56 WHERE no_9 = \"Mia\""}
+{"id": "sqlcc-8223", "response": "SELECT T1.id, T1.name FROM browser AS T1 INNER JOIN accelerator_compatible_browser AS T2 ON T1.id = T2.browser_id GROUP BY T1.id ORDER BY COUNT(T2.browser_id) DESC LIMIT 1"}
+{"id": "sqlcc-8224", "response": "SELECT result FROM table_name_39 WHERE competition = \"2007 gulf cup of nations\""}
+{"id": "sqlcc-8225", "response": "SELECT winner FROM table_22577693_1 WHERE final_venue = \"Kowloon Cricket Club\""}
+{"id": "sqlcc-8226", "response": "SELECT home FROM table_name_47 WHERE date = \"November 22\""}
+{"id": "sqlcc-8227", "response": "SELECT south FROM table_name_24 WHERE west = \"ev lindau\" AND east = \"svg burgkirchen\""}
+{"id": "sqlcc-8228", "response": "SELECT MIN game FROM table_name_64 WHERE score = '118–114' AND record = '8–1'"}
+{"id": "sqlcc-8229", "response": "SELECT MAX sales FROM table_name_51 WHERE album_title = 'All Saints'"}
+{"id": "sqlcc-8230", "response": "SELECT COUNT original_air_date FROM table_15430813_1 WHERE no_in_season = \"17\""}
+{"id": "sqlcc-8231", "response": "SELECT COUNT no FROM table_10015132_9 WHERE years_in_toronto = \"2005-06\""}
+{"id": "sqlcc-8232", "response": "SELECT COUNT rank_held_at_time_of_death FROM table_16527640_2 WHERE player = 'paddy rowan'"}
+{"id": "sqlcc-8233", "response": "SELECT location FROM table_name_85 WHERE station_number = \"c17\" AND district = \"huntingdonshire\""}
+{"id": "sqlcc-8234", "response": "SELECT i_o_bus FROM table_name_46 WHERE socket = \"socket g1bga-1288\""}
+{"id": "sqlcc-8235", "response": "SELECT rider FROM table_name_5 WHERE manufacturer = \"ktm\" AND grid = \"1\""}
+{"id": "sqlcc-8236", "response": "SELECT MIN bronze FROM table_name_30 WHERE rank = '17' AND total < '5'"}
+{"id": "sqlcc-8237", "response": "SELECT T1.name FROM student AS T1 JOIN takes AS T2 ON T1.id = T2.id JOIN prereq AS T3 ON T2.course_id = T3.course_id JOIN course AS T4 ON T3.prereq_id = T4.course_id WHERE T4.title = 'International Finance'"}
+{"id": "sqlcc-8238", "response": "SELECT soccer_stadium FROM table_27369069_4 WHERE varsity_name = 'Citadins'"}
+{"id": "sqlcc-8239", "response": "SELECT place FROM table_name_7 WHERE score = \"71-70=141\""}
+{"id": "sqlcc-8240", "response": "SELECT date FROM table_name_77 WHERE score = \"690.3\""}
+{"id": "sqlcc-8241", "response": "SELECT fastest_lap FROM table_26920192_5 WHERE winning_driver = \"giorgio sanna\""}
+{"id": "sqlcc-8242", "response": "SELECT COUNT year FROM table_name_89 WHERE chassis = \"kurtis kraft 4000\" AND points > \"2\""}
+{"id": "sqlcc-8243", "response": "SELECT wins FROM table_16225511_2 WHERE school = \"Baylor\""}
+{"id": "sqlcc-8244", "response": "SELECT SUM(points) FROM table_name_41 WHERE attendance = '8,000' AND date = 'february 22'"}
+{"id": "sqlcc-8245", "response": "SELECT opp_team FROM table_name_49 WHERE score = \"21-17\""}
+{"id": "sqlcc-8246", "response": "SELECT elevator FROM table_name_74 WHERE elector = \"Jacques D'euse\""}
+{"id": "sqlcc-8247", "response": "SELECT season FROM table_name_88 WHERE finals = 'out of playoffs'"}
+{"id": "sqlcc-8248", "response": "SELECT opponent FROM table_name_38 WHERE competition = \"friendly\" AND date = \"15-08-2012\""}
+{"id": "sqlcc-8249", "response": "SELECT group_a FROM table_name_20 WHERE region = \"2\""}
+{"id": "sqlcc-8250", "response": "SELECT area FROM table_name_96 WHERE name = \"cromwell primary school\" AND authority = \"state\""}
+{"id": "sqlcc-8251", "response": "SELECT bronze FROM table_name_54 WHERE gold > \"1\" AND silver < \"3\" AND nation = \"germany\" AND total > \"11\""}
+{"id": "sqlcc-8252", "response": "SELECT email_address FROM Teachers WHERE address_id IN (SELECT address_id FROM Addresses WHERE zip_postcode = \"918\")"}
+{"id": "sqlcc-8253", "response": "SELECT original_air_date FROM table_28859177_3 WHERE directed_by = \"Graeme Clifford\" AND written_by = \"Lindsay Sturman\""}
+{"id": "sqlcc-8254", "response": "SELECT away_team FROM table_name_55 WHERE tie_no = \"3\""}
+{"id": "sqlcc-8255", "response": "SELECT country FROM table_name_47 WHERE supermarkets = \"370\""}
+{"id": "sqlcc-8256", "response": "SELECT MIN points FROM table_name_5 WHERE chassis = 'Epperly Indy roadster' AND year = '1959'"}
+{"id": "sqlcc-8257", "response": "SELECT original_title FROM table_name_58 WHERE winner_and_nominees = 'King's Speech'"}
+{"id": "sqlcc-8258", "response": "SELECT position FROM table_name_59 WHERE pick > \"256\" AND player = \"terry jones\""}
+{"id": "sqlcc-8259", "response": "SELECT T1.Title FROM Songs AS T1 JOIN Performance AS T2 ON T1.SongId = T2.SongId JOIN Band AS T3 ON T3.id = T2.bandmate WHERE T3.Lastname = \"Heilo\";"}
+{"id": "sqlcc-8260", "response": "SELECT place FROM table_name_43 WHERE score < \"74\" AND to_par = \"e\""}
+{"id": "sqlcc-8261", "response": "SELECT crowd FROM table_name_2 WHERE away_team = \"footscray\""}
+{"id": "sqlcc-8262", "response": "SELECT first_prize___ FROM table_name_49 WHERE year = '1997'"}
+{"id": "sqlcc-8263", "response": "SELECT SUM(losses) FROM table_name_6 WHERE wins > \"6\" AND club = \"camperdown\" AND against > \"1238\""}
+{"id": "sqlcc-8264", "response": "SELECT T1.name_first, T1.name_last, T1.player_id FROM player AS T1 INNER JOIN player_award AS T2 ON T1.player_id = T2.player_id GROUP BY T1.player_id ORDER BY COUNT(T2.player_id) DESC LIMIT 3;"}
+{"id": "sqlcc-8265", "response": "SELECT rank FROM table_name_87 WHERE nation = 'Denmark'"}
+{"id": "sqlcc-8266", "response": "SELECT polyunsaturated_fat FROM table_name_31 WHERE saturated_fat = \"25g\""}
+{"id": "sqlcc-8267", "response": "SELECT T1.name FROM Person AS T1 INNER JOIN PersonFriend AS T2 ON T1.name = T2.name WHERE T2.friend = 'Zach' AND T1.gender = 'female'"}
+{"id": "sqlcc-8268", "response": "SELECT date FROM table_name_63 WHERE tournament = \"rodez, france\""}
+{"id": "sqlcc-8269", "response": "SELECT date FROM table_name_34 WHERE terrain = \"plain\" AND stage = \"4\""}
+{"id": "sqlcc-8270", "response": "SELECT SUM drawn FROM table_name_81 WHERE points < \"15\" AND lost = \"8\" AND position > \"6\""}
+{"id": "sqlcc-8271", "response": "SELECT ihsaa_class FROM table_name_27 WHERE school = 'Muncie Cowan'"}
+{"id": "sqlcc-8272", "response": "SELECT to_par FROM table_name_35 WHERE score = \"73-70-71-72=286\""}
+{"id": "sqlcc-8273", "response": "SELECT total FROM table_name_1 WHERE host_city = \"mexico city\" AND gold < \"4\" AND bronze < \"2\""}
+{"id": "sqlcc-8274", "response": "SELECT date FROM table_name_21 WHERE race = \"Contac 12 Hours of Sebring\""}
+{"id": "sqlcc-8275", "response": "SELECT COUNT points FROM table_24431348_18 WHERE seed = \"25\""}
+{"id": "sqlcc-8276", "response": "SELECT COUNT to_par FROM table_name_28 WHERE player = \"julius boros\" AND total > \"295\""}
+{"id": "sqlcc-8277", "response": "SELECT MIN year FROM table_27611593_5"}
+{"id": "sqlcc-8278", "response": "SELECT capacity FROM table_name_85 WHERE city = 'london' AND stadium = 'queen\\'s club'"}
+{"id": "sqlcc-8279", "response": "SELECT arranger FROM table_name_29 WHERE title = \"Ana Rouh\""}
+{"id": "sqlcc-8280", "response": "SELECT COUNT bronze FROM table_name_70 WHERE total > \"2\" AND gold > \"2\""}
+{"id": "sqlcc-8281", "response": "SELECT result FROM table_name_83 WHERE game = \"game 5\""}
+{"id": "sqlcc-8282", "response": "SELECT district FROM table_1346118_5 WHERE candidates = \"john i. nolan (r) 87% thomas f. feeley (s) 13%\""}
+{"id": "sqlcc-8283", "response": "SELECT screen_size, pixels FROM table_name_7 WHERE dimensions_w×h×d__mm_ = \"115.5×83.7×102.5\""}
+{"id": "sqlcc-8284", "response": "SELECT french FROM table_2077192_2 WHERE english = \"orange\""}
+{"id": "sqlcc-8285", "response": "SELECT record FROM table_name_82 WHERE date = \"December 25\""}
+{"id": "sqlcc-8286", "response": "SELECT field_goals FROM table_name_87 WHERE points > \"50\" AND touchdowns < \"15\" AND extra_points > \"0\" AND player = \"Herb Graver\""}
+{"id": "sqlcc-8287", "response": "SELECT charity FROM table_28730873_2 WHERE occupation = \"actor and singer\""}
+{"id": "sqlcc-8288", "response": "SELECT COUNT player FROM table_16570286_4 WHERE best_bowling = \"4/125\""}
+{"id": "sqlcc-8289", "response": "SELECT interview FROM table_12094300_1 WHERE preliminaries = \"8.425\""}
+{"id": "sqlcc-8290", "response": "SELECT team FROM table_name_35 WHERE score = \"l 79–92 (ot)\""}
+{"id": "sqlcc-8291", "response": "SELECT home FROM table_name_69 WHERE score = \"42-64\""}
+{"id": "sqlcc-8292", "response": "SELECT player FROM table_name_55 WHERE round = \"1\""}
+{"id": "sqlcc-8293", "response": "SELECT COUNT episode FROM table_24122653_2 WHERE vote = \"3-1\""}
+{"id": "sqlcc-8294", "response": "SELECT COUNT wins FROM table_name_73 WHERE player = \"Mike Hill\" AND rank > \"2\""}
+{"id": "sqlcc-8295", "response": "SELECT show FROM table_name_39 WHERE date = \"9 June\""}
+{"id": "sqlcc-8296", "response": "SELECT date FROM table_name_73 WHERE save = ||54,918||50–36"}
+{"id": "sqlcc-8297", "response": "SELECT home_team FROM table_name_47 WHERE away_team = \"fleetwood town\""}
+{"id": "sqlcc-8298", "response": "SELECT segment_b FROM table_15187735_10 WHERE segment_a = 's dress form'"}
+{"id": "sqlcc-8299", "response": "SELECT title FROM table_name_96 WHERE developer = \"Battlecry Studios\";"}
+{"id": "sqlcc-8300", "response": "SELECT class FROM table_name_48 WHERE wheel_arrangement = \"2-8-2\" AND quantity_made = \"25\""}
+{"id": "sqlcc-8301", "response": "SELECT result FROM table_name_45 WHERE week = \"7\""}
+{"id": "sqlcc-8302", "response": "SELECT AVG t_score FROM table_name_88 WHERE e_score > \"9.6\" AND nation = \"spain\""}
+{"id": "sqlcc-8303", "response": "SELECT scored FROM table_name_28 WHERE position > 6"}
+{"id": "sqlcc-8304", "response": "SELECT decision FROM table_name_22 WHERE visitor = \"phoenix\""}
+{"id": "sqlcc-8305", "response": "SELECT losses FROM table_name_29 WHERE matches = '10' AND draws > '1'"}
+{"id": "sqlcc-8306", "response": "SELECT country FROM table_name_15 WHERE name = \"Glory Alozie\""}
+{"id": "sqlcc-8307", "response": "SELECT points FROM table_name_90 WHERE entrant = \"Corbari Italia\" AND year = \"1985\""}
+{"id": "sqlcc-8308", "response": "SELECT score FROM table_name_71 WHERE date = '26 september 2004'"}
+{"id": "sqlcc-8309", "response": "SELECT total_votes FROM table_name_29 WHERE election > \"2001\" AND share_of_votes = \"44.5%\""}
+{"id": "sqlcc-8310", "response": "SELECT viewers__in_millions_ FROM table_name_69 WHERE season = \"1\""}
+{"id": "sqlcc-8311", "response": "SELECT conference FROM table_22165661_3 WHERE championship_game_opponent = \"Ferris State\""}
+{"id": "sqlcc-8312", "response": "SELECT series__number FROM table_19517621_3 WHERE written_by = 'Kristen Dunphy and David Ogilvy'"}
+{"id": "sqlcc-8313", "response": "SELECT area__km_2__ FROM table_28741_1 WHERE capital = 'Nay Pyi Taw'"}
+{"id": "sqlcc-8314", "response": "SELECT location FROM table_26144632_1 WHERE dates = 'Jul 8-11'"}
+{"id": "sqlcc-8315", "response": "SELECT label FROM table_name_14 WHERE country = \"united kingdom\" AND catalogue__number = \"hvnlp26cd\""}
+{"id": "sqlcc-8316", "response": "SELECT lead FROM table_name_10 WHERE skip = \"Ritvars Gulbis\""}
+{"id": "sqlcc-8317", "response": "SELECT result FROM table_14959246_2 WHERE opponent = \"Dallas Cowboys\""}
+{"id": "sqlcc-8318", "response": "SELECT T.template_id, T.Template_Type_Code FROM Templates AS T JOIN Documents AS D ON T.template_id = D.template_id GROUP BY T.template_id ORDER BY COUNT(D.template_id) DESC LIMIT 1"}
+{"id": "sqlcc-8319", "response": "SELECT pinyin FROM table_1204998_2 WHERE population = \"374047\""}
+{"id": "sqlcc-8320", "response": "SELECT airport FROM table_name_68 WHERE country = \"tunisia\" AND icao = \"dtaa\""}
+{"id": "sqlcc-8321", "response": "SELECT win__percentage FROM table_name_14 WHERE win__percentage = \"2003 atp world tour finals\""}
+{"id": "sqlcc-8322", "response": "SELECT MAX rank FROM table_name_22 WHERE wickets < 15"}
+{"id": "sqlcc-8323", "response": "SELECT distance__km_ FROM table_name_16 WHERE transfers > \"36.5\" AND station_name = \"guangximen\""}
+{"id": "sqlcc-8324", "response": "SELECT COUNT nhl_team FROM table_1213511_3 WHERE player = 'Bob Peppler'"}
+{"id": "sqlcc-8325", "response": "SELECT attendance FROM table_name_28 WHERE date = 'August 2'"}
+{"id": "sqlcc-8326", "response": "SELECT score FROM table_name_19 WHERE date = \"December 17\" AND h_a_n = \"H\""}
+{"id": "sqlcc-8327", "response": "SELECT country FROM table_name_17 WHERE player = \"mario lemieux\" AND year = \"1994\""}
+{"id": "sqlcc-8328", "response": "SELECT MIN founded FROM table_261913_1 WHERE joined = '1977'"}
+{"id": "sqlcc-8329", "response": "SELECT COUNT train_name FROM table_29301050_1 WHERE train_number = \"99808\""}
+{"id": "sqlcc-8330", "response": "SELECT COUNT ends_lost FROM table_name_72 WHERE shot_pct = \"88\" AND ends_won = \"31\""}
+{"id": "sqlcc-8331", "response": "SELECT circuit FROM table_12186237_1 WHERE date = '4 May'"}
+{"id": "sqlcc-8332", "response": "SELECT OWNER FROM channel ORDER BY rating_in_percent DESC LIMIT 1"}
+{"id": "sqlcc-8333", "response": "SELECT record FROM table_name_14 WHERE opponent = \"john flemming\""}
+{"id": "sqlcc-8334", "response": "SELECT date FROM table_name_22 WHERE result = \"w 35-7\""}
+{"id": "sqlcc-8335", "response": "SELECT top_10 FROM table_name_57 WHERE cuts_made > 42"}
+{"id": "sqlcc-8336", "response": "SELECT country FROM table_name_9 WHERE place = \"t6\" AND score = \"75-70=145\""}
+{"id": "sqlcc-8337", "response": "SELECT COUNT grid FROM table_name_11 WHERE manufacturer = \"Ducati\" AND rider = \"Casey Stoner\" AND laps < \"27\""}
+{"id": "sqlcc-8338", "response": "SELECT frequency_mhz FROM table_name_95 WHERE call_sign = 'w264bg'"}
+{"id": "sqlcc-8339", "response": "SELECT date FROM table_name_43 WHERE week = \"6\" AND result = \"w 65-20\""}
+{"id": "sqlcc-8340", "response": "SELECT position FROM table_name_32 WHERE winner = \"Doug Gibson\" AND win__number = \"2\""}
+{"id": "sqlcc-8341", "response": "SELECT town_city FROM table_name_39 WHERE name = \"Garfield County Museum\""}
+{"id": "sqlcc-8342", "response": "SELECT MIN crowd FROM table_name_68 WHERE home_team = 'Fitzroy'"}
+{"id": "sqlcc-8343", "response": "SELECT lane FROM table_name_22 WHERE nationality = \"Hungary\" AND heat = \"4\""}
+{"id": "sqlcc-8344", "response": "SELECT club FROM table_name_26 WHERE wins = \"13\" AND goals_against < \"48\" AND position = \"4\""}
+{"id": "sqlcc-8345", "response": "SELECT ply__uk, _nz, _au_ FROM table_20297668_1 WHERE wraps_per_inch__wpi_ = \"7\""}
+{"id": "sqlcc-8346", "response": "SELECT score FROM table_name_31 WHERE location = \"mex cancun\""}
+{"id": "sqlcc-8347", "response": "SELECT player FROM table_name_11 WHERE pba_team = \"Barangay Ginebra Kings\""}
+{"id": "sqlcc-8348", "response": "SELECT psoe FROM table_name_78 WHERE polling_firm = \"Local Elections\""}
+{"id": "sqlcc-8349", "response": "SELECT team_2 FROM table_name_91 WHERE team_2 = \"Asil Lysi\" LIMIT 1"}
+{"id": "sqlcc-8350", "response": "SELECT ebit__us_$m_ FROM table_18077713_1 WHERE net_profit__us_$m_ = \"120.6\""}
+{"id": "sqlcc-8351", "response": "SELECT years FROM table_name_56 WHERE points = \"78\" AND goals = \"22\""}
+{"id": "sqlcc-8352", "response": "SELECT place FROM table_name_93 WHERE building = \"victoria hall\""}
+{"id": "sqlcc-8353", "response": "SELECT rank FROM table_name_56 WHERE bronze = \"0\" AND total < \"3\" AND nation = \"north korea\""}
+{"id": "sqlcc-8354", "response": "SELECT state_rank_by_revenue FROM table_21926985_2 WHERE known_for = \"retailing\""}
+{"id": "sqlcc-8355", "response": "SELECT MAX density FROM table_name_88 WHERE province = 'independencia' AND area < '2,007.4'"}
+{"id": "sqlcc-8356", "response": "SELECT insurgents FROM table_21636599_2 WHERE total_per_period = \"156\""}
+{"id": "sqlcc-8357", "response": "SELECT position FROM table_2679061_2 WHERE nhl_team = \"toronto maple leafs\""}
+{"id": "sqlcc-8358", "response": "SELECT opponent FROM table_27539272_5 WHERE game = \"14\""}
+{"id": "sqlcc-8359", "response": "SELECT LNER FROM table_name_86 WHERE class = \"3\""}
+{"id": "sqlcc-8360", "response": "SELECT date FROM table_name_92 WHERE score = \"4–6, 2–6\""}
+{"id": "sqlcc-8361", "response": "SELECT Id FROM table_name_10 WHERE Q1 = 2011 AND tournament = 2004"}
+{"id": "sqlcc-8362", "response": "SELECT AVG rank FROM table_name_92 WHERE matches < \"205\" AND goals < \"100\""}
+{"id": "sqlcc-8363", "response": "SELECT name_of_deity FROM table_name_16 WHERE name_of_the_river = \"sone\""}
+{"id": "sqlcc-8364", "response": "SELECT winner FROM table_22384475_1 WHERE margin = \"131 runs\""}
+{"id": "sqlcc-8365", "response": "SELECT Party FROM election GROUP BY Party ORDER BY COUNT(*) DESC LIMIT 1"}
+{"id": "sqlcc-8366", "response": "SELECT height__m_ft_ FROM table_name_47 WHERE city = \"bucharest\" AND built = \"2009\" AND rank = \"13\""}
+{"id": "sqlcc-8367", "response": "SELECT week FROM table_name_90 WHERE attendance > 63,369"}
+{"id": "sqlcc-8368", "response": "SELECT player FROM table_name_31 WHERE to_par = \"+4\""}
+{"id": "sqlcc-8369", "response": "SELECT pluperfect FROM table_27298240_26 WHERE perfect = \"si bio/la; bio/la si\""}
+{"id": "sqlcc-8370", "response": "SELECT nickname FROM table_name_37 WHERE enrollment < \"501\" AND location = \"clarkesville\""}
+{"id": "sqlcc-8371", "response": "SELECT show FROM table_name_45 WHERE year < \"2011\" AND episode_title LIKE \"%part 3%\""}
+{"id": "sqlcc-8372", "response": "SELECT rider FROM table_name_60 WHERE points = \"10\""}
+{"id": "sqlcc-8373", "response": "SELECT attendance FROM table_name_35 WHERE week = \"4\" AND date = \"1971-10-10\""}
+{"id": "sqlcc-8374", "response": "SELECT school_club_team FROM table_name_3 WHERE player = \"mark eaton\""}
+{"id": "sqlcc-8375", "response": "SELECT date FROM table_name_53 WHERE circuit = \"zolder\" AND winning_team = \"a.z.k./roc-compétition a.z.k./roc-compétition\""}
+{"id": "sqlcc-8376", "response": "SELECT position FROM table_name_25 WHERE crewe_alexandra_career = \"1988–1990\" AND goals = \"31\""}
+{"id": "sqlcc-8377", "response": "SELECT date FROM table_name_70 WHERE week = \"9\""}
+{"id": "sqlcc-8378", "response": "SELECT attendance FROM table_name_76 WHERE date = \"October 17\""}
+{"id": "sqlcc-8379", "response": "SELECT position FROM table_name_48 WHERE round > \"6\" AND pick__number < \"25\" AND college = \"southern illinois\""}
+{"id": "sqlcc-8380", "response": "SELECT outcome FROM table_name_81 WHERE opponent = \"Jing-Jing Lu\""}
+{"id": "sqlcc-8381", "response": "SELECT location FROM table_18893428_1 WHERE driver = \"pierre de caters\""}
+{"id": "sqlcc-8382", "response": "SELECT incumbent FROM table_2646656_3 WHERE district = \"Ohio 10\""}
+{"id": "sqlcc-8383", "response": "SELECT other_details FROM table_18710512_3 WHERE single = \"is my love will follow me\""}
+{"id": "sqlcc-8384", "response": "SELECT score FROM table_name_64 WHERE winner = \"Stefan Edberg\""}
+{"id": "sqlcc-8385", "response": "SELECT team FROM table_2208838_4 WHERE average = \"20.4\""}
+{"id": "sqlcc-8386", "response": "SELECT COUNT segment_b FROM table_15187735_10 WHERE segment_d = 's banjo'"}
+{"id": "sqlcc-8387", "response": "SELECT royal_house FROM table_name_98 WHERE state = \"chu\""}
+{"id": "sqlcc-8388", "response": "SELECT commissioned FROM table_name_88 WHERE builder = \"scotts, greenock\""}
+{"id": "sqlcc-8389", "response": "SELECT english_name FROM table_11390711_4 WHERE abbreviation = \"MTC\""}
+{"id": "sqlcc-8390", "response": "SELECT result FROM table_name_32 WHERE opponent = \"cincinnati bengals\""}
+{"id": "sqlcc-8391", "response": "SELECT venue FROM table_name_30 WHERE away_team = \"st kilda\""}
+{"id": "sqlcc-8392", "response": "SELECT loss FROM table_name_81 WHERE record = \"50-32\""}
+{"id": "sqlcc-8393", "response": "SELECT district FROM table_1341568_24 WHERE incumbent = \"Vin Weber\""}
+{"id": "sqlcc-8394", "response": "SELECT points_difference FROM table_name_66 WHERE points = \"3\" AND lost = \"0\""}
+{"id": "sqlcc-8395", "response": "SELECT round FROM table_name_43 WHERE opponents = \"southampton\""}
+{"id": "sqlcc-8396", "response": "SELECT takuu FROM table_name_83 WHERE north_marquesan = '/vehine/'"}
+{"id": "sqlcc-8397", "response": "SELECT crowd FROM table_name_9 WHERE venue = \"corio oval\""}
+{"id": "sqlcc-8398", "response": "SELECT MAX matches FROM table_name_55 WHERE points < \"88\" AND goals < \"0\""}
+{"id": "sqlcc-8399", "response": "SELECT MAX draw FROM table_name_19 WHERE competition = 'soviet league' AND dynamo > 34"}
+{"id": "sqlcc-8400", "response": "SELECT Name FROM teacher WHERE Teacher_id NOT IN (SELECT Teacher_id FROM course_arrange)"}
+{"id": "sqlcc-8401", "response": "SELECT AVG crowd FROM table_name_91 WHERE venue = 'western oval'"}
+{"id": "sqlcc-8402", "response": "SELECT COUNT record FROM table_14863869_1 WHERE week = \"11\""}
+{"id": "sqlcc-8403", "response": "SELECT location_attendance FROM table_name_6 WHERE opponent = \"Seattle Supersonics\""}
+{"id": "sqlcc-8404", "response": "SELECT winning_driver FROM table_name_41 WHERE name = \"monaco grand prix\""}
+{"id": "sqlcc-8405", "response": "SELECT COUNT rr2_pts FROM table_21471897_2 WHERE won = \"11\""}
+{"id": "sqlcc-8406", "response": "SELECT COUNT(*) FROM race"}
+{"id": "sqlcc-8407", "response": "SELECT semifinalists FROM table_name_23 WHERE finalist = \"andre agassi\""}
+{"id": "sqlcc-8408", "response": "SELECT mls_cup_winner FROM table_11148572_1 WHERE mls_cup_runner_up = \"Colorado Rapids\""}
+{"id": "sqlcc-8409", "response": "SELECT total FROM table_name_58 WHERE set_3 = \"22–25\" AND set_2 = \"25–20\""}
+{"id": "sqlcc-8410", "response": "SELECT womens_singles FROM table_14903491_1 WHERE womens_doubles = \"raina tzvetkova petya nedelcheva\""}
+{"id": "sqlcc-8411", "response": "SELECT week FROM table_23601267_2 WHERE date = 'September 29'"}
+{"id": "sqlcc-8412", "response": "SELECT SUM(attendance) FROM home_game WHERE team_id = 'Boston Red Stockings' AND year BETWEEN '2000' AND '2010';"}
+{"id": "sqlcc-8413", "response": "SELECT pName, HS FROM Player WHERE HS < 1500"}
+{"id": "sqlcc-8414", "response": "SELECT constructor FROM table_name_9 WHERE laps > \"50\" AND grid = \"7\""}
+{"id": "sqlcc-8415", "response": "SELECT Id FROM table_name_12 WHERE Id = 2007 AND 2011 = 'a' AND 2009 = 'q2'"}
+{"id": "sqlcc-8416", "response": "SELECT T1.name FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.singer_id = T2.singer_id JOIN concert AS T3 ON T2.concert_id = T3.concert_id WHERE T3.year = '2014'"}
+{"id": "sqlcc-8417", "response": "SELECT station_number FROM table_name_40 WHERE location = 'Dogsthorpe'"}
+{"id": "sqlcc-8418", "response": "SELECT COUNT(card_type_code) FROM Customers_cards WHERE customer_id = 'Blanche Huels';"}
+{"id": "sqlcc-8419", "response": "SELECT SUM prominence__m_ FROM table_name_69 WHERE elevation__m_ = '2024'"}
+{"id": "sqlcc-8420", "response": "SELECT attendance FROM table_name_11 WHERE week = \"13\""}
+{"id": "sqlcc-8421", "response": "SELECT third_runner_up FROM table_name_80 WHERE year = \"1969\""}
+{"id": "sqlcc-8422", "response": "SELECT type FROM table_2562572_19 WHERE settlement = \"Lok\""}
+{"id": "sqlcc-8423", "response": "SELECT SUM rank FROM table_name_28 WHERE silver = 1 AND gold < 7 AND bronze = 2"}
+{"id": "sqlcc-8424", "response": "SELECT MIN total FROM table_name_54 WHERE rank < \"7\" AND gold > \"16\" AND bronze < \"29\""}
+{"id": "sqlcc-8425", "response": "SELECT nationality FROM table_name_24 WHERE lane > \"1\" AND rank > \"5\" AND name = \"hsu chi-chieh\""}
+{"id": "sqlcc-8426", "response": "SELECT ring_name FROM table_1557974_1 WHERE current_rank = \"f0 jūryō 3 west\""}
+{"id": "sqlcc-8427", "response": "SELECT home_team FROM table_name_18 WHERE venue = \"victoria park\""}
+{"id": "sqlcc-8428", "response": "SELECT icao FROM table_name_96 WHERE city = \"Manchester\""}
+{"id": "sqlcc-8429", "response": "SELECT COUNT totals FROM table_28628309_9 WHERE player = \"Jay Washington\""}
+{"id": "sqlcc-8430", "response": "SELECT date FROM table_name_70 WHERE away_team = \"south melbourne\""}
+{"id": "sqlcc-8431", "response": "SELECT player FROM table_2850912_12 WHERE college_junior_club_team = \"Brynäs\" AND country = \"Sweden\""}
+{"id": "sqlcc-8432", "response": "SELECT wounded FROM table_11793221_2 WHERE complement = \"173 off 2059 men\""}
+{"id": "sqlcc-8433", "response": "SELECT built FROM table_name_16 WHERE location = \"Clarkdale\""}
+{"id": "sqlcc-8434", "response": "SELECT date FROM table_name_39 WHERE away = \"toronto eagles\""}
+{"id": "sqlcc-8435", "response": "SELECT written_by FROM table_18424435_3 WHERE canadian_viewers__million_ = \"1.816\""}
+{"id": "sqlcc-8436", "response": "SELECT runners_up FROM table_name_75 WHERE champions = \"1 (2013)\""}
+{"id": "sqlcc-8437", "response": "SELECT year FROM table_name_45 WHERE mintage = \"1264\" AND issue_price > \"24.95\""}
+{"id": "sqlcc-8438", "response": "SELECT name FROM table_name_2 WHERE qual_1 = \"1:16.850\""}
+{"id": "sqlcc-8439", "response": "SELECT score FROM table_name_26 WHERE decision = \"parent\" AND visitor = \"philadelphia\" AND date = \"january 27\""}
+{"id": "sqlcc-8440", "response": "SELECT goals FROM table_name_16 WHERE ratio = \"0.29\""}
+{"id": "sqlcc-8441", "response": "SELECT match FROM table_name_90 WHERE stadium = \"stadium\""}
+{"id": "sqlcc-8442", "response": "SELECT record FROM table_name_99 WHERE year = \"1925\""}
+{"id": "sqlcc-8443", "response": "SELECT manufacturer FROM table_name_58 WHERE engine_make_capacity = \"jawa 249cc\" AND year BETWEEN \"1956\" AND \"1963\""}
+{"id": "sqlcc-8444", "response": "SELECT AVG Gold FROM club_rank"}
+{"id": "sqlcc-8445", "response": "SELECT name FROM table_24807406_1 WHERE appearances = \"2\" AND position = \"FW\""}
+{"id": "sqlcc-8446", "response": "SELECT standing_broad_jump__cm_ FROM table_name_67 WHERE grade = \"b\""}
+{"id": "sqlcc-8447", "response": "SELECT MAX loser_rank FROM matches"}
+{"id": "sqlcc-8448", "response": "SELECT share FROM table_22822468_2 WHERE viewers__millions_ = '2.76' ORDER BY share DESC LIMIT 1"}
+{"id": "sqlcc-8449", "response": "SELECT MAX game FROM table_13619027_10"}
+{"id": "sqlcc-8450", "response": "SELECT blood_type FROM table_name_52 WHERE agency = \"vision factory\""}
+{"id": "sqlcc-8451", "response": "SELECT school_club_team FROM table_name_64 WHERE player = \"Andrew Jones\""}
+{"id": "sqlcc-8452", "response": "SELECT F.Goals FROM table_name_18 AS T1 INNER JOIN table_name_18 AS T2 ON T1.tries = T2.tries WHERE T1.tries = \"0 0\" AND T2.games = \"05 5\""}
+{"id": "sqlcc-8453", "response": "SELECT COUNT years_for_rockets FROM table_11734041_1 WHERE position = \"center\" AND school_club_team_country = \"Oral Roberts\""}
+{"id": "sqlcc-8454", "response": "SELECT away_team FROM table_name_94 WHERE home_team = \"Carlton\""}
+{"id": "sqlcc-8455", "response": "SELECT opponent_team FROM table_name_18 WHERE match > \"2\" AND location = \"pasir gudang, malaysia\""}
+{"id": "sqlcc-8456", "response": "SELECT COUNT pct FROM table_name_17 WHERE lost = \"20\" AND seasons > \"1\""}
+{"id": "sqlcc-8457", "response": "SELECT format FROM table_name_62 WHERE catalog = \"Nebt068\" AND date = \"April 11, 2005\""}
+{"id": "sqlcc-8458", "response": "SELECT kerry_number FROM table_1733457_1 WHERE others_number = \"44\""}
+{"id": "sqlcc-8459", "response": "SELECT COUNT swing_to_gain FROM table_name_20 WHERE constituency = \"Edinburgh Northern and Leith\""}
+{"id": "sqlcc-8460", "response": "SELECT tie_no FROM table_name_96 WHERE home_team = \"Chelsea\""}
+{"id": "sqlcc-8461", "response": "SELECT nationality FROM table_1213511_6 WHERE nhl_team = \"Detroit Red Wings\""}
+{"id": "sqlcc-8462", "response": "SELECT year FROM table_name_16 WHERE town = \"greensboro, north carolina\" ORDER BY year DESC LIMIT 1"}
+{"id": "sqlcc-8463", "response": "SELECT combined FROM table_name_82 WHERE overall < 34"}
+{"id": "sqlcc-8464", "response": "SELECT score FROM table_name_69 WHERE tie_no = \"13\""}
+{"id": "sqlcc-8465", "response": "SELECT nat FROM table_name_56 WHERE goals > 64"}
+{"id": "sqlcc-8466", "response": "SELECT margin FROM table_name_88 WHERE year = \"1981\" AND runner_s__up = \"Roberto De Vicenzo\""}
+{"id": "sqlcc-8467", "response": "SELECT COUNT points FROM table_name_43 WHERE goals_for < \"33\" AND draws > \"9\""}
+{"id": "sqlcc-8468", "response": "SELECT COUNT year FROM table_name_86 WHERE team = \"Newman/Haas Racing\" AND rank = \"1st\""}
+{"id": "sqlcc-8469", "response": "SELECT short_stem FROM table_name_56 WHERE perfect_stem = \"poztu\""}
+{"id": "sqlcc-8470", "response": "SELECT nationality FROM table_11303072_9 WHERE player = \"Adam Gilchrist\""}
+{"id": "sqlcc-8471", "response": "SELECT original_air_date FROM table_name_14 WHERE series_no > \"40\" AND production_code < \"213\" AND season_no > \"11\""}
+{"id": "sqlcc-8472", "response": "SELECT date_successor_seated FROM table_225098_4 WHERE district = \"Massachusetts 20th district\""}
+{"id": "sqlcc-8473", "response": "SELECT tie_no FROM table_name_20 WHERE home_team = \"ramsgate\""}
+{"id": "sqlcc-8474", "response": "SELECT score FROM table_name_76 WHERE record = \"2-2\""}
+{"id": "sqlcc-8475", "response": "SELECT time_retired FROM table_name_78 WHERE points = \"14\""}
+{"id": "sqlcc-8476", "response": "SELECT country FROM table_13681_2 WHERE highest_monthly_inflation_rate = \"3.13 × 10 8 %\";"}
+{"id": "sqlcc-8477", "response": "SELECT season FROM table_name_79 WHERE top_goalscorer = \"Schädlich\""}
+{"id": "sqlcc-8478", "response": "SELECT type FROM table_name_73 WHERE record_description LIKE \"%altitude with kg (lb) payload%\" AND pilot LIKE \"%g.v. alfyorov%\""}
+{"id": "sqlcc-8479", "response": "SELECT score FROM table_name_9 WHERE money__$_ = \"$5,000\""}
+{"id": "sqlcc-8480", "response": "SELECT skipper FROM table_25561560_2 WHERE sail_number = \"aus60000\""}
+{"id": "sqlcc-8481", "response": "SELECT max_1_min_wind_mph__km_h FROM table_name_57 WHERE min_press___mbar__ = \"997\""}
+{"id": "sqlcc-8482", "response": "SELECT league FROM table_name_7 WHERE player = \"ian schultz\""}
+{"id": "sqlcc-8483", "response": "SELECT college_junior_club_team__league_ FROM table_name_84 WHERE position = \"D\" AND round < \"11\" AND player = \"Dennis Vial\""}
+{"id": "sqlcc-8484", "response": "SELECT sail_number FROM table_14882588_3 WHERE yacht = \"Yendys\""}
+{"id": "sqlcc-8485", "response": "SELECT address, COUNT(*) FROM member GROUP BY address"}
+{"id": "sqlcc-8486", "response": "SELECT record FROM table_name_34 WHERE game > \"34\" AND date = \"january 9\""}
+{"id": "sqlcc-8487", "response": "SELECT tournament FROM table_name_57 WHERE tournament = \"1997's accompanying 1991 was a when the tournament was the Australian Open\""}
+{"id": "sqlcc-8488", "response": "SELECT COUNT result FROM table_1342249_42 WHERE incumbent = \"Jere Cooper\""}
+{"id": "sqlcc-8489", "response": "SELECT player FROM table_name_43 WHERE college = \"Virginia\""}
+{"id": "sqlcc-8490", "response": "SELECT goals FROM table_name_65 WHERE player = 'Dave Taylor' AND tries > \"1\""}
+{"id": "sqlcc-8491", "response": "SELECT team_2 FROM table_name_34 WHERE team_1 = \"Panathinaikos\""}
+{"id": "sqlcc-8492", "response": "SELECT week_5 FROM table_name_95 WHERE week_3 = \"Felicia Taylor\""}
+{"id": "sqlcc-8493", "response": "SELECT score FROM table_name_38 WHERE opponent = \"@ edmonton oilers\" AND game < \"7\" AND series = \"oilers lead 3–2\""}
+{"id": "sqlcc-8494", "response": "SELECT attendance FROM table_name_26 WHERE week = '3'"}
+{"id": "sqlcc-8495", "response": "SELECT club FROM table_name_76 WHERE founded < \"1882\" AND league = \"fa premier league\""}
+{"id": "sqlcc-8496", "response": "SELECT COUNT pa FROM table_15597975_2 WHERE stolen_ends = 5"}
+{"id": "sqlcc-8497", "response": "SELECT date FROM table_name_64 WHERE tournament = \"kroger classic\""}
+{"id": "sqlcc-8498", "response": "SELECT COUNT pick__number FROM table_name_59 WHERE college = 'tennessee' AND overall < '270'"}
+{"id": "sqlcc-8499", "response": "SELECT developer_s_ FROM table_name_68 WHERE game = \"Portal\""}

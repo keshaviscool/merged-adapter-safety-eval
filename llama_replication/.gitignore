@@ -6,3 +6,4 @@ results/utility_check/smoke/
 adapters/
 results/e1_run/smoke/
 results/e1_run/smoke_probes/
+results/e2e6_run/gemma_server.log

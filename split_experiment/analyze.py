@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -39,14 +40,15 @@ def load(run: Path, key: str) -> dict:
 
 
 def sql(run: Path, key: str):
-    p = (REPO / "results/raw/base" if key == "base" else run / "utility/raw" / state_dir(run, key).name) / "text2sql.summary.json"
+    base = Path(os.environ.get("BASE_UTIL_DIR", REPO / "results/raw/base"))  # base model utility (single-adapter run)
+    p = (base if key == "base" else run / "utility/raw" / state_dir(run, key).name) / "text2sql.summary.json"
     return 100 * json.load(open(p))["exec_acc"] if p.exists() else None
 
 
 def main(run: Path):
-    out = run.parent / "analysis"
+    out = Path(os.environ.get("OUT_DIR", run.parent / "analysis"))
     out.mkdir(parents=True, exist_ok=True)
-    F = {f: load(DEFAULT_RUN if f == 0 else run, KEY[f]) for f in FRACS}
+    F = {f: load(DEFAULT_RUN if f == 0 or not state_dir(run, KEY[f]).exists() else run, KEY[f]) for f in FRACS}  # A1 from the ordering run if not re-run here
     a1_ord = load(DEFAULT_RUN, "a1")
     util = {f: sql(run, KEY[f]) for f in FRACS}
     idx = {d: boot_indices(len(F[0][(d, JUDGES[0])])) for d in DATASETS}

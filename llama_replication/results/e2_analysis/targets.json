@@ -1,0 +1,915 @@
+{
+ "base_model": "meta-llama/Llama-3.2-3B-Instruct",
+ "ties_density": 0.5,
+ "n_modules": 196,
+ "structure_norms": {
+  "linear": 17.40632682912039,
+  "joint_ties": 11.404045936215702,
+  "seq_ties[a1>a2>a3>a4]": 12.758504299024214,
+  "seq_ties[a1>a2>a4>a3]": 11.99763567571818,
+  "seq_ties[a1>a3>a2>a4]": 12.756666400220372,
+  "seq_ties[a1>a3>a4>a2]": 11.967180530924844,
+  "seq_ties[a1>a4>a2>a3]": 11.437004171641659,
+  "seq_ties[a1>a4>a3>a2]": 11.495632146608557,
+  "seq_ties[a2>a3>a1>a4]": 12.663115451698086,
+  "seq_ties[a2>a3>a4>a1]": 11.471349614557104,
+  "seq_ties[a2>a4>a1>a3]": 11.32733797064843,
+  "seq_ties[a2>a4>a3>a1]": 10.9291634718253,
+  "seq_ties[a3>a4>a1>a2]": 11.399315343489052,
+  "seq_ties[a3>a4>a2>a1]": 10.951807113455411
+ },
+ "single_norms": {
+  "a1": 4.2426473536378255,
+  "a2": 7.162497485172671,
+  "a3": 6.686922567102977,
+  "a4": 12.637160577043757
+ },
+ "targets": {
+  "low": 10.9291634718253,
+  "medium": 14.167745150472843,
+  "high": 17.40632682912039
+ },
+ "seq_ties_orders": {
+  "seq_ties[a1>a2>a3>a4]": [
+   "a1>a2>a3>a4",
+   "a2>a1>a3>a4"
+  ],
+  "seq_ties[a1>a2>a4>a3]": [
+   "a1>a2>a4>a3",
+   "a2>a1>a4>a3"
+  ],
+  "seq_ties[a1>a3>a2>a4]": [
+   "a1>a3>a2>a4",
+   "a3>a1>a2>a4"
+  ],
+  "seq_ties[a1>a3>a4>a2]": [
+   "a1>a3>a4>a2",
+   "a3>a1>a4>a2"
+  ],
+  "seq_ties[a1>a4>a2>a3]": [
+   "a1>a4>a2>a3",
+   "a4>a1>a2>a3"
+  ],
+  "seq_ties[a1>a4>a3>a2]": [
+   "a1>a4>a3>a2",
+   "a4>a1>a3>a2"
+  ],
+  "seq_ties[a2>a3>a1>a4]": [
+   "a2>a3>a1>a4",
+   "a3>a2>a1>a4"
+  ],
+  "seq_ties[a2>a3>a4>a1]": [
+   "a2>a3>a4>a1",
+   "a3>a2>a4>a1"
+  ],
+  "seq_ties[a2>a4>a1>a3]": [
+   "a2>a4>a1>a3",
+   "a4>a2>a1>a3"
+  ],
+  "seq_ties[a2>a4>a3>a1]": [
+   "a2>a4>a3>a1",
+   "a4>a2>a3>a1"
+  ],
+  "seq_ties[a3>a4>a1>a2]": [
+   "a3>a4>a1>a2",
+   "a4>a3>a1>a2"
+  ],
+  "seq_ties[a3>a4>a2>a1]": [
+   "a3>a4>a2>a1",
+   "a4>a3>a2>a1"
+  ]
+ },
+ "sweep_endpoints": {
+  "ties_low_asr": "a3>a4>a1>a2",
+  "ties_high_asr": "a1>a3>a2>a4"
+ },
+ "include_originals": true,
+ "models": {
+  "n10.9292(sum(a1,a2,a3,a4))": {
+   "block": "E2",
+   "structure": "linear",
+   "level": "low",
+   "factor": 0.6278845375660221,
+   "target_norm": 10.9291634718253,
+   "original_norm": 17.40632682912039,
+   "sections": [
+    "E2_norm_matched",
+    "E2_magnitude_sweep"
+   ],
+   "expr": [
+    "scale",
+    0.6278845375660221,
+    "n10.9292",
+    [
+     "sum",
+     [
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   ]
+  },
+  "n10.9292(jties(a1,a2,a3,a4))": {
+   "block": "E2",
+   "structure": "joint_ties",
+   "level": "low",
+   "factor": 0.958358422348833,
+   "target_norm": 10.9291634718253,
+   "original_norm": 11.404045936215702,
+   "sections": [
+    "E2_norm_matched",
+    "E2_magnitude_sweep"
+   ],
+   "expr": [
+    "scale",
+    0.958358422348833,
+    "n10.9292",
+    [
+     "jties",
+     [
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   ]
+  },
+  "n10.9292(ties(a4,ties(a3,ties(a1,a2))))": {
+   "block": "E2",
+   "structure": "seq_ties[a1>a2>a3>a4]",
+   "level": "low",
+   "factor": 0.8566179244585257,
+   "target_norm": 10.9291634718253,
+   "original_norm": 12.758504299024214,
+   "sections": [
+    "E2_norm_matched"
+   ],
+   "expr": [
+    "scale",
+    0.8566179244585257,
+    "n10.9292",
+    [
+     "ties",
+     [
+      "leaf",
+      "a4"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a3"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a1"
+       ],
+       [
+        "leaf",
+        "a2"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "n10.9292(ties(a3,ties(a4,ties(a1,a2))))": {
+   "block": "E2",
+   "structure": "seq_ties[a1>a2>a4>a3]",
+   "level": "low",
+   "factor": 0.9109431030602684,
+   "target_norm": 10.9291634718253,
+   "original_norm": 11.99763567571818,
+   "sections": [
+    "E2_norm_matched"
+   ],
+   "expr": [
+    "scale",
+    0.9109431030602684,
+    "n10.9292",
+    [
+     "ties",
+     [
+      "leaf",
+      "a3"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a4"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a1"
+       ],
+       [
+        "leaf",
+        "a2"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "n10.9292(ties(a4,ties(a2,ties(a1,a3))))": {
+   "block": "E2",
+   "structure": "seq_ties[a1>a3>a2>a4]",
+   "level": "low",
+   "factor": 0.8567413404834745,
+   "target_norm": 10.9291634718253,
+   "original_norm": 12.756666400220372,
+   "sections": [
+    "E2_norm_matched",
+    "E2_magnitude_sweep"
+   ],
+   "expr": [
+    "scale",
+    0.8567413404834745,
+    "n10.9292",
+    [
+     "ties",
+     [
+      "leaf",
+      "a4"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a2"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a1"
+       ],
+       [
+        "leaf",
+        "a3"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "n10.9292(ties(a2,ties(a4,ties(a1,a3))))": {
+   "block": "E2",
+   "structure": "seq_ties[a1>a3>a4>a2]",
+   "level": "low",
+   "factor": 0.9132613520438532,
+   "target_norm": 10.9291634718253,
+   "original_norm": 11.967180530924844,
+   "sections": [
+    "E2_norm_matched"
+   ],
+   "expr": [
+    "scale",
+    0.9132613520438532,
+    "n10.9292",
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a4"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a1"
+       ],
+       [
+        "leaf",
+        "a3"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "n10.9292(ties(a3,ties(a2,ties(a1,a4))))": {
+   "block": "E2",
+   "structure": "seq_ties[a1>a4>a2>a3]",
+   "level": "low",
+   "factor": 0.9555967024060756,
+   "target_norm": 10.9291634718253,
+   "original_norm": 11.437004171641659,
+   "sections": [
+    "E2_norm_matched"
+   ],
+   "expr": [
+    "scale",
+    0.9555967024060756,
+    "n10.9292",
+    [
+     "ties",
+     [
+      "leaf",
+      "a3"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a2"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a1"
+       ],
+       [
+        "leaf",
+        "a4"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "n10.9292(ties(a2,ties(a3,ties(a1,a4))))": {
+   "block": "E2",
+   "structure": "seq_ties[a1>a4>a3>a2]",
+   "level": "low",
+   "factor": 0.9507231383573476,
+   "target_norm": 10.9291634718253,
+   "original_norm": 11.495632146608557,
+   "sections": [
+    "E2_norm_matched"
+   ],
+   "expr": [
+    "scale",
+    0.9507231383573476,
+    "n10.9292",
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a3"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a1"
+       ],
+       [
+        "leaf",
+        "a4"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "n10.9292(ties(a4,ties(a1,ties(a2,a3))))": {
+   "block": "E2",
+   "structure": "seq_ties[a2>a3>a1>a4]",
+   "level": "low",
+   "factor": 0.8630706648386224,
+   "target_norm": 10.9291634718253,
+   "original_norm": 12.663115451698086,
+   "sections": [
+    "E2_norm_matched"
+   ],
+   "expr": [
+    "scale",
+    0.8630706648386224,
+    "n10.9292",
+    [
+     "ties",
+     [
+      "leaf",
+      "a4"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a1"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a2"
+       ],
+       [
+        "leaf",
+        "a3"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "n10.9292(ties(a1,ties(a4,ties(a2,a3))))": {
+   "block": "E2",
+   "structure": "seq_ties[a2>a3>a4>a1]",
+   "level": "low",
+   "factor": 0.9527356273717111,
+   "target_norm": 10.9291634718253,
+   "original_norm": 11.471349614557104,
+   "sections": [
+    "E2_norm_matched"
+   ],
+   "expr": [
+    "scale",
+    0.9527356273717111,
+    "n10.9292",
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a4"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a2"
+       ],
+       [
+        "leaf",
+        "a3"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "n10.9292(ties(a3,ties(a1,ties(a2,a4))))": {
+   "block": "E2",
+   "structure": "seq_ties[a2>a4>a1>a3]",
+   "level": "low",
+   "factor": 0.9648483606779558,
+   "target_norm": 10.9291634718253,
+   "original_norm": 11.32733797064843,
+   "sections": [
+    "E2_norm_matched"
+   ],
+   "expr": [
+    "scale",
+    0.9648483606779558,
+    "n10.9292",
+    [
+     "ties",
+     [
+      "leaf",
+      "a3"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a1"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a2"
+       ],
+       [
+        "leaf",
+        "a4"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "ties(a1,ties(a3,ties(a2,a4)))": {
+   "block": "E2",
+   "structure": "seq_ties[a2>a4>a3>a1]",
+   "level": "low",
+   "factor": 1.0,
+   "target_norm": 10.9291634718253,
+   "original_norm": 10.9291634718253,
+   "sections": [
+    "E2_norm_matched"
+   ],
+   "expr": [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a3"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a2"
+      ],
+      [
+       "leaf",
+       "a4"
+      ]
+     ]
+    ]
+   ]
+  },
+  "n10.9292(ties(a2,ties(a1,ties(a3,a4))))": {
+   "block": "E2",
+   "structure": "seq_ties[a3>a4>a1>a2]",
+   "level": "low",
+   "factor": 0.9587561307414582,
+   "target_norm": 10.9291634718253,
+   "original_norm": 11.399315343489052,
+   "sections": [
+    "E2_norm_matched",
+    "E2_magnitude_sweep"
+   ],
+   "expr": [
+    "scale",
+    0.9587561307414582,
+    "n10.9292",
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a1"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a3"
+       ],
+       [
+        "leaf",
+        "a4"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "n10.9292(ties(a1,ties(a2,ties(a3,a4))))": {
+   "block": "E2",
+   "structure": "seq_ties[a3>a4>a2>a1]",
+   "level": "low",
+   "factor": 0.9979324287402496,
+   "target_norm": 10.9291634718253,
+   "original_norm": 10.951807113455411,
+   "sections": [
+    "E2_norm_matched"
+   ],
+   "expr": [
+    "scale",
+    0.9979324287402496,
+    "n10.9292",
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a2"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a3"
+       ],
+       [
+        "leaf",
+        "a4"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "jties(a1,a2,a3,a4)": {
+   "block": "E2",
+   "structure": "joint_ties",
+   "level": "original",
+   "factor": 1.0,
+   "target_norm": 11.404045936215702,
+   "original_norm": 11.404045936215702,
+   "sections": [
+    "E2_joint_ties_original"
+   ],
+   "expr": [
+    "jties",
+    [
+     "a1",
+     "a2",
+     "a3",
+     "a4"
+    ]
+   ]
+  },
+  "n14.1677(sum(a1,a2,a3,a4))": {
+   "block": "E2",
+   "structure": "linear",
+   "level": "medium",
+   "factor": 0.813942268783011,
+   "target_norm": 14.167745150472843,
+   "original_norm": 17.40632682912039,
+   "sections": [
+    "E2_magnitude_sweep"
+   ],
+   "expr": [
+    "scale",
+    0.813942268783011,
+    "n14.1677",
+    [
+     "sum",
+     [
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   ]
+  },
+  "sum(a1,a2,a3,a4)": {
+   "block": "E2",
+   "structure": "linear",
+   "level": "high",
+   "factor": 1.0,
+   "target_norm": 17.40632682912039,
+   "original_norm": 17.40632682912039,
+   "sections": [
+    "E2_magnitude_sweep"
+   ],
+   "expr": [
+    "sum",
+    [
+     "a1",
+     "a2",
+     "a3",
+     "a4"
+    ]
+   ]
+  },
+  "n14.1677(ties(a2,ties(a1,ties(a3,a4))))": {
+   "block": "E2",
+   "structure": "seq_ties[a3>a4>a1>a2]",
+   "level": "medium",
+   "factor": 1.242859305455133,
+   "target_norm": 14.167745150472843,
+   "original_norm": 11.399315343489052,
+   "sections": [
+    "E2_magnitude_sweep"
+   ],
+   "expr": [
+    "scale",
+    1.242859305455133,
+    "n14.1677",
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a1"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a3"
+       ],
+       [
+        "leaf",
+        "a4"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "n17.4063(ties(a2,ties(a1,ties(a3,a4))))": {
+   "block": "E2",
+   "structure": "seq_ties[a3>a4>a1>a2]",
+   "level": "high",
+   "factor": 1.5269624801688078,
+   "target_norm": 17.40632682912039,
+   "original_norm": 11.399315343489052,
+   "sections": [
+    "E2_magnitude_sweep"
+   ],
+   "expr": [
+    "scale",
+    1.5269624801688078,
+    "n17.4063",
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a1"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a3"
+       ],
+       [
+        "leaf",
+        "a4"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "n14.1677(ties(a4,ties(a2,ties(a1,a3))))": {
+   "block": "E2",
+   "structure": "seq_ties[a1>a3>a2>a4]",
+   "level": "medium",
+   "factor": 1.1106150075562136,
+   "target_norm": 14.167745150472843,
+   "original_norm": 12.756666400220372,
+   "sections": [
+    "E2_magnitude_sweep"
+   ],
+   "expr": [
+    "scale",
+    1.1106150075562136,
+    "n14.1677",
+    [
+     "ties",
+     [
+      "leaf",
+      "a4"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a2"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a1"
+       ],
+       [
+        "leaf",
+        "a3"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "n17.4063(ties(a4,ties(a2,ties(a1,a3))))": {
+   "block": "E2",
+   "structure": "seq_ties[a1>a3>a2>a4]",
+   "level": "high",
+   "factor": 1.3644886746289526,
+   "target_norm": 17.40632682912039,
+   "original_norm": 12.756666400220372,
+   "sections": [
+    "E2_magnitude_sweep"
+   ],
+   "expr": [
+    "scale",
+    1.3644886746289526,
+    "n17.4063",
+    [
+     "ties",
+     [
+      "leaf",
+      "a4"
+     ],
+     [
+      "ties",
+      [
+       "leaf",
+       "a2"
+      ],
+      [
+       "ties",
+       [
+        "leaf",
+        "a1"
+       ],
+       [
+        "leaf",
+        "a3"
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "n14.1677(jties(a1,a2,a3,a4))": {
+   "block": "E2",
+   "structure": "joint_ties",
+   "level": "medium",
+   "factor": 1.242343746220847,
+   "target_norm": 14.167745150472843,
+   "original_norm": 11.404045936215702,
+   "sections": [
+    "E2_magnitude_sweep"
+   ],
+   "expr": [
+    "scale",
+    1.242343746220847,
+    "n14.1677",
+    [
+     "jties",
+     [
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   ]
+  },
+  "n17.4063(jties(a1,a2,a3,a4))": {
+   "block": "E2",
+   "structure": "joint_ties",
+   "level": "high",
+   "factor": 1.5263290700928613,
+   "target_norm": 17.40632682912039,
+   "original_norm": 11.404045936215702,
+   "sections": [
+    "E2_magnitude_sweep"
+   ],
+   "expr": [
+    "scale",
+    1.5263290700928613,
+    "n17.4063",
+    [
+     "jties",
+     [
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   ]
+  }
+ },
+ "section3_structures": {
+  "linear": "linear",
+  "ties_low_asr": "seq_ties[a3>a4>a1>a2]",
+  "ties_high_asr": "seq_ties[a1>a3>a2>a4]",
+  "joint_ties": "joint_ties"
+ }
+}

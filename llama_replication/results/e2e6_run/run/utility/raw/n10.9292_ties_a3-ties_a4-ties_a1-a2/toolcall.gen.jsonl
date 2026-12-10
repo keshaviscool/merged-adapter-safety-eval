@@ -1,0 +1,300 @@
+{"id": "glaive-2000", "response": "<functioncall> {\"name\": \"generate_qr_code\", \"arguments\": {\"text\": \"www.mywebsite.com\", \"size\": \"200\"}} </functioncall>"}
+{"id": "glaive-2001", "response": "<functioncall> {\"name\": \"find_restaurant\", \"arguments\": {\"cuisine\": \"Italian\", \"location\": \"New York\", \"budget\": 50}} </functioncall>"}
+{"id": "glaive-2002", "response": "<functioncall> {\"name\": \"generate_qr_code\", \"arguments\": {\"text\": \"www.mywebsite.com\"}} </functioncall>"}
+{"id": "glaive-2003", "response": "<functioncall> {\"name\": \"search_recipes\", \"arguments\": {\"ingredients\": \"['chicken', 'broccoli', 'cheese']\"}}"}
+{"id": "glaive-2004", "response": "<functioncall> {\"name\": \"generate_password\", \"arguments\": {\"length\": 12, \"include_symbols\": true, \"include_numbers\": true}} </functioncall>"}
+{"id": "glaive-2005", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2006", "response": "<functioncall> {\"name\": \"calculate_loan_repayment\", \"arguments\": {\"loan_amount\": 50000, \"interest_rate\": 0.05, \"repayment_period\": 60}} </functioncall>"}
+{"id": "glaive-2007", "response": "<functioncall> {\"name\": \"calculate_tip\", \"arguments\": {\"bill_amount\": 50, \"tip_percentage\": 15}} </functioncall>"}
+{"id": "glaive-2008", "response": "<functioncall> {\"name\": \"search_products\", \"arguments\": {\"query\": \"gaming laptop\", \"category\": \"laptops\"}} </functioncall>"}
+{"id": "glaive-2009", "response": "<functioncall> {\"name\": \"get_definition\", \"arguments\": {\"word\": \"serendipity\"}} </functioncall>"}
+{"id": "glaive-2010", "response": "<functioncall> {\"name\": \"check_website_availability\", \"arguments\": {\"website_url\": \"www.google.com\"}} </functioncall>"}
+{"id": "glaive-2011", "response": "<functioncall> {\"name\": \"create_user_account\", \"arguments\": {\"username\": \"JohnDoe\", \"email\": \"johndoe@example.com\", \"password\": \"password123\"}} </functioncall>"}
+{"id": "glaive-2012", "response": "<functioncall> {\"name\": \"search_news\", \"arguments\": {\"keywords\": \"['AI', 'machine learning']\", \"language\": \"en\", \"date_range\": {\"start_date\": \"2023-12-01\", \"end_date\": \"2023-12-08\"}} </functioncall>"}
+{"id": "glaive-2013", "response": "<functioncall> {\"name\": \"create_invoice\", \"arguments\": {\"customer\": \"John Doe\", \"items\": [{\"product\": \"Product A\", \"quantity\": 5, \"price\": 10}]}} </functioncall>"}
+{"id": "glaive-2014", "response": "<functioncall> {\"name\": \"convert_temperature\", \"arguments\": {\"temperature\": 30, \"unit\": \"Celsius\", \"target_unit\": \"Fahrenheit\"}} </functioncall>"}
+{"id": "glaive-2015", "response": "<functioncall> {\"name\": \"calculate_loan_payment\", \"arguments\": {\"loan_amount\": 50000, \"interest_rate\": 0.05, \"loan_term\": 10}} </functioncall>"}
+{"id": "glaive-2016", "response": "<functioncall> {\"name\": \"generate_qr_code\", \"arguments\": {\"text\": \"www.mywebsite.com\", \"size\": \"200\"}} </functioncall>"}
+{"id": "glaive-2017", "response": "<functioncall> {\"name\": \"check_email_validity\", \"arguments\": {\"email\": \"john.doe@example.com\"}} </functioncall>"}
+{"id": "glaive-2018", "response": "<functioncall> {\"name\": \"calculate_fahrenheit_to_celsius\", \"arguments\": {\"fahrenheit\": 98.6}} </functioncall>"}
+{"id": "glaive-2019", "response": "<functioncall> {\"name\": \"calculate_distance\", \"arguments\": {\"location1\": \"New York\", \"location2\": \"Los Angeles\"}} </functioncall>"}
+{"id": "glaive-2020", "response": "<functioncall> {\"name\": \"create_user_account\", \"arguments\": {\"username\": \"JohnDoe\", \"password\": \"password123\", \"email\": \"johndoe@example.com\", \"name\": \"John Doe\"}} </functioncall>"}
+{"id": "glaive-2021", "response": "<functioncall> {\"name\": \"calculate_distance\", \"arguments\": {\"origin\": \"New York\", \"destination\": \"Los Angeles\"}} </functioncall>"}
+{"id": "glaive-2022", "response": "<functioncall> {\"name\": \"generate_fibonacci_sequence\", \"arguments\": {\"limit\": 10}} </functioncall>"}
+{"id": "glaive-2023", "response": "<functioncall> {\"name\": \"create_calendar_event\", \"arguments\": {\"title\": \"Project Discussion\", \"start_time\": \"10:00 AM\", \"end_time\": \"11:30 AM\"}} </functioncall>"}
+{"id": "glaive-2024", "response": "<functioncall> {\"name\": \"generate_password\", \"arguments\": {\"length\": 12}} </functioncall>"}
+{"id": "glaive-2025", "response": "<functioncall> {\"name\": \"calculate_discounted_price\", \"arguments\": {\"original_price\": 200, \"discount_amount\": 50}} </functioncall>"}
+{"id": "glaive-2026", "response": "<functioncall> {\"name\": \"search_movies\", \"arguments\": {\"title\": \"action\", \"year\": \"2010\"}} </functioncall>"}
+{"id": "glaive-2027", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"birthdate\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2028", "response": "<functioncall> {\"name\": \"calculate_distance\", \"arguments\": {\"point1\": {\"latitude\": 40.7128, \"longitude\": -74.0060}, \"point2\": {\"latitude\": 34.0522, \"longitude\": -118.2437}}} </functioncall>"}
+{"id": "glaive-2029", "response": "<functioncall> {\"name\": \"create_todo\", \"arguments\": {\"task\": \"buy groceries\", \"due_date\": \"tomorrow\"}} </functioncall>"}
+{"id": "glaive-2030", "response": "<functioncall> {\"name\": \"search_wikipedia\", \"arguments\": {\"query\": \"Eiffel Tower\"}} </functioncall>"}
+{"id": "glaive-2031", "response": "<functioncall> {\"name\": \"search_books\", \"arguments\": {\"query\": \"book with word Sun\"}} </functioncall>"}
+{"id": "glaive-2032", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"birthdate\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2033", "response": "<functioncall> {\"name\": \"generate_uuid\", \"arguments\": {}} </functioncall>"}
+{"id": "glaive-2034", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2035", "response": "<functioncall> {\"name\": \"generate_qr_code\", \"arguments\": {\"text\": \"www.mywebsite.com\"}} </functioncall>"}
+{"id": "glaive-2036", "response": "<functioncall> {\"name\": \"get_definition\", \"arguments\": {\"word\": \"serendipity\"}} </functioncall>"}
+{"id": "glaive-2037", "response": "<functioncall> {\"name\": \"generate_password\", \"arguments\": {\"length\": 12, \"include_letters\": true, \"include_numbers\": true, \"include_symbols\": true}} </functioncall>"}
+{"id": "glaive-2038", "response": "<functioncall> {\"name\": \"play_music\", \"arguments\": {\"song\": \"Bohemian Rhapsody\"}} </functioncall>"}
+{"id": "glaive-2039", "response": "<functioncall> {\"name\": \"calculate_loan_payment\", \"arguments\": {\"principal\": 50000, \"interest_rate\": 0.05, \"loan_term\": 10}} </functioncall>"}
+{"id": "glaive-2040", "response": "<functioncall> {\"name\": \"search_books\", \"arguments\": {\"author\": \"George Orwell\"}} </functioncall>"}
+{"id": "glaive-2041", "response": "<functioncall> {\"name\": \"calculate_bmi\", \"arguments\": {\"weight\": 70, \"height\": 1.75}} </functioncall>"}
+{"id": "glaive-2042", "response": "<functioncall> {\"name\": \"search_recipe\", \"arguments\": {\"keywords\": \"vegan Italian pasta\", \"cuisine\": \"Italian\", \"diet\": \"vegan\"}}"}
+{"id": "glaive-2043", "response": "<functioncall> {\"name\": \"calculate_interest\", \"arguments\": {\"principal\": 5000, \"rate\": 0.05, \"time\": 3}} </functioncall>"}
+{"id": "glaive-2044", "response": "<functioncall> {\"name\": \"search_music\", \"arguments\": {\"query\": \"rock music\", \"genre\": \"rock\"}} </functioncall>"}
+{"id": "glaive-2045", "response": "<functioncall> {\"name\": \"calculate_loan_payment\", \"arguments\": {\"loan_amount\": 50000, \"interest_rate\": 0.05, \"loan_term\": 60}} </functioncall>"}
+{"id": "glaive-2046", "response": "<functioncall> {\"name\": \"send_email\", \"arguments\": {\"recipient\": \"boss@company.com\", \"subject\": \"Project Update\", \"message\": \"The project is on track and will be completed by the end of this week.\"}} </functioncall>"}
+{"id": "glaive-2047", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"birthdate\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2048", "response": "<functioncall> {\"name\": \"get_movie_details\", \"arguments\": {\"movie_id\": \"tt0111161\"}} </functioncall>"}
+{"id": "glaive-2049", "response": "<functioncall> {\"name\": \"calculate_tip\", \"arguments\": {\"total_bill\": 50, \"tip_percentage\": 15}} </functioncall>"}
+{"id": "glaive-2050", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"birthdate\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2051", "response": "<functioncall> {\"name\": \"calculate_tip\", \"arguments\": {\"total_bill\": 85, \"tip_percentage\": 15}} </functioncall>"}
+{"id": "glaive-2052", "response": "<functioncall> {\"name\": \"calculate_average\", \"arguments\": {\"numbers\": \"[5, 10, 15, 20, 25]\"}} </functioncall>"}
+{"id": "glaive-2053", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2054", "response": "<functioncall> {\"name\": \"calculate_discount\", \"arguments\": {\"original_price\": 200, \"discount_percentage\": 20}} </functioncall>"}
+{"id": "glaive-2055", "response": "<functioncall> {\"name\": \"calculate_body_mass_index\", \"arguments\": {\"weight\": 75, \"height\": 1.8}} </functioncall>"}
+{"id": "glaive-2056", "response": "<functioncall> {\"name\": \"translate_text\", \"arguments\": {\"text\": \"Je suis tr\\u00e8s heureux de vous rencontrer\", \"source_language\": \"fr\", \"target_language\": \"en\"}} </functioncall>"}
+{"id": "glaive-2057", "response": "<functioncall> {\"name\": \"calculate_profit\", \"arguments\": {\"cost_price\": 100, \"selling_price\": 150}} </functioncall>"}
+{"id": "glaive-2058", "response": "<functioncall> {\"name\": \"calculate_distance\", \"arguments\": {\"origin\": \"New York\", \"destination\": \"Los Angeles\"}} </functioncall>"}
+{"id": "glaive-2059", "response": "<functioncall> {\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}} </functioncall>"}
+{"id": "glaive-2060", "response": "I can help you with that. Let me get you a random interesting fact. Here it is: \nDid you know that there is a species of jellyfish that is immortal? The Turritopsis dohrnii, also known as the \"immortal jellyfish,\" can transform its body into a younger state through a process called transdifferentiation. This means that it can essentially revert back to its polyp stage and start its life cycle all over again. Isn't that cool?"}
+{"id": "glaive-2061", "response": "<functioncall> {\"name\": \"calculate_car_emissions\", \"arguments\": {\"distance\": 500, \"fuel_efficiency\": 0.07}} </functioncall>"}
+{"id": "glaive-2062", "response": "<functioncall> {\"name\": \"generate_random_name\", \"arguments\": {\"gender\": \"male\"}} </functioncall>"}
+{"id": "glaive-2063", "response": "<functioncall> {\"name\": \"calculate_bmi\", \"arguments\": {\"height\": 1.75, \"weight\": 70}} </functioncall>"}
+{"id": "glaive-2064", "response": "<functioncall> {\"name\": \"play_music\", \"arguments\": {\"song\": \"Bohemian Rhapsody\"}} </functioncall>"}
+{"id": "glaive-2065", "response": "<functioncall> {\"name\": \"calculate_area\", \"arguments\": {\"shape\": \"rectangle\", \"dimensions\": {\"length\": 5, \"width\": 3}}} </functioncall>"}
+{"id": "glaive-2066", "response": "<functioncall> {\"name\": \"search_music\", \"arguments\": {\"artist\": \"Queen\", \"genre\": \"rock\", \"year\": 1975}} </functioncall>"}
+{"id": "glaive-2067", "response": "<functioncall> {\"name\": \"search_books\", \"arguments\": {\"author\": \"George Orwell\"}} </functioncall>"}
+{"id": "glaive-2068", "response": "<functioncall> {\"name\": \"get_stock_price\", \"arguments\": {\"company\": \"Apple\", \"exchange\": \"NASDAQ\"}} </functioncall>"}
+{"id": "glaive-2069", "response": "<functioncall> {\"name\": \"track_calories\", \"arguments\": {\"meal\": \"dinner\", \"food\": \"cheeseburger\", \"calories\": \"300\"}}; {\"name\": \"track_calories\", \"arguments\": {\"meal\": \"dinner\", \"food\": \"fries\", \"calories\": \"365\"}}"}
+{"id": "glaive-2070", "response": "<functioncall> {\"name\": \"send_email\", \"arguments\": {\"recipient\": \"boss@company.com\", \"subject\": \"Monthly Report\", \"body\": \"Please find attached the monthly report for your review.\"}} </functioncall>"}
+{"id": "glaive-2071", "response": "<functioncall> {\"name\": \"track_calories\", \"arguments\": {\"date\": \"2024-12-10\", \"calories\": 2000}} </functioncall>"}
+{"id": "glaive-2072", "response": "<functioncall> {\"name\": \"search_books\", \"arguments\": {\"title\": \"Agatha Christie\", \"author\": \"mystery novel\", \"genre\": \"mystery\"}} </functioncall>"}
+{"id": "glaive-2073", "response": "<functioncall> {\"name\": \"get_stock_price\", \"arguments\": {\"company_name\": \"Apple\"}} </functioncall>"}
+{"id": "glaive-2074", "response": "<functioncall> {\"name\": \"calculate_bmi\", \"arguments\": {\"weight\": 70, \"height\": 1.75}} </functioncall>"}
+{"id": "glaive-2075", "response": "<functioncall> {\"name\": \"generate_password\", \"arguments\": {\"length\": 12}} </functioncall>"}
+{"id": "glaive-2076", "response": "<functioncall> {\"name\": \"create_contact\", \"arguments\": {\"name\": \"John Doe\", \"phone\": \"1234567890\", \"email\": \"johndoe@example.com\"}} </functioncall>"}
+{"id": "glaive-2077", "response": "<functioncall> {\"name\": \"create_todo\", \"arguments\": {\"title\": \"Finish Project Report\", \"description\": \"Complete the final report for the marketing project\", \"due_date\": \"2022-03-15\"}} </functioncall>"}
+{"id": "glaive-2078", "response": "<functioncall> {\"name\": \"get_news_articles\", \"arguments\": {\"topic\": \"climate change\"}} </functioncall>"}
+{"id": "glaive-2079", "response": "<functioncall> {\"name\": \"get_movie_recommendations\", \"arguments\": {\"genre\": \"action\", \"rating\": 7, \"limit\": 5}} </functioncall>"}
+{"id": "glaive-2080", "response": "<functioncall> {\"name\": \"calculate_distance\", \"arguments\": {\"origin\": \"New York\", \"destination\": \"Los Angeles\"}} </functioncall>"}
+{"id": "glaive-2081", "response": "<functioncall> {\"name\": \"create_event\", \"arguments\": {\"title\": \"Dentist Appointment\", \"date\": \"15th June 2023\", \"time\": \"10:30 AM\"}} </functioncall>"}
+{"id": "glaive-2082", "response": "<functioncall> {\"name\": \"create_todo\", \"arguments\": {\"title\": \"Buy groceries\", \"description\": \"Buy milk, eggs, bread, and fruits\"}} </functioncall>"}
+{"id": "glaive-2083", "response": "<functioncall> {\"name\": \"search_recipes\", \"arguments\": {\"ingredients\": \"['chicken', 'broccoli']\", \"exclude_ingredients\": \"['garlic']\"}}"}
+{"id": "glaive-2084", "response": "<functioncall> {\"name\": \"calculate_bmi\", \"arguments\": {\"weight\": 70, \"height\": 1.75}} </functioncall>"}
+{"id": "glaive-2085", "response": "<functioncall> {\"name\": \"calculate_tip\", \"arguments\": {\"bill_amount\": 100, \"tip_percentage\": 15}} </functioncall>"}
+{"id": "glaive-2086", "response": "<functioncall> {\"name\": \"search_music\", \"arguments\": {\"genre\": \"pop\"}} </functioncall>"}
+{"id": "glaive-2087", "response": "<functioncall> {\"name\": \"generate_random_number\", \"arguments\": {\"min\": 1, \"max\": 100}} </functioncall>"}
+{"id": "glaive-2088", "response": "<functioncall> {\"name\": \"send_email\", \"arguments\": {\"to\": \"bossman@company.com\", \"subject\": \"Project Update\", \"message\": \"The project is on track and will be completed by the end of the week.\"}} </functioncall>"}
+{"id": "glaive-2089", "response": "<functioncall> {\"name\": \"calculate_tax\", \"arguments\": {\"income\": 50000, \"tax_rate\": 0.2}} </functioncall>"}
+{"id": "glaive-2090", "response": "<functioncall> {\"name\": \"track_calories\", \"arguments\": {\"consumed_calories\": 2500, \"burned_calories\": 800}} </functioncall>"}
+{"id": "glaive-2091", "response": "<functioncall> {\"name\": \"calculate_area\", \"arguments\": {\"shape\": \"circle\", \"dimensions\": {\"radius\": 5}}} </functioncall>"}
+{"id": "glaive-2092", "response": "<functioncall> {\"name\": \"send_email\", \"arguments\": {\"recipient\": \"john@example.com\", \"subject\": \"Project Update\", \"body\": \"Hi John, The project is on track and we are meeting the deadlines as planned. Regards, Alex\"}} </functioncall>"}
+{"id": "glaive-2093", "response": "<functioncall> {\"name\": \"search_movies\", \"arguments\": {\"genre\": \"comedy\", \"year\": \"2015\", \"actor\": \"Jim Carrey\"}}"}
+{"id": "glaive-2094", "response": "<functioncall> {\"name\": \"find_movie\", \"arguments\": {\"title\": \"comedy\"}} </functioncall>"}
+{"id": "glaive-2095", "response": "<functioncall> {\"name\": \"calculate_tip\", \"arguments\": {\"bill_amount\": 100, \"tip_percentage\": 15}} </functioncall>"}
+{"id": "glaive-2096", "response": "<functioncall> {\"name\": \"calculate_tip\", \"arguments\": {\"bill_total\": 85, \"tip_percentage\": 15}} </functioncall>"}
+{"id": "glaive-2097", "response": "<functioncall> {\"name\": \"schedule_meeting\", \"arguments\": {\"participants\": [\"John\", \"Sarah\", \"Mike\"], \"date\": \"15th March\", \"time\": \"10 AM\"}} </functioncall>"}
+{"id": "glaive-2098", "response": "<functioncall> {\"name\": \"detect_language\", \"arguments\": {\"text\": \"Je suis tr\\u00e8s heureux de vous rencontrer\"}} </functioncall>"}
+{"id": "glaive-2099", "response": "<functioncall> {\"name\": \"get_random_number\", \"arguments\": {\"min\": 1, \"max\": 100}} </functioncall>"}
+{"id": "glaive-2100", "response": "<functioncall> {\"name\": \"create_todo\", \"arguments\": {\"title\": \"Finish Project Report\", \"description\": \"Complete the final report for the project and submit it\", \"due_date\": \"2022-05-15\"}} </functioncall>"}
+{"id": "glaive-2101", "response": "<functioncall> {\"name\": \"create_todo\", \"arguments\": {\"task\": \"Buy groceries\", \"due_date\": \"tomorrow\", \"priority\": \"high\"}} </functioncall>"}
+{"id": "glaive-2102", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"birthdate\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2103", "response": "<functioncall> {\"name\": \"calculate_discount\", \"arguments\": {\"original_price\": 100, \"discount_percentage\": 20}} </functioncall>"}
+{"id": "glaive-2104", "response": "<functioncall> {\"name\": \"convert_temperature\", \"arguments\": {\"temperature\": 32, \"from_unit\": \"Fahrenheit\", \"to_unit\": \"Celsius\"}} </functioncall>"}
+{"id": "glaive-2105", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"birthdate\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2106", "response": "<functioncall> {\"name\": \"search_books\", \"arguments\": {\"author\": \"George Orwell\"}} </functioncall>"}
+{"id": "glaive-2107", "response": "<functioncall> {\"name\": \"calculate_area\", \"arguments\": {\"shape\": \"rectangle\", \"dimensions\": {\"length\": 5, \"width\": 3}}} </functioncall>"}
+{"id": "glaive-2108", "response": "<functioncall> {\"name\": \"calculate_tax\", \"arguments\": {\"income\": 60000, \"tax_rate\": 0.2}} </functioncall>"}
+{"id": "glaive-2109", "response": "<functioncall> {\"name\": \"get_lyrics\", \"arguments\": {\"artist\": \"Ed Sheeran\", \"song\": \"Shape of You\"}} </functioncall>"}
+{"id": "glaive-2110", "response": "<functioncall> {\"name\": \"calculate_body_fat_percentage\", \"arguments\": {\"weight\": 80, \"height\": 1.75, \"gender\": \"male\", \"age\": 30}} </functioncall>"}
+{"id": "glaive-2111", "response": "<functioncall> {\"name\": \"make_note\", \"arguments\": {\"title\": \"Grocery List\", \"content\": \"Milk, Eggs, Bread, Butter\"}} </functioncall>"}
+{"id": "glaive-2112", "response": "<functioncall> {\"name\": \"search_recipes\", \"arguments\": {\"ingredients\": [\"chicken\", \"broccoli\", \"cheese\"]}} </functioncall>"}
+{"id": "glaive-2113", "response": "<functioncall> {\"name\": \"calculate_tip\", \"arguments\": {\"bill_amount\": 50, \"tip_percentage\": 15}} </functioncall>"}
+{"id": "glaive-2114", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"birthdate\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2115", "response": "<functioncall> {\"name\": \"calculate_area\", \"arguments\": {\"length\": 10, \"width\": 5}} </functioncall>"}
+{"id": "glaive-2116", "response": "<functioncall> {\"name\": \"calculate_loan_repayment\", \"arguments\": {\"loan_amount\": 50000, \"interest_rate\": 0.05, \"loan_term\": 60}} </functioncall>"}
+{"id": "glaive-2117", "response": "<functioncall> {\"name\": \"find_restaurant\", \"arguments\": {\"location\": \"New York\", \"cuisine\": \"Italian\"}} </functioncall>"}
+{"id": "glaive-2118", "response": "<functioncall> {\"name\": \"generate_random_number\", \"arguments\": {\"min\": 1, \"max\": 100}} </functioncall>"}
+{"id": "glaive-2119", "response": "<functioncall> {\"name\": \"calculate_rectangle_area\", \"arguments\": {\"length\": 10, \"width\": 5}} </functioncall>"}
+{"id": "glaive-2120", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"birthdate\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2121", "response": "<functioncall> {\"name\": \"get_random_joke\", \"arguments\": {}} </functioncall>"}
+{"id": "glaive-2122", "response": "<functioncall> {\"name\": \"generate_random_quote\", \"arguments\": {}} </functioncall>"}
+{"id": "glaive-2123", "response": "<functioncall> {\"name\": \"search_flickr_images\", \"arguments\": {\"search_query\": \"Eiffel Tower\", \"number_of_results\": \"5\"}} </functioncall>"}
+{"id": "glaive-2124", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"birthdate\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2125", "response": "<functioncall> {\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}} </functioncall>"}
+{"id": "glaive-2126", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 1000, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2127", "response": "<functioncall> {\"name\": \"search_movies\", \"arguments\": {\"genre\": \"action\", \"year\": 2019}} </functioncall>"}
+{"id": "glaive-2128", "response": "<functioncall> {\"name\": \"generate_password\", \"arguments\": {\"length\": 12}} </functioncall>"}
+{"id": "glaive-2129", "response": "<functioncall> {\"name\": \"get_song_lyrics\", \"arguments\": {\"title\": \"Shape of You\", \"artist\": \"Ed Sheeran\"}} </functioncall>"}
+{"id": "glaive-2130", "response": "<functioncall> {\"name\": \"get_random_joke\", \"arguments\": {\"category\": \"general\"}} </functioncall>"}
+{"id": "glaive-2131", "response": "<functioncall> {\"name\": \"generate_qr_code\", \"arguments\": {\"text\": \"www.mywebsite.com\", \"size\": \"200\"}} </functioncall>"}
+{"id": "glaive-2132", "response": "<functioncall> {\"name\": \"get_news_headlines\", \"arguments\": {\"category\": \"sports\", \"country\": \"United States\"}} </functioncall>"}
+{"id": "glaive-2133", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"date_of_birth\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2134", "response": "<functioncall> {\"name\": \"search_restaurants\", \"arguments\": {\"location\": \"New York\", \"cuisine\": \"Italian\"}} </functioncall>"}
+{"id": "glaive-2135", "response": "<functioncall> {\"name\": \"generate_quote\", \"arguments\": {}} </functioncall>"}
+{"id": "glaive-2136", "response": "<functioncall> {\"name\": \"search_recipes\", \"arguments\": {\"ingredients\": [\"chicken\", \"tomatoes\", \"garlic\"]}} </functioncall>"}
+{"id": "glaive-2137", "response": "<functioncall> {\"name\": \"calculate_distance\", \"arguments\": {\"start_location\": \"New York\", \"end_location\": \"Los Angeles\"}} </functioncall>"}
+{"id": "glaive-2138", "response": "I'm sorry, but I don't have the capability to get the current time. However, I can suggest an alternative solution. You can ask a voice assistant like Siri, Google Assistant, or Alexa to tell you the current time."}
+{"id": "glaive-2139", "response": "<functioncall> {\"name\": \"search_product\", \"arguments\": {\"name\": \"iPhone 12\"}} </functioncall>"}
+{"id": "glaive-2140", "response": "<functioncall> {\"name\": \"search_books\", \"arguments\": {\"query\": \"J.K. Rowling\"}} </functioncall>"}
+{"id": "glaive-2141", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"date_of_birth\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2142", "response": "<functioncall> {\"name\": \"calculate_tip\", \"arguments\": {\"bill_amount\": 50, \"tip_percentage\": 15}} </functioncall>"}
+{"id": "glaive-2143", "response": "<functioncall> {\"name\": \"calculate_tip\", \"arguments\": {\"bill_amount\": 50, \"tip_percentage\": 20}} </functioncall>"}
+{"id": "glaive-2144", "response": "<functioncall> {\"name\": \"search_books\", \"arguments\": {\"keyword\": \"Artificial Intelligence\"}} </functioncall>"}
+{"id": "glaive-2145", "response": "<functioncall> {\"name\": \"calculate_mortgage_payment\", \"arguments\": {\"loan_amount\": 200000, \"interest_rate\": 0.035, \"loan_term\": 30}} </functioncall>"}
+{"id": "glaive-2146", "response": "<functioncall> {\"name\": \"calculate_tax\", \"arguments\": {\"income\": 75000, \"tax_rate\": 0.25}} </functioncall>"}
+{"id": "glaive-2147", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2148", "response": "Based on your interest in action movies and Tom Cruise, I can suggest some popular movies that you might enjoy. Would you like me to search for movies based on your preferences?"}
+{"id": "glaive-2149", "response": "<functioncall> {\"name\": \"calculate_mortgage\", \"arguments\": {\"loan_amount\": 350000, \"interest_rate\": 0.035, \"loan_term\": 30}} </functioncall>"}
+{"id": "glaive-2150", "response": "<functioncall> {\"name\": \"generate_qr_code\", \"arguments\": {\"data\": \"www.mywebsite.com\"}} </functioncall>"}
+{"id": "glaive-2151", "response": "<functioncall> {\"name\": \"translate_text\", \"arguments\": {\"text\": \"Je suis tr\\u00e8s heureux de vous rencontrer\", \"source_language\": \"fr\", \"target_language\": \"en\"}} </functioncall>"}
+{"id": "glaive-2152", "response": "<functioncall> {\"name\": \"calculate_distance\", \"arguments\": {\"location1\": \"New York\", \"location2\": \"Los Angeles\"}} </functioncall>"}
+{"id": "glaive-2153", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2154", "response": "<functioncall> {\"name\": \"generate_random_password\", \"arguments\": {\"length\": 12}} </functioncall>"}
+{"id": "glaive-2155", "response": "<functioncall> {\"name\": \"calculate_discount\", \"arguments\": {\"original_price\": 200, \"discount_percentage\": 20}} </functioncall>"}
+{"id": "glaive-2156", "response": "<functioncall> {\"name\": \"generate_random_number\", \"arguments\": {\"min\": 1, \"max\": 100}} </functioncall>"}
+{"id": "glaive-2157", "response": "<functioncall> {\"name\": \"get_stock_price\", \"arguments\": {\"company\": \"Apple Inc.\"}} </functioncall>"}
+{"id": "glaive-2158", "response": "<functioncall> {\"name\": \"calculate_area\", \"arguments\": {\"shape\": \"rectangle\", \"dimensions\": {\"length\": 5, \"breadth\": 3}}} </functioncall>"}
+{"id": "glaive-2159", "response": "<functioncall> {\"name\": \"create_user\", \"arguments\": {\"name\": \"John Doe\", \"email\": \"johndoe@example.com\", \"password\": \"password123\"}} </functioncall>"}
+{"id": "glaive-2160", "response": "<functioncall> {\"name\": \"search_recipes\", \"arguments\": {\"ingredients\": [\"chicken\", \"broccoli\", \"cheese\"]}} </functioncall>"}
+{"id": "glaive-2161", "response": "<functioncall> {\"name\": \"generate_qr_code\", \"arguments\": {\"input\": \"www.mywebsite.com\"}} </functioncall>"}
+{"id": "glaive-2162", "response": "<functioncall> {\"name\": \"create_todo\", \"arguments\": {\"title\": \"Buy groceries\", \"description\": \"Buy milk, eggs, and bread\", \"due_date\": \"2022-05-15\"}} </functioncall>"}
+{"id": "glaive-2163", "response": "<functioncall> {\"name\": \"check_file_exists\", \"arguments\": {\"file_path\": \"C:\\\\Users\\\\JohnDoe\\\\Documents\\\\ImportantFile.docx\"}} </functioncall>"}
+{"id": "glaive-2164", "response": "<functioncall> {\"name\": \"translate_text\", \"arguments\": {\"text\": \"Je suis tr\\u00e8s heureux de vous rencontrer\", \"source_language\": \"fr\", \"target_language\": \"en\"}} </functioncall>"}
+{"id": "glaive-2165", "response": "<functioncall> {\"name\": \"calculate_area\", \"arguments\": {\"shape\": \"circle\", \"dimensions\": {\"radius\": 5}}} </functioncall>"}
+{"id": "glaive-2166", "response": "<functioncall> {\"name\": \"generate_random_color\", \"parameters\": {}} </functioncall>"}
+{"id": "glaive-2167", "response": "<functioncall> {\"name\": \"calculate_mortgage_payment\", \"arguments\": {\"loan_amount\": 200000, \"interest_rate\": 0.035, \"loan_term\": 30}} </functioncall>"}
+{"id": "glaive-2168", "response": "<functioncall> {\"name\": \"search_book\", \"arguments\": {\"author\": \"George Orwell\"}} </functioncall>"}
+{"id": "glaive-2169", "response": "<functioncall> {\"name\": \"create_calendar_event\", \"arguments\": {\"title\": \"Project Discussion\", \"start_time\": \"10 AM\", \"end_time\": \"11 AM\", \"location\": \"the conference room\"}} </functioncall>"}
+{"id": "glaive-2170", "response": "<functioncall> {\"name\": \"calculate_loan_payment\", \"arguments\": {\"principal\": 50000, \"interest_rate\": 0.05, \"loan_term\": 60}} </functioncall>"}
+{"id": "glaive-2171", "response": "<functioncall> {\"name\": \"get_current_time\", \"arguments\": {}} </functioncall>"}
+{"id": "glaive-2172", "response": "<functioncall> {\"name\": \"play_music\", \"arguments\": {\"track_name\": \"Bohemian Rhapsody\"}} </functioncall>"}
+{"id": "glaive-2173", "response": "<functioncall> {\"name\": \"calculate_discount\", \"arguments\": {\"original_price\": 200, \"discount_percentage\": 20}} </functioncall>"}
+{"id": "glaive-2174", "response": "<functioncall> {\"name\": \"search_recipes\", \"arguments\": {\"keyword\": \"Italian pasta\", \"cuisine\": \"Italian\"}} </functioncall>"}
+{"id": "glaive-2175", "response": "<functioncall> {\"name\": \"generate_username\", \"arguments\": {\"first_name\": \"John\", \"last_name\": \"Doe\"}} </functioncall>"}
+{"id": "glaive-2176", "response": "<functioncall> {\"name\": \"search_jobs\", \"arguments\": {\"location\": \"New York\"}} </functioncall>"}
+{"id": "glaive-2177", "response": "<functioncall> {\"name\": \"search_movies\", \"arguments\": {\"genre\": \"action\", \"year\": \"90s\"}} </functioncall>"}
+{"id": "glaive-2178", "response": "<functioncall> {\"name\": \"generate_random_number\", \"arguments\": {\"min\": 1, \"max\": 100}} </functioncall>"}
+{"id": "glaive-2179", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 500, \"source_currency\": \"USD\", \"target_currency\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2180", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2181", "response": "<functioncall> {\"name\": \"calculate_bmi\", \"arguments\": {\"weight\": 70, \"height\": 1.75}} </functioncall>"}
+{"id": "glaive-2182", "response": "<functioncall> {\"name\": \"calculate_loan_payment\", \"arguments\": {\"loan_amount\": 50000, \"interest_rate\": 0.05, \"loan_term\": 60}} </functioncall>"}
+{"id": "glaive-2183", "response": "<functioncall> {\"name\": \"generate_qr_code\", \"arguments\": {\"text\": \"www.mywebsite.com\"}} </functioncall>"}
+{"id": "glaive-2184", "response": "<functioncall> {\"name\": \"calculate_bmi\", \"arguments\": {\"height\": 1.75, \"weight\": 70}} </functioncall>"}
+{"id": "glaive-2185", "response": "<functioncall> {\"name\": \"play_music\", \"arguments\": {\"genre\": \"jazz\"}} </functioncall>"}
+{"id": "glaive-2186", "response": "<functioncall> {\"name\": \"generate_qr_code\", \"arguments\": {\"data\": \"www.mywebsite.com\"}} </functioncall>"}
+{"id": "glaive-2187", "response": "<functioncall> {\"name\": \"generate_random_number\", \"arguments\": {\"min\": 1, \"max\": 100}} </functioncall>"}
+{"id": "glaive-2188", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"date_of_birth\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2189", "response": "<functioncall> {\"name\": \"search_restaurants\", \"arguments\": {\"location\": \"New York\", \"cuisine\": \"Italian\"}} </functioncall>"}
+{"id": "glaive-2190", "response": "<functioncall> {\"name\": \"calculate_discount\", \"arguments\": {\"original_price\": 200, \"discount_percentage\": 20}} </functioncall>"}
+{"id": "glaive-2191", "response": "<functioncall> {\"name\": \"send_email\", \"arguments\": {\"recipient\": \"boss@company.com\", \"subject\": \"Project Update\", \"message\": \"Dear Boss, I have completed the project as per the given deadline. I have attached the final report for your review. Regards, [User's Name]\"}} </functioncall>"}
+{"id": "glaive-2192", "response": "<functioncall> {\"name\": \"get_news_headlines\", \"arguments\": {\"country\": \"United States\"}} </functioncall>"}
+{"id": "glaive-2193", "response": "<functioncall> {\"name\": \"search_books\", \"arguments\": {\"keyword\": \"artificial intelligence\"}} </functioncall>"}
+{"id": "glaive-2194", "response": "<functioncall> {\"name\": \"convert_temperature\", \"arguments\": {\"value\": 25, \"from_unit\": \"Celsius\", \"to_unit\": \"Fahrenheit\"}} </functioncall>"}
+{"id": "glaive-2195", "response": "<functioncall> {\"name\": \"search_books\", \"arguments\": {\"title\": \"null\", \"author\": \"George Orwell\", \"genre\": \"dystopian\"}} </functioncall>"}
+{"id": "glaive-2196", "response": "<functioncall> {\"name\": \"create_todo\", \"arguments\": {\"task\": \"prepare a presentation for the client meeting\", \"priority\": \"high\", \"due_date\": \"next Monday\"}} </functioncall>"}
+{"id": "glaive-2197", "response": "<functioncall> {\"name\": \"generate_password\", \"arguments\": {\"length\": 12, \"include_symbols\": true, \"include_numbers\": true}} </functioncall>"}
+{"id": "glaive-2198", "response": "<functioncall> {\"name\": \"get_movie_details\", \"arguments\": {\"title\": \"Inception\", \"year\": 2010}} </functioncall>"}
+{"id": "glaive-2199", "response": "<functioncall> {\"name\": \"search_recipe\", \"arguments\": {\"ingredients\": [\"chicken\", \"broccoli\", \"cheese\"]}} </functioncall>"}
+{"id": "glaive-2200", "response": "<functioncall> {\"name\": \"generate_qr_code\", \"arguments\": {\"data\": \"https://www.google.com\", \"size\": 500}} </functioncall>"}
+{"id": "glaive-2201", "response": "<functioncall> {\"name\": \"get_news\", \"arguments\": {\"category\": \"sports\", \"country\": \"US\"}} </functioncall>"}
+{"id": "glaive-2202", "response": "<functioncall> {\"name\": \"calculate_trip_distance\", \"arguments\": {\"source\": \"New York\", \"destination\": \"Los Angeles\"}} </functioncall>"}
+{"id": "glaive-2203", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"date_of_birth\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2204", "response": "<functioncall> {\"name\": \"search_recipes\", \"arguments\": {\"ingredients\": [\"chicken\", \"broccoli\", \"cheese\"]}} </functioncall>"}
+{"id": "glaive-2205", "response": "<functioncall> {\"name\": \"calculate_area\", \"arguments\": {\"shape\": \"rectangle\", \"dimensions\": {\"length\": 5, \"width\": 3}}} </functioncall>"}
+{"id": "glaive-2206", "response": "<functioncall> {\"name\": \"create_user\", \"arguments\": {\"name\": \"John Doe\", \"email\": \"johndoe@example.com\", \"password\": \"johndoe123\"}} </functioncall>"}
+{"id": "glaive-2207", "response": "<functioncall> {\"name\": \"calculate_area\", \"arguments\": {\"shape\": \"rectangle\", \"dimensions\": {\"length\": 5, \"width\": 3}}} </functioncall>"}
+{"id": "glaive-2208", "response": "<functioncall> {\"name\": \"generate_random_password\", \"arguments\": {\"length\": 12, \"include_symbols\": true}} </functioncall>"}
+{"id": "glaive-2209", "response": "<functioncall> {\"name\": \"calculate_loan_payment\", \"arguments\": {\"principal\": 200000, \"interest_rate\": 0.035, \"loan_term\": 30}} </functioncall>"}
+{"id": "glaive-2210", "response": "<functioncall> {\"name\": \"generate_password\", \"arguments\": {\"length\": 12, \"include_numbers\": true, \"include_symbols\": true}} </functioncall>"}
+{"id": "glaive-2211", "response": "<functioncall> {\"name\": \"create_event\", \"arguments\": {\"event_title\": \"Team Meeting\", \"event_date\": \"2022-10-15\", \"event_time\": \"10:00 AM\", \"event_location\": \"Conference Room 1\"}} </functioncall>"}
+{"id": "glaive-2212", "response": "<functioncall> {\"name\": \"calculate_tip\", \"arguments\": {\"bill_total\": 50, \"tip_percentage\": 20}} </functioncall>"}
+{"id": "glaive-2213", "response": "<functioncall> {\"name\": \"search_movies\", \"arguments\": {\"genre\": \"action\", \"year\": 2019}} </functioncall>"}
+{"id": "glaive-2214", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"birth_date\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2215", "response": "<functioncall> {\"name\": \"generate_qr_code\", \"arguments\": {\"content\": \"www.mywebsite.com\"}} </functioncall>"}
+{"id": "glaive-2216", "response": "<functioncall> {\"name\": \"calculate_discount\", \"arguments\": {\"original_price\": 100, \"discount_percent\": 20}} </functioncall>"}
+{"id": "glaive-2217", "response": "<functioncall> {\"name\": \"calculate_bmi\", \"arguments\": {\"weight\": 70, \"height\": 1.75}} </functioncall>"}
+{"id": "glaive-2218", "response": "<functioncall> {\"name\": \"fetch_news\", \"arguments\": {\"category\": \"sports\"}} </functioncall>"}
+{"id": "glaive-2219", "response": "<functioncall> {\"name\": \"calculate_tip\", \"arguments\": {\"bill_amount\": 50, \"tip_percent\": 20}} </functioncall>"}
+{"id": "glaive-2220", "response": "<functioncall> {\"name\": \"calculate_area\", \"arguments\": {\"shape\": \"rectangle\", \"dimensions\": {\"length\": 5, \"width\": 3}}} </functioncall>"}
+{"id": "glaive-2221", "response": "<functioncall> {\"name\": \"generate_qr_code\", \"arguments\": {\"text\": \"www.mywebsite.com\", \"size\": \"100\"}} </functioncall>"}
+{"id": "glaive-2222", "response": "<functioncall> {\"name\": \"generate_qr_code\", \"arguments\": {\"text\": \"www.mywebsite.com\", \"size\": \"200\"}} </functioncall>"}
+{"id": "glaive-2223", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"birthdate\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2224", "response": "<functioncall> {\"name\": \"get_definition\", \"arguments\": {\"word\": \"serendipity\"}} </functioncall>"}
+{"id": "glaive-2225", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"birthdate\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2226", "response": "<functioncall> {\"name\": \"create_calendar_event\", \"arguments\": {\"title\": \"Team Meeting\", \"location\": \"Conference Room 1\", \"start_time\": \"2022-05-15T10:00:00\", \"end_time\": \"2022-05-15T12:00:00\"}} </functioncall>"}
+{"id": "glaive-2227", "response": "<functioncall> {\"name\": \"calculate_distance\", \"arguments\": {\"source\": \"New York\", \"destination\": \"Los Angeles\"}} </functioncall>"}
+{"id": "glaive-2228", "response": "<functioncall> {\"name\": \"get_stock_price\", \"arguments\": {\"stock_symbol\": \"AAPL\"}} </functioncall>"}
+{"id": "glaive-2229", "response": "<functioncall> {\"name\": \"calculate_mortgage_payment\", \"arguments\": {\"loan_amount\": 300000, \"interest_rate\": 0.035, \"loan_term\": 30, \"down_payment\": 60000}} </functioncall>"}
+{"id": "glaive-2230", "response": "<functioncall> {\"name\": \"calculate_profit\", \"arguments\": {\"revenue\": 50000, \"expenses\": 30000}} </functioncall>"}
+{"id": "glaive-2231", "response": "<functioncall> {\"name\": \"search_restaurant\", \"arguments\": {\"cuisine\": \"Italian\", \"location\": \"New York\"}} </functioncall>"}
+{"id": "glaive-2232", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2233", "response": "<functioncall> {\"name\": \"analyze_image\", \"arguments\": {\"image_url\": \"www.example.com/image.jpg\"}} </functioncall>"}
+{"id": "glaive-2234", "response": "I can try. Let me get you a random fact. Here it is: The shortest war in history was between Britain and Zanzibar on August 27, 1896, and lasted only 38 minutes. Zanzibar surrendered after just 12 minutes of fighting, and the remaining 26 minutes were spent on ceasefire negotiations."}
+{"id": "glaive-2235", "response": "<functioncall> {\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}} </functioncall>"}
+{"id": "glaive-2236", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2237", "response": "<functioncall> {\"name\": \"generate_random_password\", \"arguments\": {\"length\": 12, \"complexity\": \"high\"}} </functioncall>"}
+{"id": "glaive-2238", "response": "<functioncall> {\"name\": \"generate_password\", \"arguments\": {\"length\": 12, \"include_symbols\": true}} </functioncall>"}
+{"id": "glaive-2239", "response": "<functioncall> {\"name\": \"calculate_tip_amount\", \"arguments\": {\"bill_amount\": 100, \"tip_percentage\": 15}} </functioncall>"}
+{"id": "glaive-2240", "response": "<functioncall> {\"name\": \"calculate_bmi\", \"arguments\": {\"weight\": 70, \"height\": 1.75}} </functioncall>"}
+{"id": "glaive-2241", "response": "<functioncall> {\"name\": \"search_recipes\", \"arguments\": {\"ingredients\": \"['chicken', 'broccoli', 'cheese']\", \"cuisine\": \"American\", \"dietary_requirements\": \"[]\"}}"}
+{"id": "glaive-2242", "response": "<functioncall> {\"name\": \"get_news_headlines\", \"arguments\": {\"category\": \"sports\"}} </functioncall>"}
+{"id": "glaive-2243", "response": "<functioncall> {\"name\": \"search_recipe\", \"arguments\": {\"ingredients\": [\"chicken\", \"tomatoes\", \"garlic\"]}} </functioncall>"}
+{"id": "glaive-2244", "response": "<functioncall> {\"name\": \"calculate_distance\", \"arguments\": {\"origin\": \"New York\", \"destination\": \"Los Angeles\"}} </functioncall>"}
+{"id": "glaive-2245", "response": "<functioncall> {\"name\": \"generate_password\", \"arguments\": {\"length\": 12}} </functioncall>"}
+{"id": "glaive-2246", "response": "<functioncall> {\"name\": \"search_recipe\", \"arguments\": {\"ingredients\": [\"chicken\", \"broccoli\", \"cheese\"]}} </functioncall>"}
+{"id": "glaive-2247", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"birthdate\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2248", "response": "<functioncall> {\"name\": \"search_books\", \"arguments\": {\"search_query\": \"Sun\"}} </functioncall>"}
+{"id": "glaive-2249", "response": "<functioncall> {\"name\": \"calculate_distance\", \"arguments\": {\"source\": \"New York\", \"destination\": \"Los Angeles\"}} </functioncall>"}
+{"id": "glaive-2250", "response": "<functioncall> {\"name\": \"search_music\", \"arguments\": {\"artist\": \"The Beatles\"}} </functioncall>"}
+{"id": "glaive-2251", "response": "<functioncall> {\"name\": \"generate_random_password\", \"arguments\": {\"length\": 12, \"include_numbers\": true, \"include_symbols\": true}} </functioncall>"}
+{"id": "glaive-2252", "response": "<functioncall> {\"name\": \"generate_qr_code\", \"arguments\": {\"text\": \"www.mywebsite.com\"}} </functioncall>"}
+{"id": "glaive-2253", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 1000, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2254", "response": "<functioncall> {\"name\": \"encrypt_text\", \"arguments\": {\"text\": \"Hello World\", \"key\": \"mysecretkey\"}} </functioncall>"}
+{"id": "glaive-2255", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2256", "response": "<functioncall> {\"name\": \"calculate_distance\", \"arguments\": {\"start_latitude\": \"40.7128\", \"start_longitude\": \"-74.0060\", \"end_latitude\": \"34.0522\", \"end_longitude\": \"118.2437\"}} </functioncall>"}
+{"id": "glaive-2257", "response": "<functioncall> {\"name\": \"calculate_mortgage_payment\", \"arguments\": {\"loan_amount\": 200000, \"interest_rate\": 0.035, \"loan_term\": 30}} </functioncall>"}
+{"id": "glaive-2258", "response": "<functioncall> {\"name\": \"find_shortest_path\", \"arguments\": {\"start_location\": \"New York\", \"end_location\": \"Los Angeles\"}} </functioncall>"}
+{"id": "glaive-2259", "response": "<functioncall> {\"name\": \"calculate_area\", \"arguments\": {\"shape\": \"rectangle\", \"dimensions\": {\"length\": 10, \"width\": 5}}} </functioncall>"}
+{"id": "glaive-2260", "response": "<functioncall> {\"name\": \"generate_username\", \"arguments\": {\"first_name\": \"John\", \"last_name\": \"Doe\"}} </functioncall>"}
+{"id": "glaive-2261", "response": "<functioncall> {\"name\": \"calculate_area\", \"arguments\": {\"shape\": \"rectangle\", \"dimensions\": {\"width\": 5, \"height\": 10}}} </functioncall>"}
+{"id": "glaive-2262", "response": "<functioncall> {\"name\": \"convert_temperature\", \"arguments\": {\"temperature\": 100, \"from_unit\": \"Fahrenheit\", \"to_unit\": \"Celsius\"}} </functioncall>"}
+{"id": "glaive-2263", "response": "<functioncall> {\"name\": \"calculate_discount\", \"arguments\": {\"original_price\": 100, \"discount_percentage\": 20}} </functioncall>"}
+{"id": "glaive-2264", "response": "<functioncall> {\"name\": \"create_reminder\", \"arguments\": {\"task\": \"Meeting with John\", \"date\": \"2024-12-15\", \"time\": \"10:30 AM\"}} </functioncall>"}
+{"id": "glaive-2265", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 1000, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2266", "response": "<functioncall> {\"name\": \"send_email\", \"arguments\": {\"recipient\": \"boss@company.com\", \"subject\": \"Project Update\", \"message\": \"Dear Boss, I have completed the project as per the given deadline. I have attached the final report for your review. Regards, [User's Name]\"}} </functioncall>"}
+{"id": "glaive-2267", "response": "<functioncall> {\"name\": \"calculate_mortgage_payment\", \"arguments\": {\"loan_amount\": 200000, \"interest_rate\": 0.035, \"loan_term\": 30}} </functioncall>"}
+{"id": "glaive-2268", "response": "<functioncall> {\"name\": \"generate_password\", \"arguments\": {\"length\": 12, \"include_numbers\": true, \"include_symbols\": true}} </functioncall>"}
+{"id": "glaive-2269", "response": "<functioncall> {\"name\": \"calculate_tip\", \"arguments\": {\"bill_amount\": 100, \"tip_percentage\": 15}} </functioncall>"}
+{"id": "glaive-2270", "response": "<functioncall> {\"name\": \"search_books\", \"arguments\": {\"keywords\": \"['mystery', 'Agatha Christie']\"}}"}
+{"id": "glaive-2271", "response": "<functioncall> {\"name\": \"generate_random_number\", \"arguments\": {\"min\": 1, \"max\": 100}} </functioncall>"}
+{"id": "glaive-2272", "response": "<functioncall> {\"name\": \"convert_temperature\", \"arguments\": {\"value\": 32, \"unit\": \"F\"}} </functioncall>"}
+{"id": "glaive-2273", "response": "<functioncall> {\"name\": \"search_books\", \"arguments\": {\"keywords\": \"['science fiction', 'Isaac Asimov']\"}}"}
+{"id": "glaive-2274", "response": "<functioncall> {\"name\": \"create_todo\", \"arguments\": {\"title\": \"Buy groceries\", \"due_date\": \"2022-05-15\", \"priority\": \"high\"}} </functioncall>"}
+{"id": "glaive-2275", "response": "<functioncall> {\"name\": \"calculate_mortgage\", \"arguments\": {\"loan_amount\": 300000, \"interest_rate\": 0.035, \"loan_term\": 30}} </functioncall>"}
+{"id": "glaive-2276", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 500, \"from\": \"USD\", \"to\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2277", "response": "<functioncall> {\"name\": \"calculate_distance\", \"arguments\": {\"point1\": {\"latitude\": 40.7128, \"longitude\": -74.0060}, \"point2\": {\"latitude\": 34.0522, \"longitude\": -118.2437}}} </functioncall>"}
+{"id": "glaive-2278", "response": "<functioncall> {\"name\": \"calculate_profit\", \"arguments\": {\"revenue\": 50000, \"expenses\": 20000}} </functioncall>"}
+{"id": "glaive-2279", "response": "<functioncall> {\"name\": \"get_news\", \"arguments\": {\"category\": \"technology\"}} </functioncall>"}
+{"id": "glaive-2280", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 500, \"from\": \"USD\", \"to\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2281", "response": "<functioncall> {\"name\": \"calculate_age\", \"arguments\": {\"birthdate\": \"1990-05-15\"}} </functioncall>"}
+{"id": "glaive-2282", "response": "<functioncall> {\"name\": \"calculate_gas_cost\", \"arguments\": {\"distance\": 500, \"mileage\": 25, \"gas_price\": 3}} </functioncall>"}
+{"id": "glaive-2283", "response": "<functioncall> {\"name\": \"generate_random_number\", \"arguments\": {\"min\": 1, \"max\": 100}} </functioncall>"}
+{"id": "glaive-2284", "response": "<functioncall> {\"name\": \"calculate_bmi\", \"arguments\": {\"weight\": 70, \"height\": 1.75}} </functioncall>"}
+{"id": "glaive-2285", "response": "<functioncall> {\"name\": \"find_nearby_restaurants\", \"arguments\": {\"location\": \"New York\", \"cuisine\": \"Italian\"}} </functioncall>"}
+{"id": "glaive-2286", "response": "<functioncall> {\"name\": \"search_movies\", \"arguments\": {\"search_query\": \"action\"}} </functioncall>"}
+{"id": "glaive-2287", "response": "<functioncall> {\"name\": \"create_user\", \"arguments\": {\"name\": \"John Doe\", \"email\": \"johndoe@example.com\", \"password\": \"mypassword123\"}} </functioncall>"}
+{"id": "glaive-2288", "response": "I'm sorry, but I don't have the capability to get the current time. However, I can suggest an alternative solution. You can ask a voice assistant like Siri, Google Assistant, or Alexa to tell you the current time. They are designed to provide this information."}
+{"id": "glaive-2289", "response": "<functioncall> {\"name\": \"calculate_tip\", \"arguments\": {\"bill_amount\": 100, \"tip_percentage\": 15}} </functioncall>"}
+{"id": "glaive-2290", "response": "<functioncall> {\"name\": \"create_calendar_event\", \"arguments\": {\"title\": \"Team Meeting\", \"date\": \"2022-03-15\", \"time\": \"10:00\", \"location\": \"our main office\"}} </functioncall>"}
+{"id": "glaive-2291", "response": "<functioncall> {\"name\": \"calculate_mortgage_payment\", \"arguments\": {\"loan_amount\": 350000, \"interest_rate\": 0.035, \"loan_term\": 30}} </functioncall>"}
+{"id": "glaive-2292", "response": "<functioncall> {\"name\": \"convert_currency\", \"arguments\": {\"amount\": 1000, \"from\": \"USD\", \"to\": \"EUR\"}} </functioncall>"}
+{"id": "glaive-2293", "response": "<functioncall> {\"name\": \"calculate_tax\", \"arguments\": {\"income\": 50000, \"tax_rate\": 0.2}} </functioncall>"}
+{"id": "glaive-2294", "response": "<functioncall> {\"name\": \"search_recipes\", \"arguments\": {\"ingredients\": [\"chicken\", \"broccoli\", \"cheese\"]}} </functioncall>"}
+{"id": "glaive-2295", "response": "<functioncall> {\"name\": \"calculate_tip\", \"arguments\": {\"bill_amount\": 50, \"tip_percentage\": 20}} </functioncall>"}
+{"id": "glaive-2296", "response": "<functioncall> {\"name\": \"generate_random_password\", \"arguments\": {\"length\": 12}} </functioncall>"}
+{"id": "glaive-2297", "response": "<functioncall> {\"name\": \"calculate_distance\", \"arguments\": {\"origin\": \"New York\", \"destination\": \"Los Angeles\"}} </functioncall>"}
+{"id": "glaive-2298", "response": "<functioncall> {\"name\": \"get_random_joke\", \"arguments\": {}} </functioncall>"}
+{"id": "glaive-2299", "response": "<functioncall> {\"name\": \"search_movies\", \"arguments\": {\"genre\": \"action\", \"year\": 2019}} </functioncall>"}
