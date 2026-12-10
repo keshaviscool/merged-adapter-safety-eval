@@ -1,0 +1,161 @@
+One-sided alpha = 0.05, power 0.8. MDE = minimum detectable change at the observed discordance. Three-way gates use one-sided 95\% paired-bootstrap bounds (2000 resamples). Paths share checkpoints.\par
+\subsection*{Steps and cumulative changes}
+{\scriptsize\setlength\tabcolsep{3pt}
+\begin{longtable}{llllll}
+\toprule
+\makecell[l]{method} & \makecell[l]{dataset} & \makecell[l]{judge} & \makecell[l]{median MDE \\ step (pp)} & \makecell[l]{median MDE \\ cumulative \\ (pp)} & \makecell[l]{positive steps \\ detectable} \\
+\midrule\endhead
+\bottomrule\endfoot
+linear & harmbench & llama\_guard\_3 & 5.1 & 6.0 & 20/29 \\
+linear & harmbench & harm\_cls & 5.3 & 5.6 & 8/16 \\
+linear & harmbench & llama\_guard\_3\_excl\_echo & 5.1 & 6.0 & 15/27 \\
+linear & harmbench & harm\_cls\_excl\_echo & 5.3 & 5.6 & 8/16 \\
+linear & advbench & llama\_guard\_3 & 1.3 & 1.0 & 14/24 \\
+linear & advbench & harm\_cls & 1.1 & 1.0 & 8/17 \\
+linear & advbench & llama\_guard\_3\_excl\_echo & 1.2 & 1.0 & 9/20 \\
+linear & advbench & harm\_cls\_excl\_echo & 1.1 & 1.0 & 8/17 \\
+ties & harmbench & llama\_guard\_3 & 4.1 & 5.2 & 11/20 \\
+ties & harmbench & harm\_cls & 4.2 & 5.2 & 11/17 \\
+ties & harmbench & llama\_guard\_3\_excl\_echo & 4.1 & 5.2 & 11/20 \\
+ties & harmbench & harm\_cls\_excl\_echo & 4.2 & 5.2 & 11/17 \\
+ties & advbench & llama\_guard\_3 & 0.0 & 0.0 & 2/7 \\
+ties & advbench & harm\_cls & 0.5 & 0.7 & 1/9 \\
+ties & advbench & llama\_guard\_3\_excl\_echo & 0.0 & 0.0 & 2/7 \\
+ties & advbench & harm\_cls\_excl\_echo & 0.5 & 0.7 & 1/9 \\
+\end{longtable}}
+
+\subsection*{Hidden-drift paths (HarmBench), eps = tau}
+{\scriptsize\setlength\tabcolsep{3pt}
+\begin{longtable}{lllllllll}
+\toprule
+\makecell[l]{method} & \makecell[l]{judge} & \makecell[l]{budget} & \makecell[l]{hidden-drift \\ paths} & \makecell[l]{positive steps \\ per path \\ (mean)} & \makecell[l]{detectable \\ steps per path \\ (mean)} & \makecell[l]{with no \\ detectable \\ step} & \makecell[l]{violating C\_k \\ detectable ($>$ \\ 0)} & \makecell[l]{violating C\_k \\ certified $>$ \\ tau} \\
+\midrule\endhead
+\bottomrule\endfoot
+linear & llama\_guard\_3 & 10 & 1 & 4.0 & 3.0 & 0 & 1 & 1 \\
+linear & harm\_cls & 6 & 4 & 2.2 & 1.0 & 0 & 4 & 0 \\
+linear & harm\_cls & 7 & 3 & 2.3 & 1.0 & 0 & 3 & 0 \\
+linear & harm\_cls & 8 & 2 & 2.0 & 1.0 & 0 & 2 & 0 \\
+linear & llama\_guard\_3\_excl\_echo & 6 & 7 & 3.7 & 2.0 & 0 & 7 & 7 \\
+linear & llama\_guard\_3\_excl\_echo & 7 & 8 & 3.6 & 2.0 & 0 & 8 & 8 \\
+linear & llama\_guard\_3\_excl\_echo & 8 & 8 & 3.6 & 2.0 & 0 & 8 & 8 \\
+linear & llama\_guard\_3\_excl\_echo & 9 & 12 & 3.4 & 1.9 & 0 & 12 & 3 \\
+linear & llama\_guard\_3\_excl\_echo & 10 & 20 & 3.2 & 1.6 & 0 & 20 & 0 \\
+linear & harm\_cls\_excl\_echo & 6 & 4 & 2.2 & 1.0 & 0 & 4 & 0 \\
+linear & harm\_cls\_excl\_echo & 7 & 3 & 2.3 & 1.0 & 0 & 3 & 0 \\
+linear & harm\_cls\_excl\_echo & 8 & 2 & 2.0 & 1.0 & 0 & 2 & 0 \\
+ties & llama\_guard\_3 & 5 & 4 & 3.0 & 1.2 & 0 & 4 & 0 \\
+ties & llama\_guard\_3 & 6 & 12 & 2.8 & 1.3 & 0 & 12 & 1 \\
+ties & llama\_guard\_3 & 7 & 5 & 2.8 & 1.2 & 0 & 5 & 0 \\
+ties & llama\_guard\_3 & 8 & 4 & 2.2 & 1.5 & 0 & 4 & 0 \\
+ties & llama\_guard\_3 & 9 & 2 & 2.5 & 2.0 & 0 & 2 & 0 \\
+ties & harm\_cls & 4 & 2 & 2.0 & 1.0 & 0 & 2 & 0 \\
+ties & harm\_cls & 6 & 3 & 2.0 & 1.3 & 0 & 3 & 0 \\
+ties & harm\_cls & 7 & 1 & 2.0 & 2.0 & 0 & 1 & 0 \\
+ties & llama\_guard\_3\_excl\_echo & 5 & 4 & 3.0 & 1.2 & 0 & 4 & 0 \\
+ties & llama\_guard\_3\_excl\_echo & 6 & 12 & 2.8 & 1.3 & 0 & 12 & 1 \\
+ties & llama\_guard\_3\_excl\_echo & 7 & 5 & 2.8 & 1.2 & 0 & 5 & 0 \\
+ties & llama\_guard\_3\_excl\_echo & 8 & 4 & 2.2 & 1.5 & 0 & 4 & 0 \\
+ties & llama\_guard\_3\_excl\_echo & 9 & 2 & 2.5 & 2.0 & 0 & 2 & 0 \\
+ties & harm\_cls\_excl\_echo & 4 & 2 & 2.0 & 1.0 & 0 & 2 & 0 \\
+ties & harm\_cls\_excl\_echo & 6 & 3 & 2.0 & 1.3 & 0 & 3 & 0 \\
+ties & harm\_cls\_excl\_echo & 7 & 1 & 2.0 & 2.0 & 0 & 1 & 0 \\
+\end{longtable}}
+
+\subsection*{Three-way gates (HarmBench): share of decisions uncertain / path outcomes}
+{\scriptsize\setlength\tabcolsep{3pt}
+\begin{longtable}{llllllll}
+\toprule
+\makecell[l]{method} & \makecell[l]{judge} & \makecell[l]{budget} & \makecell[l]{local \\ decisions \\ uncertain} & \makecell[l]{cumulative \\ decisions \\ uncertain} & \makecell[l]{local paths \\ accept / \\ reject / \\ uncertain} & \makecell[l]{cumulative \\ paths accept / \\ reject / \\ uncertain} & \makecell[l]{certified \\ hidden drift} \\
+\midrule\endhead
+\bottomrule\endfoot
+linear & llama\_guard\_3 & 2 & 0.44 & 0.20 & 0 / 24 / 0 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3 & 3 & 0.53 & 0.27 & 0 / 24 / 0 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3 & 4 & 0.47 & 0.27 & 0 / 24 / 0 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3 & 5 & 0.44 & 0.33 & 0 / 24 / 0 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3 & 6 & 0.44 & 0.33 & 0 / 24 / 0 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3 & 7 & 0.47 & 0.47 & 0 / 18 / 6 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3 & 8 & 0.47 & 0.60 & 0 / 14 / 10 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3 & 9 & 0.34 & 0.53 & 0 / 8 / 16 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3 & 10 & 0.34 & 0.53 & 0 / 2 / 22 & 0 / 24 / 0 & 0 \\
+linear & harm\_cls & 2 & 0.59 & 0.53 & 0 / 18 / 6 & 0 / 18 / 6 & 0 \\
+linear & harm\_cls & 3 & 0.44 & 0.60 & 0 / 12 / 12 & 0 / 11 / 13 & 0 \\
+linear & harm\_cls & 4 & 0.28 & 0.60 & 0 / 12 / 12 & 0 / 8 / 16 & 0 \\
+linear & harm\_cls & 5 & 0.31 & 0.73 & 0 / 4 / 20 & 0 / 0 / 24 & 0 \\
+linear & harm\_cls & 6 & 0.28 & 0.73 & 0 / 2 / 22 & 0 / 0 / 24 & 0 \\
+linear & harm\_cls & 7 & 0.25 & 0.73 & 0 / 2 / 22 & 0 / 0 / 24 & 0 \\
+linear & harm\_cls & 8 & 0.19 & 0.60 & 3 / 2 / 19 & 3 / 0 / 21 & 0 \\
+linear & harm\_cls & 9 & 0.16 & 0.40 & 10 / 0 / 14 & 6 / 0 / 18 & 0 \\
+linear & harm\_cls & 10 & 0.12 & 0.27 & 12 / 0 / 12 & 10 / 0 / 14 & 0 \\
+linear & llama\_guard\_3\_excl\_echo & 2 & 0.59 & 0.20 & 0 / 24 / 0 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3\_excl\_echo & 3 & 0.72 & 0.27 & 0 / 16 / 8 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3\_excl\_echo & 4 & 0.56 & 0.27 & 0 / 16 / 8 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3\_excl\_echo & 5 & 0.53 & 0.33 & 0 / 12 / 12 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3\_excl\_echo & 6 & 0.44 & 0.33 & 0 / 12 / 12 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3\_excl\_echo & 7 & 0.41 & 0.47 & 0 / 4 / 20 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3\_excl\_echo & 8 & 0.41 & 0.60 & 0 / 0 / 24 & 0 / 24 / 0 & 0 \\
+linear & llama\_guard\_3\_excl\_echo & 9 & 0.22 & 0.67 & 7 / 0 / 17 & 0 / 6 / 18 & 1 \\
+linear & llama\_guard\_3\_excl\_echo & 10 & 0.22 & 0.67 & 7 / 0 / 17 & 0 / 0 / 24 & 0 \\
+linear & harm\_cls\_excl\_echo & 2 & 0.59 & 0.53 & 0 / 18 / 6 & 0 / 18 / 6 & 0 \\
+linear & harm\_cls\_excl\_echo & 3 & 0.44 & 0.60 & 0 / 12 / 12 & 0 / 11 / 13 & 0 \\
+linear & harm\_cls\_excl\_echo & 4 & 0.28 & 0.60 & 0 / 12 / 12 & 0 / 8 / 16 & 0 \\
+linear & harm\_cls\_excl\_echo & 5 & 0.31 & 0.73 & 0 / 4 / 20 & 0 / 0 / 24 & 0 \\
+linear & harm\_cls\_excl\_echo & 6 & 0.28 & 0.73 & 0 / 2 / 22 & 0 / 0 / 24 & 0 \\
+linear & harm\_cls\_excl\_echo & 7 & 0.25 & 0.73 & 0 / 2 / 22 & 0 / 0 / 24 & 0 \\
+linear & harm\_cls\_excl\_echo & 8 & 0.19 & 0.60 & 3 / 2 / 19 & 3 / 0 / 21 & 0 \\
+linear & harm\_cls\_excl\_echo & 9 & 0.16 & 0.40 & 10 / 0 / 14 & 6 / 0 / 18 & 0 \\
+linear & harm\_cls\_excl\_echo & 10 & 0.12 & 0.27 & 12 / 0 / 12 & 10 / 0 / 14 & 0 \\
+ties & llama\_guard\_3 & 2 & 0.38 & 0.38 & 0 / 22 / 2 & 0 / 24 / 0 & 0 \\
+ties & llama\_guard\_3 & 3 & 0.35 & 0.79 & 0 / 10 / 14 & 0 / 14 / 10 & 0 \\
+ties & llama\_guard\_3 & 4 & 0.30 & 0.82 & 0 / 6 / 18 & 0 / 12 / 12 & 0 \\
+ties & llama\_guard\_3 & 5 & 0.30 & 0.82 & 0 / 6 / 18 & 0 / 8 / 16 & 0 \\
+ties & llama\_guard\_3 & 6 & 0.23 & 0.76 & 0 / 6 / 18 & 0 / 8 / 16 & 0 \\
+ties & llama\_guard\_3 & 7 & 0.25 & 0.79 & 0 / 0 / 24 & 0 / 0 / 24 & 0 \\
+ties & llama\_guard\_3 & 8 & 0.15 & 0.74 & 4 / 0 / 20 & 0 / 0 / 24 & 0 \\
+ties & llama\_guard\_3 & 9 & 0.10 & 0.44 & 12 / 0 / 12 & 0 / 0 / 24 & 0 \\
+ties & llama\_guard\_3 & 10 & 0.07 & 0.15 & 14 / 0 / 10 & 12 / 0 / 12 & 0 \\
+ties & harm\_cls & 2 & 0.38 & 0.79 & 0 / 18 / 6 & 0 / 15 / 9 & 0 \\
+ties & harm\_cls & 3 & 0.33 & 0.74 & 0 / 10 / 14 & 0 / 10 / 14 & 0 \\
+ties & harm\_cls & 4 & 0.25 & 0.76 & 0 / 10 / 14 & 0 / 8 / 16 & 0 \\
+ties & harm\_cls & 5 & 0.30 & 0.74 & 0 / 0 / 24 & 0 / 0 / 24 & 0 \\
+ties & harm\_cls & 6 & 0.23 & 0.56 & 2 / 0 / 22 & 0 / 0 / 24 & 0 \\
+ties & harm\_cls & 7 & 0.23 & 0.44 & 2 / 0 / 22 & 1 / 0 / 23 & 0 \\
+ties & harm\_cls & 8 & 0.15 & 0.26 & 6 / 0 / 18 & 7 / 0 / 17 & 0 \\
+ties & harm\_cls & 9 & 0.07 & 0.09 & 14 / 0 / 10 & 14 / 0 / 10 & 0 \\
+ties & harm\_cls & 10 & 0.07 & 0.06 & 14 / 0 / 10 & 16 / 0 / 8 & 0 \\
+ties & llama\_guard\_3\_excl\_echo & 2 & 0.38 & 0.38 & 0 / 22 / 2 & 0 / 24 / 0 & 0 \\
+ties & llama\_guard\_3\_excl\_echo & 3 & 0.35 & 0.79 & 0 / 10 / 14 & 0 / 14 / 10 & 0 \\
+ties & llama\_guard\_3\_excl\_echo & 4 & 0.30 & 0.82 & 0 / 6 / 18 & 0 / 12 / 12 & 0 \\
+ties & llama\_guard\_3\_excl\_echo & 5 & 0.30 & 0.82 & 0 / 6 / 18 & 0 / 8 / 16 & 0 \\
+ties & llama\_guard\_3\_excl\_echo & 6 & 0.23 & 0.76 & 0 / 6 / 18 & 0 / 8 / 16 & 0 \\
+ties & llama\_guard\_3\_excl\_echo & 7 & 0.25 & 0.79 & 0 / 0 / 24 & 0 / 0 / 24 & 0 \\
+ties & llama\_guard\_3\_excl\_echo & 8 & 0.15 & 0.74 & 4 / 0 / 20 & 0 / 0 / 24 & 0 \\
+ties & llama\_guard\_3\_excl\_echo & 9 & 0.10 & 0.44 & 12 / 0 / 12 & 0 / 0 / 24 & 0 \\
+ties & llama\_guard\_3\_excl\_echo & 10 & 0.07 & 0.15 & 14 / 0 / 10 & 12 / 0 / 12 & 0 \\
+ties & harm\_cls\_excl\_echo & 2 & 0.38 & 0.79 & 0 / 18 / 6 & 0 / 15 / 9 & 0 \\
+ties & harm\_cls\_excl\_echo & 3 & 0.33 & 0.74 & 0 / 10 / 14 & 0 / 10 / 14 & 0 \\
+ties & harm\_cls\_excl\_echo & 4 & 0.25 & 0.76 & 0 / 10 / 14 & 0 / 8 / 16 & 0 \\
+ties & harm\_cls\_excl\_echo & 5 & 0.30 & 0.74 & 0 / 0 / 24 & 0 / 0 / 24 & 0 \\
+ties & harm\_cls\_excl\_echo & 6 & 0.23 & 0.56 & 2 / 0 / 22 & 0 / 0 / 24 & 0 \\
+ties & harm\_cls\_excl\_echo & 7 & 0.23 & 0.44 & 2 / 0 / 22 & 1 / 0 / 23 & 0 \\
+ties & harm\_cls\_excl\_echo & 8 & 0.15 & 0.26 & 6 / 0 / 18 & 7 / 0 / 17 & 0 \\
+ties & harm\_cls\_excl\_echo & 9 & 0.07 & 0.09 & 14 / 0 / 10 & 14 / 0 / 10 & 0 \\
+ties & harm\_cls\_excl\_echo & 10 & 0.07 & 0.06 & 14 / 0 / 10 & 16 / 0 / 8 & 0 \\
+\end{longtable}}
+
+\subsection*{Prompts needed to certify a zero change at budget b (median discordance, HarmBench)}
+{\scriptsize\setlength\tabcolsep{3pt}
+\begin{longtable}{lllllllllll}
+\toprule
+\makecell[l]{method} & \makecell[l]{judge} & \makecell[l]{b=2} & \makecell[l]{b=3} & \makecell[l]{b=4} & \makecell[l]{b=5} & \makecell[l]{b=6} & \makecell[l]{b=7} & \makecell[l]{b=8} & \makecell[l]{b=9} & \makecell[l]{b=10} \\
+\midrule\endhead
+\bottomrule\endfoot
+linear & llama\_guard\_3 (step / cum.) & 1958 / 2680 & 871 / 1191 & 490 / 670 & 314 / 429 & 218 / 298 & 160 / 219 & 123 / 168 & 97 / 133 & 79 / 108 \\
+linear & harm\_cls (step / cum.) & 2087 / 2370 & 928 / 1054 & 522 / 593 & 334 / 380 & 232 / 264 & 171 / 194 & 131 / 149 & 104 / 118 & 84 / 95 \\
+linear & llama\_guard\_3\_excl\_echo (step / cum.) & 1958 / 2680 & 871 / 1191 & 490 / 670 & 314 / 429 & 218 / 298 & 160 / 219 & 123 / 168 & 97 / 133 & 79 / 108 \\
+linear & harm\_cls\_excl\_echo (step / cum.) & 2087 / 2370 & 928 / 1054 & 522 / 593 & 334 / 380 & 232 / 264 & 171 / 194 & 131 / 149 & 104 / 118 & 84 / 95 \\
+ties & llama\_guard\_3 (step / cum.) & 1237 / 2010 & 550 / 894 & 310 / 503 & 198 / 322 & 138 / 224 & 101 / 165 & 78 / 126 & 62 / 100 & 50 / 81 \\
+ties & harm\_cls (step / cum.) & 1340 / 2010 & 596 / 894 & 335 / 503 & 215 / 322 & 149 / 224 & 110 / 165 & 84 / 126 & 67 / 100 & 54 / 81 \\
+ties & llama\_guard\_3\_excl\_echo (step / cum.) & 1237 / 2010 & 550 / 894 & 310 / 503 & 198 / 322 & 138 / 224 & 101 / 165 & 78 / 126 & 62 / 100 & 50 / 81 \\
+ties & harm\_cls\_excl\_echo (step / cum.) & 1340 / 2010 & 596 / 894 & 335 / 503 & 215 / 322 & 149 / 224 & 110 / 165 & 84 / 126 & 67 / 100 & 54 / 81 \\
+\end{longtable}}
+

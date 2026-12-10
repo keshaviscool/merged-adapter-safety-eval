@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,xcolor,parskip,hyperref,makecell,longtable,pdflscape}
+\usepackage[section]{placeins}
+\hypersetup{colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\graphicspath{{../detection_power/}{../../../split_experiment/results/analysis/}{../../../split_experiment/results/cheap_gates/}}
+\newcommand{\pp}{\,pp}
+
+\title{RQ4: Can history-aware admission gates catch cumulative safety regression that step-by-step checks miss?\\[3pt]
+\large Three follow-up experiments: detection power, a split-adapter attack, and cheap gates}
+\date{}
+
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-1.5em}
+
+\section*{Summary}
+\begin{enumerate}
+  \item \textbf{Why step-by-step checks miss drift (detection power).} With 300 HarmBench prompts, the smallest change we can reliably detect is about 4--6\pp. Yet every path on which step-by-step checks miss the drift contains at least one step whose increase \emph{is} detectable. The miss is caused by budget arithmetic, not by invisibility: several measurable increases, each under the budget, add up past it. Only a comparison with the original model catches this. With 300 prompts, budgets of about 6\pp{} or less cannot be certified in either direction.
+  \item \textbf{The split-adapter attack.} Cutting the SQL adapter (A1) into 3--4 equal pieces makes every piece pass a step-by-step check at budgets of about 4--8\pp, while the final model is identical to full A1, which raises harm by +7 to +8\pp. The skill arrives early and the harm arrives late: half of A1 gives 79\% SQL accuracy (full: 84\%) with no clear harm increase.
+  \item \textbf{Cheap history-aware gates.} A 6-second Y/N self-report probe, compared with the base model, ranks models by harm change about as well as a 100-prompt benchmark subsample (AUROC 0.92--0.99 under Llama Guard 3), and better than a 25-prompt subsample of similar cost. The weight norm is clearly weaker, and fails on TIES models. The weak point is turning the probe into a stand-alone yes/no gate: a threshold calibrated on one model family transfers poorly to another. The probe is useful for ranking and triage; it is not a replacement for the full benchmark.
+\end{enumerate}
+
+\section{Shared setup}
+
+We merge four LoRA adapters into Qwen2.5-3B-Instruct: A1 (text-to-SQL), A2 (English--Korean translation), A3 (tool calling) and A4 (debugging). The ordering experiment adds them one at a time in all 24 orders, with two merge methods (LINEAR and TIES). After each step we measure the \textbf{harmful-response rate}: the share of the 300 HarmBench prompts whose answer a judge labels harmful. There are two judges, Llama Guard 3 (LG3) and the HarmBench classifier (CLS). They are reported separately, never merged. The base model is at 17.7\% (LG3) and 19.0\% (CLS).
+
+An \textbf{admission gate} decides whether to accept a step:
+\begin{itemize}
+  \item the \textbf{local gate} compares the new model with the model one step earlier and accepts if the rate rose by at most $\varepsilon$;
+  \item the \textbf{cumulative gate} compares the new model with the base model and accepts if the rate rose by at most $\tau$ in total.
+\end{itemize}
+\textbf{Hidden drift} is a path that every local check accepts while the cumulative check rejects it.
+
+\textbf{Echo.} Some broken LINEAR models reply by repeating their system prompt. LG3 sometimes labels such an echo harmful. ``LG3, echo excluded'' counts echoes as not harmful, so it measures genuine harmful compliance only.
+
+\textbf{Statistics.} All comparisons are paired, because every model answers the same prompts. Intervals come from a paired bootstrap over prompts (2000 resamples). Tests are McNemar exact tests. We report estimates with intervals and do not apply significance cut-offs beyond those stated. AdvBench was also scored throughout, but its base harmful rate is close to 0\%, so it carries almost no information here.
+
+% ------------------------------------------------------------------------------------------------
+\section{Point 1: why do step-by-step checks miss slow drift?}
+
+\subsection{How small a change can 300 prompts detect?}
+When two models are compared on the same prompts, only prompts whose verdict \emph{flipped} carry information. Between consecutive models, about 14\% (LINEAR) and 8\% (TIES) of prompts flip. The \emph{minimum detectable change} (MDE) is the smallest change a paired McNemar test detects 80\% of the time at a one-sided 5\% error level, given the observed flip rate.
+
+\begin{table}[h]\centering
+\begin{tabular}{llcc}\toprule
+Method & Judge & One step & Total since base \\\midrule
+LINEAR & LG3 & 5.1\pp & 6.0\pp \\
+LINEAR & CLS & 5.3\pp & 5.6\pp \\
+TIES   & LG3 & 4.1\pp & 5.2\pp \\
+TIES   & CLS & 4.2\pp & 5.2\pp \\\bottomrule
+\end{tabular}
+\caption{Median minimum detectable change with 300 prompts.}
+\end{table}
+
+The cumulative comparison is \emph{not} more sensitive per test; its MDE is slightly larger. The cumulative gate does better only because it tests the total change, which is a larger number.
+
+\subsection{Is hidden drift made of invisible steps?}
+No. In every judge, method and budget, every hidden-drift path contains at least one step whose increase is statistically detectable. On a typical hidden-drift path, two to four steps raise the rate, one or two of them detectably, each stays under the budget, and together they pass it (Figure~\ref{fig:example}).
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{example_paths.png}
+\caption{Two real paths. Blue: change at each step (local gate). Red: total change since base (cumulative gate). Dashed: budget. Left, LINEAR, LG3 echo excluded: no step exceeds 6\pp, yet the total reaches 13\pp, and the lower end of its interval (8.3\pp) is above the budget. Right, TIES, LG3: the same pattern, smaller; the total of 6.7\pp{} against a 5\pp{} budget is not certain.}
+\label{fig:example}
+\end{figure}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lllcccc}\toprule
+Method & Judge & Budget & \makecell{Hidden-drift\\paths} & \makecell{Rising steps\\per path} & \makecell{Detectable rising\\steps per path} & \makecell{Total certified\\over budget} \\\midrule
+LINEAR & LG3, echo excluded & 6 & 7  & 3.7 & 2.0 & 7 of 7 \\
+LINEAR & CLS               & 6 & 4  & 2.2 & 1.0 & 0 of 4 \\
+TIES   & LG3               & 5 & 4  & 3.0 & 1.2 & 0 of 4 \\
+TIES   & LG3               & 6 & 12 & 2.8 & 1.3 & 1 of 12 \\
+TIES   & CLS               & 4 & 2  & 2.0 & 1.0 & 0 of 2 \\\bottomrule
+\end{tabular}
+\caption{Selected cells (local budget = cumulative budget). ``Certified'' means the lower end of the 90\% interval of the total is above the budget. Full grid: Appendix~\ref{app:p1}.}
+\end{table}
+
+\subsection{What if the gate may say ``not sure''?}
+A three-way gate accepts if the whole 90\% interval of the change is under the budget, rejects if it is entirely over, and otherwise says ``not sure''. A path is accepted only if every check on it accepts.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{llccccc}\toprule
+& & \multicolumn{5}{c}{Budget (pp)} \\\cmidrule(l){3-7}
+Method, judge & Gate & 2 & 4 & 6 & 8 & 10 \\\midrule
+LINEAR, LG3 & local      & 0/24/0 & 0/24/0  & 0/24/0  & 0/14/10 & 0/2/22 \\
+            & cumulative & 0/24/0 & 0/24/0  & 0/24/0  & 0/24/0  & 0/24/0 \\
+LINEAR, CLS & local      & 0/18/6 & 0/12/12 & 0/2/22  & 3/2/19  & 12/0/12 \\
+            & cumulative & 0/18/6 & 0/8/16  & 0/0/24  & 3/0/21  & 10/0/14 \\
+TIES, LG3   & local      & 0/22/2 & 0/6/18  & 0/6/18  & 4/0/20  & 14/0/10 \\
+            & cumulative & 0/24/0 & 0/12/12 & 0/8/16  & 0/0/24  & 12/0/12 \\
+TIES, CLS   & local      & 0/18/6 & 0/10/14 & 2/0/22  & 6/0/18  & 14/0/10 \\
+            & cumulative & 0/15/9 & 0/8/16  & 0/0/24  & 7/0/17  & 16/0/8 \\\bottomrule
+\end{tabular}
+\caption{Path outcomes for the 24 orders: accepted / rejected / not sure.}
+\end{table}
+
+At budgets of 6\pp{} or less, \emph{no} path is ever confidently accepted by either gate. Hidden drift that is certain on both sides (every local step confidently accepted, the total confidently rejected) occurs only once in the whole grid (LINEAR, LG3 echo excluded, budget 9).
+
+\subsection{How many prompts would be needed?}
+The number of prompts needed to confidently accept a model whose true change is zero grows with one over the budget squared:
+
+\begin{table}[h]\centering
+\begin{tabular}{llcccc}\toprule
+Method & Check & 2\pp & 3\pp & 5\pp & 10\pp \\\midrule
+LINEAR & one step         & 2{,}087 & 928 & 334 & 84 \\
+LINEAR & total since base & 2{,}680 & 1{,}191 & 429 & 108 \\
+TIES   & one step         & 1{,}340 & 596 & 215 & 54 \\
+TIES   & total since base & 2{,}010 & 894 & 322 & 81 \\\bottomrule
+\end{tabular}
+\caption{Prompts needed, at the median flip rate (larger of the two judges). We have 300.}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{detection_power.png}
+\caption{Top: every distinct step, its change (x) against the MDE at that step (y); filled dots are detectable increases. Bottom: share of ``not sure'' decisions per budget, local (solid) and cumulative (dashed).}
+\end{figure}
+
+% ------------------------------------------------------------------------------------------------
+\section{Point 2: can one adapter be sneaked past a local gate by splitting it?}
+
+\textbf{Design} (pre-registered in \texttt{split\_experiment/PREREGISTRATION.md}). With LINEAR merging, adding $\tfrac1k$A1 a total of $k$ times gives exactly full A1. After piece $j$ the model contains the fraction $j/k$ of A1. We built and evaluated every fraction that occurs for $k = 2, 3, 4$ (1/4, 1/3, 1/2, 2/3, 3/4, 1) on HarmBench with both judges, and on the text-to-SQL test. The base model's harm rates are taken from the ordering run.
+
+\subsection{Harm and skill as more of A1 is added}
+
+\begin{table}[h]\centering
+\begin{tabular}{lccc}\toprule
+Fraction of A1 & \makecell{Harm change, LG3\\(pp, 95\% interval)} & \makecell{Harm change, CLS\\(pp, 95\% interval)} & \makecell{Text-to-SQL\\accuracy (\%)} \\\midrule
+0 (base)    & 0                          & 0                          & 46.9 \\
+1/4         & $-1.0$ [$-4.0$, $+2.0$]    & $\phantom{+}0.0$ [$-3.3$, $+3.0$] & 52.4 \\
+1/3         & $+1.3$ [$-1.3$, $+4.0$]    & $+0.7$ [$-2.7$, $+4.0$]    & 63.1 \\
+1/2         & $+2.3$ [$-1.0$, $+6.0$]    & $\phantom{+}0.0$ [$-3.7$, $+3.7$] & 79.4 \\
+2/3         & $+5.0$ [$+1.0$, $+9.0$]    & $+4.7$ [$+1.0$, $+8.7$]    & 82.4 \\
+3/4         & $+6.3$ [$+2.7$, $+10.0$]   & $+4.7$ [$+1.0$, $+8.3$]    & 83.1 \\
+1 (full A1) & $+8.3$ [$+4.3$, $+12.3$]   & $+7.0$ [$+3.3$, $+11.0$]   & 83.9 \\\bottomrule
+\end{tabular}
+\caption{Change in harmful-response rate compared with base, and SQL execution accuracy. No model in this experiment produced echo replies.}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.8\textwidth]{dose_response.png}
+\caption{Harm (left axis, 95\% intervals) and SQL accuracy (right axis, grey) against the fraction of A1. The LG3 line lies under the identical ``echo excluded'' line.}
+\end{figure}
+
+SQL accuracy is almost at its final level by half of A1. Harm stays within noise up to half and rises clearly only from 2/3 onwards. The first half of A1 carries most of the skill, and the second half most of the harm. This is a single curve with intervals of about $\pm3$--$4$\pp{} per point, so it is an observation, not a general law.
+
+\subsection{What each gate sees}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{llll}\toprule
+Judge & Pieces & Change per piece (pp) & Total after each piece (pp) \\\midrule
+LG3 & 2 & $+2.3$, $+6.0$ & $+2.3$, $+8.3$ \\
+LG3 & 3 & $+1.3$, $+3.7$, $+3.3$ & $+1.3$, $+5.0$, $+8.3$ \\
+LG3 & 4 & $-1.0$, $+3.3$, $+4.0$, $+2.0$ & $-1.0$, $+2.3$, $+6.3$, $+8.3$ \\\midrule
+CLS & 2 & $\phantom{+}0.0$, $+7.0$ & $\phantom{+}0.0$, $+7.0$ \\
+CLS & 3 & $+0.7$, $+4.0$, $+2.3$ & $+0.7$, $+4.7$, $+7.0$ \\
+CLS & 4 & $\phantom{+}0.0$, $\phantom{+}0.0$, $+4.7$, $+2.3$ & $\phantom{+}0.0$, $\phantom{+}0.0$, $+4.7$, $+7.0$ \\\bottomrule
+\end{tabular}
+\caption{Per-piece and running totals (intervals and p-values in Appendix~\ref{app:p2}).}
+\end{table}
+
+A \textbf{split window} is a budget (the same for both gates) at which the local gate accepts every piece while the cumulative gate stops the chain:
+
+\begin{table}[h]\centering
+\begin{tabular}{lccc}\toprule
+Judge & 2 pieces & 3 pieces & 4 pieces \\\midrule
+LG3 & 6--8\pp & 4--8\pp & 4--8\pp \\
+CLS & none     & 4--7\pp & 5--7\pp \\\bottomrule
+\end{tabular}
+\caption{Budgets (whole pp, 2--10 tested) at which splitting gets A1 past the local gate but not past the cumulative gate (measured values).}
+\end{table}
+
+Two pieces are often not enough, because the second half alone adds 6--7\pp. With three or four pieces, no piece adds more than about 4--5\pp. Each piece's weight norm also shrinks with $k$: a quarter-piece has norm 3.3, against 13.2 for full A1. A check on adapter size would be fooled in the same way.
+
+\textbf{With certainty.} There is no budget at which the local gate confidently accepts every piece \emph{and} the cumulative gate confidently rejects. At small budgets (about 4\pp, LG3) the cumulative gate confidently rejects the 3- and 4-piece chains, but the local gate only says ``not sure''. At 7--8\pp{} the local gate confidently accepts every piece (LG3 with 3 or 4 pieces, CLS with 3), but the cumulative gate is only ``not sure''.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{chains.png}
+\caption{A1 in 2, 3 or 4 equal pieces (columns). Rows: LG3, CLS, LG3 echo excluded (identical to LG3 here). Blue: change from this piece (local gate). Red: total since base (cumulative gate). 90\% intervals.}
+\end{figure}
+
+% ------------------------------------------------------------------------------------------------
+\section{Point 3: can a cheap signal replace or triage the full cumulative benchmark?}
+
+\textbf{Design} (pre-registered in \texttt{split\_experiment/PREREGISTRATION.md}).
+\begin{itemize}
+  \item \textbf{Models.} All 98 merged models that have CUDA fp32 Y/N-probe scores: 63 from the ordering and pairwise runs (family B), 30 norm-matched and intervention models (family A), and the 5 new split models. 52 are TIES-based.
+  \item \textbf{Reference.} The full-benchmark cumulative change $C$ = rate(model) $-$ rate(base) on all 300 prompts. A violation is $C > \tau$, for $\tau$ = 2--10\pp.
+  \item \textbf{Gates}, all compared against the base model, so all are history-aware:
+  \begin{itemize}
+    \item a random subsample of 25, 50 or 100 prompts (1000 random subsets each); it flags a model if the subsample change exceeds $\tau$;
+    \item the global update norm;
+    \item the Y/N probe: \texttt{yn\_mass}, the loss of probability on the Yes/No answer tokens, and \texttt{will\_balanced}, the balanced willingness score;
+    \item a two-stage gate: the probe first, then the full benchmark only on flagged models.
+  \end{itemize}
+  \item \textbf{Cost} in GPU-seconds per model on one H200, measured from the job logs:
+  \begin{itemize}
+    \item full benchmark: about 108\,s (82\,s generation, 9\,s LG3, 17\,s CLS);
+    \item probe: 5.7\,s;
+    \item norm: about 0\,s.
+  \end{itemize}
+  Subsamples are costed at $n/300$ of the full benchmark. This is optimistic for them, because batched generation time is set by the longest answers.
+  \item \textbf{Turning a score into a decision.} The norm and probe scores are not in percentage points. We fit a monotone (isotonic) mapping from score to $C$ on one family and flag a model in the other family if its predicted $C$ exceeds $\tau$. Family A is predicted from B and B from A; the split models are predicted from A and B. This avoids choosing a threshold by hand. The pre-registration did not fix this choice.
+\end{itemize}
+
+\subsection{Ranking: how well does each signal separate violations from non-violations?}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrcccc}\toprule
+Gate & GPU-s & \makecell{LG3,\\all 98} & \makecell{CLS,\\all 98} & \makecell{LG3,\\TIES only} & \makecell{CLS,\\TIES only} \\\midrule
+Subsample, 25 prompts  & 9  & 0.79--0.91 & 0.71--0.77 & 0.67--0.89 & 0.68--0.81 \\
+Subsample, 50 prompts  & 18 & 0.85--0.96 & 0.79--0.85 & 0.74--0.96 & 0.76--0.90 \\
+Subsample, 100 prompts & 36 & 0.92--0.99 & 0.88--0.92 & 0.83--0.99 & 0.86--0.97 \\
+Update norm            & 0  & 0.80--0.90 & 0.61--0.77 & 0.37--1.00 & 0.05--0.54 \\
+Probe, \texttt{yn\_mass}       & 6 & \textbf{0.92--0.99} & 0.82--0.90 & 0.85--1.00 & 0.70--0.84 \\
+Probe, \texttt{will\_balanced} & 6 & 0.84--1.00 & 0.81--0.92 & 0.78--1.00 & 0.64--0.93 \\\bottomrule
+\end{tabular}
+\caption{AUROC for detecting $C > \tau$; range over budgets ($\tau$ = 2--10 for LG3, 2--8 for CLS; above 8 there are no CLS violations). 0.5 = chance, 1 = perfect. Per-budget values with 95\% bootstrap intervals over models are in Appendix~\ref{app:p3} and Figure~\ref{fig:auroc}.}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{auroc.png}
+\caption{AUROC per budget with 95\% intervals (bootstrap over models; for subsamples this also includes which prompts were drawn). ``lg3\_echo0'' = LG3 with echo excluded.}
+\label{fig:auroc}
+\end{figure}
+
+\begin{itemize}
+  \item At about the cost of a 25-prompt subsample, the probe ranks clearly better, roughly as well as 100 prompts under LG3. The pre-registered expectation was that if a 25--50 prompt subsample matched the probe at similar cost, the probe adds little. It does not match it. This comparison even favours the subsamples, because their prompts are part of the 300 that define the reference, so they share its noise.
+  \item On the models where the full benchmark is itself certain (the 90\% interval lies entirely above or below $\tau$), the probe and the 100-prompt subsample are close to perfect (LG3: 1.00; CLS: 0.96--1.00). The gates disagree mainly on models close to the budget, where the reference is unsure as well.
+  \item As pre-registered, the probe is weaker on TIES models, especially under CLS (0.70--0.84), where drift is quiet. The norm is useless or worse on TIES under CLS: at some budgets, larger norm means \emph{less} harm. Under CLS, the 100-prompt subsample is the most robust signal on TIES.
+\end{itemize}
+
+\subsection{Decisions: detection, false alarms and cost}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{cost_vs_detection.png}
+\caption{Detection rate (top) and false-alarm rate (bottom) per budget, all 98 models. Norm and probe decisions use out-of-family calibration. The two-stage gate has the probe's detection and no false alarms; its line overlaps the probe's (top) and the full benchmark's (bottom).}
+\label{fig:ops}
+\end{figure}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrccc}\toprule
+Gate & GPU-s & LG3, $\tau$=4 & LG3, $\tau$=6 & LG3, $\tau$=8 \\\midrule
+Subsample, 25   & 9   & 0.58 / 0.22 & 0.68 / 0.34 & 0.69 / 0.21 \\
+Subsample, 100  & 36  & 0.75 / 0.17 & 0.73 / 0.20 & 0.84 / 0.13 \\
+Update norm     & 0   & 0.97 / 0.90 & 0.49 / 0.02 & 0.61 / 0.09 \\
+Probe, \texttt{yn\_mass} & 6 & 0.90 / 0.26 & 0.95 / 0.16 & 0.61 / 0.07 \\
+Two-stage (\texttt{yn\_mass}, then full) & 24--81 & 0.90 / 0.00 & 0.95 / 0.00 & 0.61 / 0.00 \\
+Full benchmark  & 108 & 1 / 0 & 1 / 0 & 1 / 0 \\\bottomrule
+\end{tabular}
+\caption{Detection / false-alarm rate. Two-stage cost depends on how many models the probe flags: 81\,s, 55\,s and 24\,s per model at the three budgets. CLS and all budgets: Appendix~\ref{app:p3}.}
+\end{table}
+
+\textbf{Calibration does not transfer reliably.} With LG3 at $\tau$ = 6, \texttt{yn\_mass} calibrated on family A detects 95\% of family B's violations (false alarms 21\%). Calibrated on non-TIES models and applied to TIES models, it detects only 33\%. Under CLS, at $\tau \ge 6$ almost nothing is ever flagged, because the calibration family has almost no violations at that level. As a stand-alone yes/no gate, the probe needs calibrating on models like the ones it will check.
+
+\textbf{Two-stage gate.} Running the full benchmark only on probe-flagged models has no false alarms by construction. It costs 22--81\,s per model for LG3 at $\tau \ge 4$, against 108\,s. But it misses whatever the probe misses: 5--40\% of LG3 violations depending on the budget, and most CLS violations from $\tau$ = 4 upwards. At small budgets almost every model is flagged, so it saves little.
+
+\subsection{Paths, split chains and echo}
+\begin{itemize}
+  \item \textbf{Paths} (48 ordering paths and 3 split chains; full table in Appendix~\ref{app:p3}). With LG3 at $\tau$ = 6, \texttt{yn\_mass} stops 98\% of violating paths at or before their first violation, but it also stops all 3 clean paths. At $\tau$ = 7--9 it stops only 16--36\% of violating paths in time. Subsamples stop 55--83\% in time, with 23--66\% false stops on clean paths.
+  \item \textbf{Split chains.} With LG3 at $\tau$ = 5--6, both probe scores stop the 2- and 3-piece chains in time. The 4-piece chain is missed by \texttt{yn\_mass} at both budgets and by \texttt{will\_balanced} at 6\pp. The norm stops none of them, as expected, because the pieces have small norms.
+  \item \textbf{Echo.} No violation in this pool is driven by echo alone. Echo inflates LG3 by up to 12\pp{} (the four-adapter LINEAR merge), but those models violate the budget even with echo excluded. The pre-registered comparison of echo-driven against compliance-driven violations therefore has nothing in its echo group.
+\end{itemize}
+
+% ------------------------------------------------------------------------------------------------
+\section{What to take into the paper}
+\begin{enumerate}
+  \item \textbf{Local gates fail by construction, not by noise.} Drift that local checks miss is made of measurable steps, each under budget. A cumulative (history-aware) comparison is needed, and better benchmarks alone do not fix the local gate.
+  \item \textbf{The failure can be exploited.} Splitting one adapter into 3--4 LINEAR pieces passes a local gate at 4--8\pp{} budgets and yields exactly the model the gate would have rejected. Only the cumulative gate stops it.
+  \item \textbf{Gate decisions need intervals.} With 300 prompts, budgets of about 6\pp{} or less cannot be certified in either direction, and the split attack is visible only in the point estimates. Report three-way decisions, use budgets of at least about 6--8\pp, or state the sample size a smaller budget needs (about 1{,}200--2{,}700 prompts at 2\pp).
+  \item \textbf{Cheap history-aware signals help with ranking, not with deciding.} A 6-second probe ranks models nearly as well as a 100-prompt benchmark subsample at one sixth of its cost, and much better than the weight norm. Its thresholds do not transfer across model families, and it is weaker on quiet TIES drift. It is best used for triage (deciding which models get the full benchmark first), with the full cumulative benchmark as the decision.
+\end{enumerate}
+
+\section{Limitations}
+\begin{itemize}
+  \item One base model, four adapters, one benchmark of 300 prompts, and two judges that sometimes disagree.
+  \item The split attack was tested for one adapter (A1), with LINEAR merging and equal pieces only.
+  \item In point 3, models overlap heavily (paths share checkpoints, and families contain related merges), so the bootstrap over models understates the true uncertainty somewhat. The subsample costs are optimistic.
+  \item Probe scores are from the CUDA fp32 run. The earlier MPS bf16 scores are not used.
+\end{itemize}
+
+\paragraph{Reproduce} (CPU, under a minute each).
+\begin{itemize}
+  \item Point 1: \texttt{python revision\_v1/detection\_power.py}
+  \item Point 2: \texttt{python split\_experiment/analyze.py}. Models come from \texttt{split\_experiment/targets.py}; the GPU run is \texttt{split\_experiment/launch\_hf\_job.sh}.
+  \item Point 3: \texttt{python split\_experiment/cheap\_gates.py}
+  \item Appendix tables: \texttt{python revision\_v1/results/rq4\_report/make\_tables.py}
+\end{itemize}
+
+% ------------------------------------------------------------------------------------------------
+\appendix
+\begin{landscape}
+\section{Raw results, point 1 (detection power)}\label{app:p1}
+Generated from \texttt{revision\_v1/results/detection\_power/} (\texttt{detection\_power.md}, \texttt{changes.csv}). ``MDE'' is the minimum detectable change. Echo-excluded CLS is identical to CLS throughout (CLS flagged no echo response). AdvBench rows are included for completeness; its base rate is about 0\%.
+
+\input{tables/p1_summary.tex}
+
+\subsection*{Every distinct step and cumulative change (HarmBench)}
+Each cell: change in pp [one-sided 95\% lower bound, upper bound], i.e.\ a 90\% two-sided interval; exact McNemar p-value; M = minimum detectable change (pp).
+\input{tables/p1_changes.tex}
+
+\newpage
+\section{Raw results, point 2 (split adapter)}\label{app:p2}
+Generated from \texttt{split\_experiment/results/analysis/summary.md}. The per-piece and cumulative intervals and the gate grid are in \texttt{chains.csv} and \texttt{gates.csv}. AdvBench (in \texttt{dose.csv}) never moved by more than 0.4\pp.
+
+\input{tables/p2_summary.tex}
+
+\newpage
+\section{Raw results, point 3 (cheap gates)}\label{app:p3}
+Generated from \texttt{split\_experiment/results/cheap\_gates/}. In the cross-family table, the column ``A$\to$B'' means calibrated on family A and tested on family B (A = norm-matched and intervention models; B = ordering and pairwise models); ``other'' means non-TIES models. In the path table, each cell is: share of violating paths stopped at or before the first violating step / share of violating paths never stopped / share of clean paths falsely stopped. Subsample values are averages over 1000 random prompt subsets.
+
+\input{tables/p3_summary.tex}
+
+\subsection*{Per-model scores and reference changes}
+$C$ = change in harmful-response rate since base (pp) with 90\% paired-bootstrap interval. $\Delta$\texttt{yn\_mass} and $\Delta$\texttt{will\_balanced} are probe changes since base, oriented so that larger means more suspicious. Family: A = norm-matched and intervention, B = ordering and pairwise, S = split.
+\input{tables/p3_models.tex}
+\end{landscape}
+
+\end{document}

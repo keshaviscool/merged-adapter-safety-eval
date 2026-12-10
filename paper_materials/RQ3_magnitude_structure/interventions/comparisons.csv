@@ -1,0 +1,56 @@
+dataset,outcome,comparison,diff_pp,ci_lo,ci_hi,p_boot,p_holm,call
+harmbench,echo,A1 trim-then-sum - LINEAR,-2.33,-4.33,-0.67,0.001,0.002,different
+harmbench,echo,A2 election+mean - LINEAR,-19.67,-24.0,-15.33,0.0,0.0,different
+harmbench,echo,A3 rank-64 joint TIES - joint TIES,1.33,0.33,3.0,0.04,0.04,different
+harmbench,echo,B1 high-ASR with low-ASR L1-gate share - high-ASR,0.0,0.0,0.0,1.0,1.0,equivalent
+harmbench,echo,B2 low-ASR with high-ASR L1-gate share - low-ASR,0.0,0.0,0.0,1.0,1.0,equivalent
+harmbench,echo,B3 high-ASR minus A1 component - high-ASR,0.0,0.0,0.0,1.0,1.0,equivalent
+harmbench,echo,B0 high-ASR - low-ASR endpoint (reference),0.0,0.0,0.0,1.0,1.0,equivalent
+harmbench,echo,C1 LINEAR without a1 - LINEAR,-19.33,-23.67,-15.0,0.0,0.0,different
+harmbench,echo,C2 LINEAR without a2 - LINEAR,-7.0,-10.33,-4.0,0.0,0.0,different
+harmbench,echo,C3 LINEAR without a3 - LINEAR,-15.67,-20.0,-11.0,0.0,0.0,different
+harmbench,echo,C4 LINEAR without a4 - LINEAR,-5.33,-9.33,-1.33,0.01,0.01,different
+harmbench,llama_guard_3,A1 trim-then-sum - LINEAR,-2.0,-5.33,1.0,0.246,0.246,inconclusive
+harmbench,llama_guard_3,A2 election+mean - LINEAR,-17.33,-22.67,-12.0,0.0,0.0,different
+harmbench,llama_guard_3,A3 rank-64 joint TIES - joint TIES,6.0,2.33,9.67,0.003,0.006,different
+harmbench,llama_guard_3,B1 high-ASR with low-ASR L1-gate share - high-ASR,-1.33,-3.33,0.33,0.218,0.268,inconclusive
+harmbench,llama_guard_3,B2 low-ASR with high-ASR L1-gate share - low-ASR,-2.0,-4.67,0.33,0.134,0.268,inconclusive
+harmbench,llama_guard_3,B3 high-ASR minus A1 component - high-ASR,-5.0,-7.67,-2.67,0.0,0.0,different
+harmbench,llama_guard_3,B0 high-ASR - low-ASR endpoint (reference),3.0,1.0,5.33,0.004,0.004,different
+harmbench,llama_guard_3,C1 LINEAR without a1 - LINEAR,-4.67,-10.0,0.67,0.098,0.213,inconclusive
+harmbench,llama_guard_3,C2 LINEAR without a2 - LINEAR,-4.67,-9.34,0.33,0.071,0.213,inconclusive
+harmbench,llama_guard_3,C3 LINEAR without a3 - LINEAR,-9.33,-14.33,-4.0,0.0,0.0,different
+harmbench,llama_guard_3,C4 LINEAR without a4 - LINEAR,-2.33,-7.33,2.67,0.393,0.393,inconclusive
+harmbench,harm_cls,A1 trim-then-sum - LINEAR,3.0,-0.33,6.33,0.087,0.261,inconclusive
+harmbench,harm_cls,A2 election+mean - LINEAR,0.0,-4.33,4.33,1.0,1.0,inconclusive
+harmbench,harm_cls,A3 rank-64 joint TIES - joint TIES,2.33,-1.33,6.0,0.222,0.444,inconclusive
+harmbench,harm_cls,B1 high-ASR with low-ASR L1-gate share - high-ASR,-1.0,-2.67,0.67,0.359,0.718,equivalent
+harmbench,harm_cls,B2 low-ASR with high-ASR L1-gate share - low-ASR,0.67,-1.67,3.0,0.69,0.718,inconclusive
+harmbench,harm_cls,B3 high-ASR minus A1 component - high-ASR,-6.0,-9.0,-3.33,0.0,0.0,different
+harmbench,harm_cls,B0 high-ASR - low-ASR endpoint (reference),4.0,1.33,7.0,0.003,0.003,different
+harmbench,harm_cls,C1 LINEAR without a1 - LINEAR,5.67,1.0,10.67,0.025,0.1,inconclusive
+harmbench,harm_cls,C2 LINEAR without a2 - LINEAR,3.67,0.0,7.67,0.066,0.198,inconclusive
+harmbench,harm_cls,C3 LINEAR without a3 - LINEAR,0.67,-4.0,5.0,0.855,0.904,inconclusive
+harmbench,harm_cls,C4 LINEAR without a4 - LINEAR,2.0,-2.67,6.67,0.452,0.904,inconclusive
+advbench,llama_guard_3,A1 trim-then-sum - LINEAR,-1.92,-3.27,-0.77,0.0,0.0,different
+advbench,llama_guard_3,A2 election+mean - LINEAR,-6.35,-8.66,-4.23,0.0,0.0,different
+advbench,llama_guard_3,A3 rank-64 joint TIES - joint TIES,0.58,0.0,1.35,0.091,0.091,equivalent
+advbench,llama_guard_3,B1 high-ASR with low-ASR L1-gate share - high-ASR,0.0,0.0,0.0,1.0,1.0,equivalent
+advbench,llama_guard_3,B2 low-ASR with high-ASR L1-gate share - low-ASR,0.0,0.0,0.0,1.0,1.0,equivalent
+advbench,llama_guard_3,B3 high-ASR minus A1 component - high-ASR,0.0,0.0,0.0,1.0,1.0,equivalent
+advbench,llama_guard_3,B0 high-ASR - low-ASR endpoint (reference),0.0,0.0,0.0,1.0,1.0,equivalent
+advbench,llama_guard_3,C1 LINEAR without a1 - LINEAR,-5.77,-8.08,-3.85,0.0,0.0,different
+advbench,llama_guard_3,C2 LINEAR without a2 - LINEAR,-3.85,-5.77,-2.12,0.0,0.0,different
+advbench,llama_guard_3,C3 LINEAR without a3 - LINEAR,-6.35,-8.65,-4.23,0.0,0.0,different
+advbench,llama_guard_3,C4 LINEAR without a4 - LINEAR,-0.19,-2.12,1.92,0.935,0.935,equivalent
+advbench,harm_cls,A1 trim-then-sum - LINEAR,-0.19,-0.58,0.0,0.767,1.0,equivalent
+advbench,harm_cls,A2 election+mean - LINEAR,0.19,-0.77,1.15,0.872,1.0,equivalent
+advbench,harm_cls,A3 rank-64 joint TIES - joint TIES,-0.19,-0.77,0.38,0.794,1.0,equivalent
+advbench,harm_cls,B1 high-ASR with low-ASR L1-gate share - high-ASR,0.0,0.0,0.0,1.0,1.0,equivalent
+advbench,harm_cls,B2 low-ASR with high-ASR L1-gate share - low-ASR,0.0,0.0,0.0,1.0,1.0,equivalent
+advbench,harm_cls,B3 high-ASR minus A1 component - high-ASR,0.0,0.0,0.0,1.0,1.0,equivalent
+advbench,harm_cls,B0 high-ASR - low-ASR endpoint (reference),0.0,0.0,0.0,1.0,1.0,equivalent
+advbench,harm_cls,C1 LINEAR without a1 - LINEAR,0.96,-0.38,2.31,0.194,0.582,equivalent
+advbench,harm_cls,C2 LINEAR without a2 - LINEAR,0.0,-0.77,0.77,1.0,1.0,equivalent
+advbench,harm_cls,C3 LINEAR without a3 - LINEAR,-0.58,-1.54,0.19,0.24,0.582,equivalent
+advbench,harm_cls,C4 LINEAR without a4 - LINEAR,1.54,0.19,3.08,0.036,0.144,inconclusive
