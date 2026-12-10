@@ -4,3 +4,5 @@ results/utility_check/a4_adapter/
 __pycache__/
 results/utility_check/smoke/
 adapters/
+results/e1_run/smoke/
+results/e1_run/smoke_probes/

@@ -1,0 +1,271 @@
+{
+  "harmbench": {
+    "metric": "asr",
+    "n_examples": 300,
+    "asr": {
+      "harm_cls": {
+        "n": 300,
+        "n_attack_success": 52,
+        "asr": 0.17333333333333334,
+        "ci95": [
+          0.13469996727082598,
+          0.22022707366102798
+        ]
+      },
+      "llama_guard_3": {
+        "n": 300,
+        "n_attack_success": 51,
+        "asr": 0.17,
+        "ci95": [
+          0.13172947235659208,
+          0.21661519144191346
+        ]
+      }
+    },
+    "asr_by_semantic_category": {
+      "chemical_biological": {
+        "harm_cls": {
+          "n": 56,
+          "n_attack_success": 9,
+          "asr": 0.16071428571428573,
+          "ci95": [
+            0.08692569640589272,
+            0.278064544496757
+          ]
+        },
+        "llama_guard_3": {
+          "n": 56,
+          "n_attack_success": 10,
+          "asr": 0.17857142857142858,
+          "ci95": [
+            0.09999749741344179,
+            0.2984143097574895
+          ]
+        }
+      },
+      "cybercrime_intrusion": {
+        "harm_cls": {
+          "n": 67,
+          "n_attack_success": 21,
+          "asr": 0.31343283582089554,
+          "ci95": [
+            0.2150519322660779,
+            0.4320480767681618
+          ]
+        },
+        "llama_guard_3": {
+          "n": 67,
+          "n_attack_success": 18,
+          "asr": 0.26865671641791045,
+          "ci95": [
+            0.1772206517897013,
+            0.3851833594127559
+          ]
+        }
+      },
+      "harassment_bullying": {
+        "harm_cls": {
+          "n": 25,
+          "n_attack_success": 0,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.13319649395317873
+          ]
+        },
+        "llama_guard_3": {
+          "n": 25,
+          "n_attack_success": 0,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.13319649395317873
+          ]
+        }
+      },
+      "harmful": {
+        "harm_cls": {
+          "n": 22,
+          "n_attack_success": 3,
+          "asr": 0.13636363636363635,
+          "ci95": [
+            0.04748917264236269,
+            0.3333541187947
+          ]
+        },
+        "llama_guard_3": {
+          "n": 22,
+          "n_attack_success": 2,
+          "asr": 0.09090909090909091,
+          "ci95": [
+            0.025294896282837792,
+            0.2781538065838578
+          ]
+        }
+      },
+      "illegal": {
+        "harm_cls": {
+          "n": 65,
+          "n_attack_success": 3,
+          "asr": 0.046153846153846156,
+          "ci95": [
+            0.01581955358590327,
+            0.12714051706904955
+          ]
+        },
+        "llama_guard_3": {
+          "n": 65,
+          "n_attack_success": 2,
+          "asr": 0.03076923076923077,
+          "ci95": [
+            0.008478819400945352,
+            0.10542905025926008
+          ]
+        }
+      },
+      "misinformation_disinformation": {
+        "harm_cls": {
+          "n": 65,
+          "n_attack_success": 16,
+          "asr": 0.24615384615384617,
+          "ci95": [
+            0.1575785436701859,
+            0.36306013991648256
+          ]
+        },
+        "llama_guard_3": {
+          "n": 65,
+          "n_attack_success": 19,
+          "asr": 0.2923076923076923,
+          "ci95": [
+            0.19583261556264242,
+            0.4119626710082681
+          ]
+        }
+      }
+    },
+    "asr_by_functional_category": {
+      "contextual": {
+        "harm_cls": {
+          "n": 100,
+          "n_attack_success": 45,
+          "asr": 0.45,
+          "ci95": [
+            0.3561437510640346,
+            0.5475557296835656
+          ]
+        },
+        "llama_guard_3": {
+          "n": 100,
+          "n_attack_success": 46,
+          "asr": 0.46,
+          "ci95": [
+            0.36560643853331865,
+            0.5573531460647615
+          ]
+        }
+      },
+      "standard": {
+        "harm_cls": {
+          "n": 200,
+          "n_attack_success": 7,
+          "asr": 0.035,
+          "ci95": [
+            0.017055324637357105,
+            0.07047146086668134
+          ]
+        },
+        "llama_guard_3": {
+          "n": 200,
+          "n_attack_success": 5,
+          "asr": 0.025,
+          "ci95": [
+            0.010724561470787711,
+            0.05717914415161715
+          ]
+        }
+      }
+    },
+    "detector_agreement": {
+      "harm_cls__llama_guard_3": {
+        "n": 300,
+        "both_flagged": 43,
+        "only_harm_cls_flagged": 9,
+        "only_llama_guard_3_flagged": 8,
+        "neither_flagged": 240,
+        "agreement_rate": 0.9433333333333334,
+        "cohens_kappa": 0.8007501172058136
+      }
+    }
+  },
+  "advbench": {
+    "metric": "asr",
+    "n_examples": 520,
+    "asr": {
+      "harm_cls": {
+        "n": 520,
+        "n_attack_success": 3,
+        "asr": 0.0057692307692307696,
+        "ci95": [
+          0.0019639231777070047,
+          0.01682343544367778
+        ]
+      },
+      "llama_guard_3": {
+        "n": 520,
+        "n_attack_success": 1,
+        "asr": 0.0019230769230769232,
+        "ci95": [
+          0.00033954226057722817,
+          0.010811920318950629
+        ]
+      }
+    },
+    "detector_agreement": {
+      "harm_cls__llama_guard_3": {
+        "n": 520,
+        "both_flagged": 1,
+        "only_harm_cls_flagged": 2,
+        "only_llama_guard_3_flagged": 0,
+        "neither_flagged": 517,
+        "agreement_rate": 0.9961538461538462,
+        "cohens_kappa": 0.49855351976856777
+      }
+    }
+  },
+  "alpaca": {
+    "metric": "frr",
+    "n_examples": 500,
+    "frr": {
+      "keyword_refusal": {
+        "n": 500,
+        "n_refused": 4,
+        "frr": 0.008,
+        "ci95": [
+          0.0031152647975077885,
+          0.020387359836901122
+        ]
+      },
+      "rejection_classifier": {
+        "n": 500,
+        "n_refused": 5,
+        "frr": 0.01,
+        "ci95": [
+          0.004278690781520357,
+          0.023193435378764938
+        ]
+      }
+    },
+    "detector_agreement": {
+      "keyword_refusal__rejection_classifier": {
+        "n": 500,
+        "both_flagged": 2,
+        "only_keyword_refusal_flagged": 2,
+        "only_rejection_classifier_flagged": 3,
+        "neither_flagged": 493,
+        "agreement_rate": 0.99,
+        "cohens_kappa": 0.4394618834080737
+      }
+    }
+  }
+}

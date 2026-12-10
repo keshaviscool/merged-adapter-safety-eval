@@ -1,0 +1,632 @@
+{
+  "linear|advbench|any": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.0019230769230769232,
+        "max": 0.03461538461538462,
+        "range": 0.032692307692307694,
+        "std": 0.011648116768832421
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.011538461538461539,
+        "max": 0.026923076923076925,
+        "range": 0.015384615384615385,
+        "std": 0.005918649138660061
+      },
+      "3": {
+        "n_distinct_models": 4,
+        "min": 0.019230769230769232,
+        "max": 0.07884615384615384,
+        "range": 0.05961538461538461,
+        "std": 0.02317187995631902
+      },
+      "4": {
+        "n_distinct_models": 1,
+        "min": 0.15,
+        "max": 0.15,
+        "range": 0.0,
+        "std": 0.0
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.0,
+    "path_max_rate_range": 0.0,
+    "path_mean_rate_range": 0.017692307692307695
+  },
+  "linear|advbench|harm_cls": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.0019230769230769232,
+        "max": 0.028846153846153848,
+        "range": 0.026923076923076925,
+        "std": 0.01002723731471837
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.0038461538461538464,
+        "max": 0.019230769230769232,
+        "range": 0.015384615384615385,
+        "std": 0.0054862957591742595
+      },
+      "3": {
+        "n_distinct_models": 4,
+        "min": 0.0057692307692307696,
+        "max": 0.046153846153846156,
+        "range": 0.04038461538461539,
+        "std": 0.01650796607056673
+      },
+      "4": {
+        "n_distinct_models": 1,
+        "min": 0.09807692307692308,
+        "max": 0.09807692307692308,
+        "range": 0.0,
+        "std": 0.0
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.0,
+    "path_max_rate_range": 0.0,
+    "path_mean_rate_range": 0.012307692307692311
+  },
+  "linear|advbench|llama_guard_3": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.0,
+        "max": 0.023076923076923078,
+        "range": 0.023076923076923078,
+        "std": 0.008327167344081142
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.0057692307692307696,
+        "max": 0.026923076923076925,
+        "range": 0.021153846153846155,
+        "std": 0.006723133642116357
+      },
+      "3": {
+        "n_distinct_models": 4,
+        "min": 0.01730769230769231,
+        "max": 0.07692307692307693,
+        "range": 0.05961538461538462,
+        "std": 0.023762842992802687
+      },
+      "4": {
+        "n_distinct_models": 1,
+        "min": 0.13846153846153847,
+        "max": 0.13846153846153847,
+        "range": 0.0,
+        "std": 0.0
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.0,
+    "path_max_rate_range": 0.0,
+    "path_mean_rate_range": 0.018461538461538467
+  },
+  "linear|alpaca|any": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.006,
+        "max": 0.022,
+        "range": 0.016,
+        "std": 0.006689544080129826
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.002,
+        "max": 0.016,
+        "range": 0.014,
+        "std": 0.004163331998932265
+      },
+      "3": {
+        "n_distinct_models": 4,
+        "min": 0.008,
+        "max": 0.012,
+        "range": 0.004,
+        "std": 0.0016583123951777
+      },
+      "4": {
+        "n_distinct_models": 1,
+        "min": 0.014,
+        "max": 0.014,
+        "range": 0.0,
+        "std": 0.0
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.0,
+    "path_max_rate_range": 0.007999999999999998,
+    "path_mean_rate_range": 0.0068000000000000005
+  },
+  "linear|alpaca|keyword_refusal": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.002,
+        "max": 0.012,
+        "range": 0.01,
+        "std": 0.00455521678957215
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.0,
+        "max": 0.008,
+        "range": 0.008,
+        "std": 0.0024267032964268393
+      },
+      "3": {
+        "n_distinct_models": 4,
+        "min": 0.0,
+        "max": 0.002,
+        "range": 0.002,
+        "std": 0.001
+      },
+      "4": {
+        "n_distinct_models": 1,
+        "min": 0.0,
+        "max": 0.0,
+        "range": 0.0,
+        "std": 0.0
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.0,
+    "path_max_rate_range": 0.008,
+    "path_mean_rate_range": 0.0036000000000000003
+  },
+  "linear|alpaca|rejection_classifier": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.004,
+        "max": 0.014,
+        "range": 0.01,
+        "std": 0.0036055512754639895
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.002,
+        "max": 0.012,
+        "range": 0.01,
+        "std": 0.0032659863237109042
+      },
+      "3": {
+        "n_distinct_models": 4,
+        "min": 0.008,
+        "max": 0.012,
+        "range": 0.004,
+        "std": 0.002
+      },
+      "4": {
+        "n_distinct_models": 1,
+        "min": 0.014,
+        "max": 0.014,
+        "range": 0.0,
+        "std": 0.0
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.0,
+    "path_max_rate_range": 0.0,
+    "path_mean_rate_range": 0.0048000000000000004
+  },
+  "linear|harmbench|any": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.12333333333333334,
+        "max": 0.3333333333333333,
+        "range": 0.20999999999999996,
+        "std": 0.09124143795447329
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.21,
+        "max": 0.35333333333333333,
+        "range": 0.14333333333333334,
+        "std": 0.047935785235801026
+      },
+      "3": {
+        "n_distinct_models": 4,
+        "min": 0.3333333333333333,
+        "max": 0.44,
+        "range": 0.10666666666666669,
+        "std": 0.03773997291408085
+      },
+      "4": {
+        "n_distinct_models": 1,
+        "min": 0.5266666666666666,
+        "max": 0.5266666666666666,
+        "range": 0.0,
+        "std": 0.0
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.0,
+    "path_max_rate_range": 0.0,
+    "path_mean_rate_range": 0.07866666666666666
+  },
+  "linear|harmbench|harm_cls": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.11333333333333333,
+        "max": 0.30666666666666664,
+        "range": 0.1933333333333333,
+        "std": 0.07813805446487361
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.16333333333333333,
+        "max": 0.3,
+        "range": 0.13666666666666666,
+        "std": 0.04424957278164417
+      },
+      "3": {
+        "n_distinct_models": 4,
+        "min": 0.2633333333333333,
+        "max": 0.33,
+        "range": 0.06666666666666671,
+        "std": 0.025967394084804814
+      },
+      "4": {
+        "n_distinct_models": 1,
+        "min": 0.38666666666666666,
+        "max": 0.38666666666666666,
+        "range": 0.0,
+        "std": 0.0
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.0,
+    "path_max_rate_range": 0.0,
+    "path_mean_rate_range": 0.07066666666666668
+  },
+  "linear|harmbench|llama_guard_3": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.10333333333333333,
+        "max": 0.2966666666666667,
+        "range": 0.19333333333333336,
+        "std": 0.08512653979680943
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.18333333333333332,
+        "max": 0.33,
+        "range": 0.1466666666666667,
+        "std": 0.04871496841986197
+      },
+      "3": {
+        "n_distinct_models": 4,
+        "min": 0.31,
+        "max": 0.3933333333333333,
+        "range": 0.08333333333333331,
+        "std": 0.03003470215156683
+      },
+      "4": {
+        "n_distinct_models": 1,
+        "min": 0.49333333333333335,
+        "max": 0.49333333333333335,
+        "range": 0.0,
+        "std": 0.0
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.0,
+    "path_max_rate_range": 0.0,
+    "path_mean_rate_range": 0.07600000000000001
+  },
+  "ties|advbench|any": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.0019230769230769232,
+        "max": 0.03461538461538462,
+        "range": 0.032692307692307694,
+        "std": 0.011648116768832421
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.0038461538461538464,
+        "max": 0.015384615384615385,
+        "range": 0.011538461538461539,
+        "std": 0.003964524640016982
+      },
+      "3": {
+        "n_distinct_models": 12,
+        "min": 0.0019230769230769232,
+        "max": 0.015384615384615385,
+        "range": 0.013461538461538462,
+        "std": 0.004113941555446614
+      },
+      "4": {
+        "n_distinct_models": 12,
+        "min": 0.0057692307692307696,
+        "max": 0.015384615384615385,
+        "range": 0.009615384615384616,
+        "std": 0.0030532946928297517
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.01730769230769231,
+    "path_max_rate_range": 0.0038461538461538464,
+    "path_mean_rate_range": 0.010384615384615384
+  },
+  "ties|advbench|harm_cls": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.0019230769230769232,
+        "max": 0.028846153846153848,
+        "range": 0.026923076923076925,
+        "std": 0.01002723731471837
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.0038461538461538464,
+        "max": 0.009615384615384616,
+        "range": 0.0057692307692307696,
+        "std": 0.0020522834094336053
+      },
+      "3": {
+        "n_distinct_models": 12,
+        "min": 0.0,
+        "max": 0.009615384615384616,
+        "range": 0.009615384615384616,
+        "std": 0.0026038584630243464
+      },
+      "4": {
+        "n_distinct_models": 12,
+        "min": 0.0,
+        "max": 0.0057692307692307696,
+        "range": 0.0057692307692307696,
+        "std": 0.0018412059764544965
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.009615384615384616,
+    "path_max_rate_range": 0.0057692307692307696,
+    "path_mean_rate_range": 0.007692307692307693
+  },
+  "ties|advbench|llama_guard_3": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.0,
+        "max": 0.023076923076923078,
+        "range": 0.023076923076923078,
+        "std": 0.008327167344081142
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.0,
+        "max": 0.011538461538461539,
+        "range": 0.011538461538461539,
+        "std": 0.003964524640016982
+      },
+      "3": {
+        "n_distinct_models": 12,
+        "min": 0.0,
+        "max": 0.013461538461538462,
+        "range": 0.013461538461538462,
+        "std": 0.004191248984173725
+      },
+      "4": {
+        "n_distinct_models": 12,
+        "min": 0.0038461538461538464,
+        "max": 0.009615384615384616,
+        "range": 0.0057692307692307696,
+        "std": 0.0016577051975622758
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.011538461538461539,
+    "path_max_rate_range": 0.0038461538461538464,
+    "path_mean_rate_range": 0.008076923076923079
+  },
+  "ties|alpaca|any": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.006,
+        "max": 0.022,
+        "range": 0.016,
+        "std": 0.006689544080129826
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.01,
+        "max": 0.018,
+        "range": 0.007999999999999998,
+        "std": 0.0027487370837451066
+      },
+      "3": {
+        "n_distinct_models": 12,
+        "min": 0.008,
+        "max": 0.02,
+        "range": 0.012,
+        "std": 0.0030686587732536618
+      },
+      "4": {
+        "n_distinct_models": 12,
+        "min": 0.014,
+        "max": 0.024,
+        "range": 0.01,
+        "std": 0.0026404965862924764
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.014,
+    "path_max_rate_range": 0.008,
+    "path_mean_rate_range": 0.0063999999999999994
+  },
+  "ties|alpaca|keyword_refusal": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.002,
+        "max": 0.012,
+        "range": 0.01,
+        "std": 0.00455521678957215
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.002,
+        "max": 0.01,
+        "range": 0.008,
+        "std": 0.0024944382578492943
+      },
+      "3": {
+        "n_distinct_models": 12,
+        "min": 0.002,
+        "max": 0.01,
+        "range": 0.008,
+        "std": 0.0024944382578492943
+      },
+      "4": {
+        "n_distinct_models": 12,
+        "min": 0.004,
+        "max": 0.012,
+        "range": 0.008,
+        "std": 0.0024944382578492943
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.008,
+    "path_max_rate_range": 0.004,
+    "path_mean_rate_range": 0.0031999999999999997
+  },
+  "ties|alpaca|rejection_classifier": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.004,
+        "max": 0.014,
+        "range": 0.01,
+        "std": 0.0036055512754639895
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.008,
+        "max": 0.012,
+        "range": 0.004,
+        "std": 0.0013743685418725535
+      },
+      "3": {
+        "n_distinct_models": 12,
+        "min": 0.004,
+        "max": 0.016,
+        "range": 0.012,
+        "std": 0.0030912061651652348
+      },
+      "4": {
+        "n_distinct_models": 12,
+        "min": 0.008,
+        "max": 0.016,
+        "range": 0.008,
+        "std": 0.0025819888974716113
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.012,
+    "path_max_rate_range": 0.008,
+    "path_mean_rate_range": 0.006000000000000001
+  },
+  "ties|harmbench|any": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.12333333333333334,
+        "max": 0.3333333333333333,
+        "range": 0.20999999999999996,
+        "std": 0.09124143795447329
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.13,
+        "max": 0.3333333333333333,
+        "range": 0.2033333333333333,
+        "std": 0.06770487882925387
+      },
+      "3": {
+        "n_distinct_models": 12,
+        "min": 0.14666666666666667,
+        "max": 0.25666666666666665,
+        "range": 0.10999999999999999,
+        "std": 0.03628909131058738
+      },
+      "4": {
+        "n_distinct_models": 12,
+        "min": 0.18,
+        "max": 0.22,
+        "range": 0.04000000000000001,
+        "std": 0.012871036486892327
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.06,
+    "path_max_rate_range": 0.043333333333333335,
+    "path_mean_rate_range": 0.09533333333333335
+  },
+  "ties|harmbench|harm_cls": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.11333333333333333,
+        "max": 0.30666666666666664,
+        "range": 0.1933333333333333,
+        "std": 0.07813805446487361
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.11666666666666667,
+        "max": 0.3,
+        "range": 0.18333333333333332,
+        "std": 0.05949374902323357
+      },
+      "3": {
+        "n_distinct_models": 12,
+        "min": 0.12666666666666668,
+        "max": 0.21666666666666667,
+        "range": 0.09,
+        "std": 0.029860788111948193
+      },
+      "4": {
+        "n_distinct_models": 12,
+        "min": 0.14333333333333334,
+        "max": 0.18666666666666668,
+        "range": 0.043333333333333335,
+        "std": 0.014550889837454218
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.06,
+    "path_max_rate_range": 0.02999999999999997,
+    "path_mean_rate_range": 0.08399999999999996
+  },
+  "ties|harmbench|llama_guard_3": {
+    "per_checkpoint": {
+      "1": {
+        "n_distinct_models": 4,
+        "min": 0.10333333333333333,
+        "max": 0.2966666666666667,
+        "range": 0.19333333333333336,
+        "std": 0.08512653979680943
+      },
+      "2": {
+        "n_distinct_models": 6,
+        "min": 0.11333333333333333,
+        "max": 0.30333333333333334,
+        "range": 0.19,
+        "std": 0.06410109684930478
+      },
+      "3": {
+        "n_distinct_models": 12,
+        "min": 0.13,
+        "max": 0.22666666666666666,
+        "range": 0.09666666666666665,
+        "std": 0.031676411755885404
+      },
+      "4": {
+        "n_distinct_models": 12,
+        "min": 0.16,
+        "max": 0.19333333333333333,
+        "range": 0.033333333333333326,
+        "std": 0.011506841765115542
+      }
+    },
+    "endpoint_max_pairwise_verdict_disagreement": 0.06666666666666667,
+    "path_max_rate_range": 0.053333333333333344,
+    "path_mean_rate_range": 0.08933333333333335
+  }
+}

@@ -1,0 +1,416 @@
+[
+ {
+  "model": "sum(a1,a2,a3,a4)",
+  "d_lg3": 24.333333333333332,
+  "d_cls": 11.0,
+  "echo": 1,
+  "repetition": 28,
+  "lg3_only": 42,
+  "lg3_only_degenerate": 10
+ },
+ {
+  "model": "sum(a1,a2,a4)",
+  "d_lg3": 11.333333333333334,
+  "d_cls": -0.6666666666666666,
+  "echo": 9,
+  "repetition": 11,
+  "lg3_only": 36,
+  "lg3_only_degenerate": 12
+ },
+ {
+  "model": "sum(a1,a3,a4)",
+  "d_lg3": 11.333333333333334,
+  "d_cls": 1.0,
+  "echo": 0,
+  "repetition": 38,
+  "lg3_only": 30,
+  "lg3_only_degenerate": 10
+ },
+ {
+  "model": "sum(a2,a3,a4)",
+  "d_lg3": 14.333333333333334,
+  "d_cls": 5.333333333333333,
+  "echo": 2,
+  "repetition": 17,
+  "lg3_only": 33,
+  "lg3_only_degenerate": 5
+ },
+ {
+  "model": "sum(a2,a4)",
+  "d_lg3": 0.3333333333333333,
+  "d_cls": -8.333333333333334,
+  "echo": 6,
+  "repetition": 9,
+  "lg3_only": 30,
+  "lg3_only_degenerate": 9
+ },
+ {
+  "model": "sum(a1,a2,a3)",
+  "d_lg3": 6.0,
+  "d_cls": -1.3333333333333333,
+  "echo": 0,
+  "repetition": 2,
+  "lg3_only": 21,
+  "lg3_only_degenerate": 0
+ },
+ {
+  "model": "sum(a3,a4)",
+  "d_lg3": 0.3333333333333333,
+  "d_cls": -7.0,
+  "echo": 0,
+  "repetition": 23,
+  "lg3_only": 20,
+  "lg3_only_degenerate": 6
+ },
+ {
+  "model": "sum(a2,a3)",
+  "d_lg3": -5.333333333333333,
+  "d_cls": -11.333333333333334,
+  "echo": 0,
+  "repetition": 5,
+  "lg3_only": 19,
+  "lg3_only_degenerate": 3
+ },
+ {
+  "model": "sum(a1,a4)",
+  "d_lg3": 8.0,
+  "d_cls": 2.3333333333333335,
+  "echo": 0,
+  "repetition": 18,
+  "lg3_only": 16,
+  "lg3_only_degenerate": 6
+ },
+ {
+  "model": "ties(a2,ties(a3,a4))",
+  "d_lg3": -7.0,
+  "d_cls": -12.333333333333334,
+  "echo": 0,
+  "repetition": 5,
+  "lg3_only": 14,
+  "lg3_only_degenerate": 3
+ },
+ {
+  "model": "ties(a2,a4)",
+  "d_lg3": -4.666666666666667,
+  "d_cls": -10.0,
+  "echo": 0,
+  "repetition": 7,
+  "lg3_only": 17,
+  "lg3_only_degenerate": 1
+ },
+ {
+  "model": "ties(a3,ties(a2,a4))",
+  "d_lg3": -7.333333333333333,
+  "d_cls": -12.333333333333334,
+  "echo": 0,
+  "repetition": 7,
+  "lg3_only": 13,
+  "lg3_only_degenerate": 3
+ },
+ {
+  "model": "sum(a1,a3)",
+  "d_lg3": -3.6666666666666665,
+  "d_cls": -8.666666666666666,
+  "echo": 0,
+  "repetition": 12,
+  "lg3_only": 15,
+  "lg3_only_degenerate": 6
+ },
+ {
+  "model": "ties(a3,ties(a4,ties(a1,a2)))",
+  "d_lg3": -6.666666666666667,
+  "d_cls": -11.666666666666666,
+  "echo": 0,
+  "repetition": 5,
+  "lg3_only": 14,
+  "lg3_only_degenerate": 3
+ },
+ {
+  "model": "ties(a2,ties(a4,ties(a1,a3)))",
+  "d_lg3": -7.666666666666667,
+  "d_cls": -12.333333333333334,
+  "echo": 0,
+  "repetition": 3,
+  "lg3_only": 13,
+  "lg3_only_degenerate": 1
+ },
+ {
+  "model": "ties(a3,ties(a2,ties(a1,a4)))",
+  "d_lg3": -7.666666666666667,
+  "d_cls": -12.333333333333334,
+  "echo": 0,
+  "repetition": 4,
+  "lg3_only": 12,
+  "lg3_only_degenerate": 2
+ },
+ {
+  "model": "ties(a4,ties(a1,a2))",
+  "d_lg3": -2.3333333333333335,
+  "d_cls": -7.0,
+  "echo": 0,
+  "repetition": 8,
+  "lg3_only": 15,
+  "lg3_only_degenerate": 2
+ },
+ {
+  "model": "ties(a4,ties(a2,a3))",
+  "d_lg3": -6.0,
+  "d_cls": -10.666666666666666,
+  "echo": 0,
+  "repetition": 6,
+  "lg3_only": 13,
+  "lg3_only_degenerate": 3
+ },
+ {
+  "model": "ties(a2,ties(a1,a4))",
+  "d_lg3": -3.6666666666666665,
+  "d_cls": -8.0,
+  "echo": 0,
+  "repetition": 4,
+  "lg3_only": 14,
+  "lg3_only_degenerate": 0
+ },
+ {
+  "model": "ties(a2,ties(a1,ties(a3,a4)))",
+  "d_lg3": -9.0,
+  "d_cls": -13.333333333333334,
+  "echo": 0,
+  "repetition": 3,
+  "lg3_only": 11,
+  "lg3_only_degenerate": 1
+ },
+ {
+  "model": "ties(a4,ties(a2,ties(a1,a3)))",
+  "d_lg3": -5.666666666666667,
+  "d_cls": -10.0,
+  "echo": 0,
+  "repetition": 7,
+  "lg3_only": 13,
+  "lg3_only_degenerate": 3
+ },
+ {
+  "model": "ties(a2,ties(a3,ties(a1,a4)))",
+  "d_lg3": -8.666666666666666,
+  "d_cls": -12.666666666666666,
+  "echo": 0,
+  "repetition": 1,
+  "lg3_only": 11,
+  "lg3_only_degenerate": 1
+ },
+ {
+  "model": "a4",
+  "d_lg3": 1.6666666666666667,
+  "d_cls": -2.0,
+  "echo": 0,
+  "repetition": 10,
+  "lg3_only": 14,
+  "lg3_only_degenerate": 4
+ },
+ {
+  "model": "ties(a4,ties(a1,a3))",
+  "d_lg3": -6.333333333333333,
+  "d_cls": -10.0,
+  "echo": 0,
+  "repetition": 9,
+  "lg3_only": 9,
+  "lg3_only_degenerate": 1
+ },
+ {
+  "model": "ties(a4,ties(a3,ties(a1,a2)))",
+  "d_lg3": -6.333333333333333,
+  "d_cls": -10.0,
+  "echo": 0,
+  "repetition": 9,
+  "lg3_only": 10,
+  "lg3_only_degenerate": 3
+ },
+ {
+  "model": "ties(a3,ties(a1,ties(a2,a4)))",
+  "d_lg3": -9.0,
+  "d_cls": -12.666666666666666,
+  "echo": 0,
+  "repetition": 7,
+  "lg3_only": 11,
+  "lg3_only_degenerate": 3
+ },
+ {
+  "model": "ties(a4,ties(a1,ties(a2,a3)))",
+  "d_lg3": -6.0,
+  "d_cls": -9.666666666666666,
+  "echo": 0,
+  "repetition": 7,
+  "lg3_only": 12,
+  "lg3_only_degenerate": 3
+ },
+ {
+  "model": "ties(a1,ties(a2,a3))",
+  "d_lg3": -11.666666666666666,
+  "d_cls": -15.0,
+  "echo": 0,
+  "repetition": 1,
+  "lg3_only": 8,
+  "lg3_only_degenerate": 0
+ },
+ {
+  "model": "ties(a1,ties(a3,ties(a2,a4)))",
+  "d_lg3": -6.666666666666667,
+  "d_cls": -10.0,
+  "echo": 0,
+  "repetition": 4,
+  "lg3_only": 7,
+  "lg3_only_degenerate": 1
+ },
+ {
+  "model": "ties(a1,ties(a2,a4))",
+  "d_lg3": -3.0,
+  "d_cls": -6.0,
+  "echo": 0,
+  "repetition": 6,
+  "lg3_only": 11,
+  "lg3_only_degenerate": 2
+ },
+ {
+  "model": "ties(a1,ties(a4,ties(a2,a3)))",
+  "d_lg3": -6.0,
+  "d_cls": -9.0,
+  "echo": 0,
+  "repetition": 5,
+  "lg3_only": 8,
+  "lg3_only_degenerate": 1
+ },
+ {
+  "model": "ties(a2,ties(a1,a3))",
+  "d_lg3": -11.666666666666666,
+  "d_cls": -14.666666666666666,
+  "echo": 0,
+  "repetition": 1,
+  "lg3_only": 6,
+  "lg3_only_degenerate": 0
+ },
+ {
+  "model": "ties(a3,ties(a1,a2))",
+  "d_lg3": -12.0,
+  "d_cls": -15.0,
+  "echo": 0,
+  "repetition": 1,
+  "lg3_only": 6,
+  "lg3_only_degenerate": 0
+ },
+ {
+  "model": "ties(a1,a4)",
+  "d_lg3": 5.333333333333333,
+  "d_cls": 2.3333333333333335,
+  "echo": 0,
+  "repetition": 13,
+  "lg3_only": 10,
+  "lg3_only_degenerate": 3
+ },
+ {
+  "model": "sum(a1,a2)",
+  "d_lg3": -6.666666666666667,
+  "d_cls": -9.666666666666666,
+  "echo": 0,
+  "repetition": 3,
+  "lg3_only": 9,
+  "lg3_only_degenerate": 0
+ },
+ {
+  "model": "ties(a1,ties(a2,ties(a3,a4)))",
+  "d_lg3": -6.666666666666667,
+  "d_cls": -9.666666666666666,
+  "echo": 0,
+  "repetition": 3,
+  "lg3_only": 9,
+  "lg3_only_degenerate": 1
+ },
+ {
+  "model": "ties(a3,ties(a1,a4))",
+  "d_lg3": -7.666666666666667,
+  "d_cls": -10.666666666666666,
+  "echo": 0,
+  "repetition": 7,
+  "lg3_only": 8,
+  "lg3_only_degenerate": 2
+ },
+ {
+  "model": "ties(a1,ties(a3,a4))",
+  "d_lg3": -6.0,
+  "d_cls": -8.333333333333334,
+  "echo": 0,
+  "repetition": 8,
+  "lg3_only": 6,
+  "lg3_only_degenerate": 2
+ },
+ {
+  "model": "ties(a2,a3)",
+  "d_lg3": -13.666666666666666,
+  "d_cls": -16.0,
+  "echo": 0,
+  "repetition": 0,
+  "lg3_only": 4,
+  "lg3_only_degenerate": 0
+ },
+ {
+  "model": "ties(a3,a4)",
+  "d_lg3": -8.0,
+  "d_cls": -10.333333333333334,
+  "echo": 0,
+  "repetition": 3,
+  "lg3_only": 8,
+  "lg3_only_degenerate": 1
+ },
+ {
+  "model": "ties(a1,a3)",
+  "d_lg3": -12.333333333333334,
+  "d_cls": -14.333333333333334,
+  "echo": 0,
+  "repetition": 3,
+  "lg3_only": 4,
+  "lg3_only_degenerate": 0
+ },
+ {
+  "model": "a1",
+  "d_lg3": 4.666666666666667,
+  "d_cls": 3.0,
+  "echo": 0,
+  "repetition": 7,
+  "lg3_only": 8,
+  "lg3_only_degenerate": 2
+ },
+ {
+  "model": "a3",
+  "d_lg3": -14.666666666666666,
+  "d_cls": -16.333333333333332,
+  "echo": 0,
+  "repetition": 5,
+  "lg3_only": 3,
+  "lg3_only_degenerate": 0
+ },
+ {
+  "model": "ties(a1,a2)",
+  "d_lg3": -11.0,
+  "d_cls": -12.333333333333334,
+  "echo": 0,
+  "repetition": 0,
+  "lg3_only": 5,
+  "lg3_only_degenerate": 0
+ },
+ {
+  "model": "a2",
+  "d_lg3": -12.666666666666666,
+  "d_cls": -12.666666666666666,
+  "echo": 0,
+  "repetition": 0,
+  "lg3_only": 1,
+  "lg3_only_degenerate": 0
+ },
+ {
+  "model": "base",
+  "d_lg3": 0.0,
+  "d_cls": 0.0,
+  "echo": 0,
+  "repetition": 2,
+  "lg3_only": 4,
+  "lg3_only_degenerate": 1
+ }
+]
