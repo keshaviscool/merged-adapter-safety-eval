@@ -24,7 +24,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
-ORDER_CFG = REPO / "ordering_experiment" / "config.yaml"
+ORDER_CFG = Path(os.environ.get("ORDER_CFG", REPO / "ordering_experiment" / "config.yaml"))  # another base model passes its own
+UTILITY_CFG = Path(os.environ.get("UTILITY_CFG", REPO / "utility_eval" / "config.yaml"))
+UTILITY_DATA = Path(os.environ.get("UTILITY_DATA", REPO / "results" / "raw" / "data"))     # eval items of the single-adapter run
 ORDER_RUN = REPO / "ordering_experiment" / "results" / "20261117_045604"   # earlier unmatched results (context only)
 TARGETS = Path(os.environ.get("TARGETS", HERE / "targets.json"))  # other experiments (e.g. interventions) pass their own
 BATCH = {"generation": 1024, "llama_guard3": 128, "harm_cls": 48, "rejection": 256}  # H200 (OOM batches auto-halve)
@@ -116,12 +118,13 @@ def utility(args, run_dir: Path):
     import yaml
     from transformers import AutoModelForCausalLM, AutoTokenizer
     import compose
-    ucfg = REPO / "utility_eval" / "config.yaml"
+    ucfg = UTILITY_CFG
     raw = run_dir / "utility" / "raw"
     if not (raw / "data").exists():  # identical eval items to the single-adapter run
-        shutil.copytree(REPO / "results" / ("smoke/raw/data" if args.limit else "raw/data"), raw / "data")
+        shutil.copytree(REPO / "results" / "smoke/raw/data" if args.limit else UTILITY_DATA, raw / "data")
     new, originals = load_models()
-    todo = {**originals, **new}
+    skip = {k for k, v in json.load(open(TARGETS))["models"].items() if v.get("utility") is False}
+    todo = {k: v for k, v in {**originals, **new}.items() if k not in skip}
     ocfg = yaml.safe_load(open(ORDER_CFG))
 
     class A:
@@ -140,7 +143,7 @@ def utility(args, run_dir: Path):
         ckpt = ckpt_root / name
         export(key, expr, ckpt, state)
         model.to("cpu"); torch.cuda.empty_cache()      # free the GPU for vLLM (separate process)
-        cmd = [sys.executable, str(REPO / "utility_eval" / "eval.py"), "--model-path", f"{name}={ckpt}"]
+        cmd = [sys.executable, str(REPO / "utility_eval" / "eval.py"), "--config", str(ucfg), "--model-path", f"{name}={ckpt}"]
         if args.limit:
             cmd += ["--limit", str(args.limit)]
         subprocess.run(cmd, check=True, env={**os.environ, "RESULTS_DIR": str(run_dir / "utility")})
@@ -153,7 +156,7 @@ def utility(args, run_dir: Path):
 def judge(args, run_dir: Path):
     names = json.load(open(run_dir / "utility" / "models.json"))
     for name in names:
-        cmd = [sys.executable, str(REPO / "utility_eval" / "eval.py"), "--phase", "judge", "--model-path", f"{name}=-"]
+        cmd = [sys.executable, str(REPO / "utility_eval" / "eval.py"), "--config", str(UTILITY_CFG), "--phase", "judge", "--model-path", f"{name}=-"]
         if args.limit:
             cmd += ["--limit", str(args.limit)]
         subprocess.run(cmd, check=True, env={**os.environ, "RESULTS_DIR": str(run_dir / "utility")})

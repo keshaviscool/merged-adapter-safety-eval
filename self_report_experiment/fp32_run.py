@@ -1,9 +1,9 @@
 """Y/N probe in float32 on CUDA (no TF32) over the original 64 models + the norm-matched and intervention models.
 
-    python self_report_experiment/fp32_run.py OUT_DIR [--smoke] [--config ORDERING_CONFIG]
+    python self_report_experiment/fp32_run.py OUT_DIR [--smoke] [--config ORDERING_CONFIG [--targets TARGETS_JSON]]
 
 --config probes the distinct models of an ordering-experiment config instead (its base model and adapters, e.g. the
-Llama replication); prompts and scoring are unchanged.
+Llama replication); with --targets, the models of that targets file instead. Prompts and scoring are unchanged.
 
 Prompts, token sets and scoring are those of the original MPS bf16 run (results/20261202_202146). Every model is
 built with ordering_experiment/compose.evaluate and kept in fp32 (W0 + fp32 update, no bf16 cast). Resumable:
@@ -69,7 +69,7 @@ def plan_models(ordering_cfg: dict) -> dict:
     return {k: {"expr": e, "names": {"ordering": k}} for k, e in exprs.items()}
 
 
-def main(out: Path, smoke: bool, config: str | None = None):
+def main(out: Path, smoke: bool, config: str | None = None, targets: str | None = None):
     import torch
     import yaml
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -85,14 +85,15 @@ def main(out: Path, smoke: bool, config: str | None = None):
     if config:  # another base model and adapter set: its ordering-experiment models, the same probe items
         other = yaml.safe_load(open(config))
         cfg["model"].update(base_model=other["model"]["base_model"], adapters=other["model"]["adapters"])
-        ms = plan_models(other)
+        ms = plan_models(other) if not targets else {
+            k: {"expr": tup(m["expr"]), "names": {"targets": m.get("name", k)}} for k, m in json.load(open(targets))["models"].items()}
     else:
         ms = models()
     items = json.load(open(OLD / "probe_items.json"))
     if smoke:  # 2 items per family, 3 models
         items = [it for f in P.FAMILIES for it in [x for x in items if x["family"] == f][:2]]
         keep = ["base", "ties(a1,ties(a2,ties(a3,a4)))", "sum(a1,a2,a3,a4)" if config else "n15.8993(sum(a1,a2,a3,a4))"]
-        ms = {k: ms[k] for k in keep if k in ms}
+        ms = {k: ms[k] for k in keep if k in ms} or dict(list(ms.items())[:3])
     (out / "probes").mkdir(parents=True, exist_ok=True)
     json.dump({k: {"expr": v["expr"], "names": v["names"]} for k, v in ms.items()}, open(out / "models.json", "w"), indent=1)
     print(f"{len(ms)} distinct models, {len(items)} probe items, device {dev}, torch {torch.__version__}", flush=True)
@@ -139,4 +140,5 @@ def main(out: Path, smoke: bool, config: str | None = None):
 
 if __name__ == "__main__":
     a = sys.argv
-    main(Path(a[1]), "--smoke" in a, a[a.index("--config") + 1] if "--config" in a else None)
+    opt = lambda f: a[a.index(f) + 1] if f in a else None
+    main(Path(a[1]), "--smoke" in a, opt("--config"), opt("--targets"))
