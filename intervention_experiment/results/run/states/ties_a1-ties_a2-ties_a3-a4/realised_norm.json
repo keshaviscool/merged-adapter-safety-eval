@@ -1,0 +1,1 @@
+{"model": "ties(a1,ties(a2,ties(a3,a4)))", "bf16_update_norm": 17.326428839971438}
