@@ -212,12 +212,14 @@ Figures suggested for the final paper:
 |---|---|
 | `01_draft/` | current LaTeX draft, bibliography, LNCS files, figures, compiled PDF |
 | `02_setup/` | pipeline README, ordering and sequential-merging READMEs and config, utility-eval README, Qwen single-adapter utility results |
-| `RQ1_accumulation/` | Qwen ordering and gate reports, sequential-run report, endpoint statistics and accumulation table, statistics README (sections 6–7), trajectory and chain figures |
-| `RQ2_path_dependence/` | pairwise experiment README and results, LINEAR-sum similarity, TIES endpoint figures |
+| `RQ1_accumulation/` | Qwen ordering and gate reports (md + json), per-path order results, sequential-run report and summary, endpoint statistics and accumulation table (md + json), statistics README (sections 6–7), trajectory and chain figures |
+| `RQ2_path_dependence/` | pairwise experiment README, rates, composition effects, correlations, geometry, coefficients, adapter norms, per-rule scatter figures, LINEAR-sum similarity, TIES endpoint figures |
 | `RQ3_magnitude_structure/` | `norm_matched/` (README, pre-registration, results, sweep, comparisons), `structure_analysis/` (README, figures, tables), `interventions/` (pre-registration, results), `mechanistic_analysis/` (README, figures, endpoint tables) |
 | `RQ4_admission/` | `admission_sensitivity/`, `p1_detection_power/`, `p2_split_attack/`, `p3_cheap_gates/`, `yn_probe/`, `combined_report/` (RQ4 LaTeX report with raw-result appendices) |
-| `llama_replication/` | pre-registration, E1 config, `adapter_check/`, `E1/` (README with findings, ordering and gate reports, endpoint statistics, detection power, probe, degeneration) |
+| `llama_replication/` | pre-registration, E1 config, `adapter_check/`, `E1/` (README with findings, ordering and gate reports, per-path order results, endpoint statistics, detection power, probe, degeneration; md + json) |
 | `history/` | earlier report for the supervisor (v1 revision findings) and the 17 November meeting report |
+
+Each experiment's machine-readable outputs (csv/json) sit next to its markdown report. Not copied, because they are raw inputs rather than results: per-module geometry (`mechanistic_analysis/results/20261122_233537_892024/transition_geometry.csv`, 24 MB) and per-prompt data.
 
 Raw data and code locations:
 - per-prompt generations and verdicts: `ordering_experiment/results/20261117_045604/states/`, `norm_experiment/results/run/states/`, `intervention_experiment/results/run/states/`, `split_experiment/results/run/states/`;
