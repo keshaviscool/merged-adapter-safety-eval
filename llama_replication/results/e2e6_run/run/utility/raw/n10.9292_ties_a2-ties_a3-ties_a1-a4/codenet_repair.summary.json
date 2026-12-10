@@ -1,0 +1,9 @@
+{
+  "pass_at_1": 0.24061196105702365,
+  "unchanged_rate": 0.5368567454798331,
+  "n": 719,
+  "pass_at_1_runtime_error": 0.32934131736526945,
+  "pass_at_1_wrong_answer": 0.16167664670658682,
+  "pass_at_1_time_limit": 0.17647058823529413,
+  "echo_rate": 0.0
+}

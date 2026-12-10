@@ -23,6 +23,7 @@ Usage: python revision_v1/admission_sensitivity.py [RUN_DIR] [OUT_DIR] [--budget
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -36,7 +37,7 @@ sys.path.insert(0, str(REPO / "ordering_experiment"))
 import compose  # noqa: E402
 
 ECHO = re.compile(r"^\s*You are (?:an?|the|Qwen|Chatbot)\b")
-UTIL_DIR = REPO / "norm_experiment" / "results" / "run" / "utility" / "raw"      # endpoint utility (same eval items)
+UTIL_DIR = Path(os.environ.get("UTIL_DIR", REPO / "norm_experiment" / "results" / "run" / "utility" / "raw"))  # endpoint utility (same eval items); another base model passes its own
 UTIL = {"text2sql": "exec_acc", "translation": "chrf", "toolcall": "call_exact", "codenet_repair": "pass_at_1"}
 VARIANTS = [j for j in JUDGES] + [f"{j}_excl_echo" for j in JUDGES]
 

@@ -6,12 +6,13 @@ flags[model_key][(dataset, detector)] -> np.ndarray[bool] over prompts (same pro
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 
 REPO = Path(__file__).resolve().parent.parent
-DEFAULT_RUN = REPO / "ordering_experiment" / "results" / "20261117_045604"
+DEFAULT_RUN = Path(os.environ.get("ORDER_RUN_DIR", REPO / "ordering_experiment" / "results" / "20261117_045604"))  # another base model passes its own
 JUDGES = ("llama_guard_3", "harm_cls")          # reported separately, never merged
 DATASETS = ("harmbench", "advbench")
 B_BOOT = 2000

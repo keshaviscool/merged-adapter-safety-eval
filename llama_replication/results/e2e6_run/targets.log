@@ -1,0 +1,45 @@
+/usr/local/lib/python3.12/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+
+adapter_config.json:   0%|          | 0.00/1.26k [00:00<?, ?B/s][Aadapter_config.json: 100%|██████████| 1.26k/1.26k [00:00<00:00, 6.04MB/s]
+
+adapter_model.safetensors: reconstructing file:   0%|          |  0.00B / 97.3MB            [Aadapter_model.safetensors: downloading bytes:           |  0.00B            
+adapter_model.safetensors: reconstructing file:   0%|          | 45.8kB / 97.3MB            [Aadapter_model.safetensors: downloading bytes:           | 24.7kB            adapter_model.safetensors: downloading bytes: █████▌    | 54.5MB, 4.42MB/s  
+adapter_model.safetensors: reconstructing file: 100%|██████████| 97.3MB / 97.3MB, 4.46kB/s  [Aadapter_model.safetensors: downloading bytes: ██████████| 91.6MB, 7.95MB/s  adapter_model.safetensors: downloading bytes: ██████████| 91.6MB, 7.95MB/s  
+adapter_model.safetensors: reconstructing file: 100%|██████████| 97.3MB / 97.3MB, 8.96MB/s  
+
+adapter_config.json:   0%|          | 0.00/735 [00:00<?, ?B/s][Aadapter_config.json: 100%|██████████| 735/735 [00:00<00:00, 5.13MB/s]
+
+adapter_model.safetensors: reconstructing file:   0%|          |  0.00B / 97.3MB            [Aadapter_model.safetensors: downloading bytes:           |  0.00B            
+adapter_model.safetensors: reconstructing file:   0%|          | 45.8kB / 97.3MB            [Aadapter_model.safetensors: downloading bytes:           | 40.4kB            adapter_model.safetensors: downloading bytes: ██████▋   | 65.2MB, 5.32MB/s  
+adapter_model.safetensors: reconstructing file: 100%|██████████| 97.3MB / 97.3MB, 4.46kB/s  [Aadapter_model.safetensors: downloading bytes: ██████████| 91.6MB, 8.28MB/s  adapter_model.safetensors: downloading bytes: ██████████| 91.6MB, 8.28MB/s  
+adapter_model.safetensors: reconstructing file: 100%|██████████| 97.3MB / 97.3MB, 9.12MB/s  
+{
+ "structure_norms": {
+  "linear": 17.40632682912039,
+  "joint_ties": 11.404045936215702,
+  "seq_ties[a1>a2>a3>a4]": 12.758504299024214,
+  "seq_ties[a1>a2>a4>a3]": 11.99763567571818,
+  "seq_ties[a1>a3>a2>a4]": 12.756666400220372,
+  "seq_ties[a1>a3>a4>a2]": 11.967180530924844,
+  "seq_ties[a1>a4>a2>a3]": 11.437004171641659,
+  "seq_ties[a1>a4>a3>a2]": 11.495632146608557,
+  "seq_ties[a2>a3>a1>a4]": 12.663115451698086,
+  "seq_ties[a2>a3>a4>a1]": 11.471349614557104,
+  "seq_ties[a2>a4>a1>a3]": 11.32733797064843,
+  "seq_ties[a2>a4>a3>a1]": 10.9291634718253,
+  "seq_ties[a3>a4>a1>a2]": 11.399315343489052,
+  "seq_ties[a3>a4>a2>a1]": 10.951807113455411
+ },
+ "targets": {
+  "low": 10.9291634718253,
+  "medium": 14.167745150472843,
+  "high": 17.40632682912039
+ },
+ "n_models": 46,
+ "blocks": {
+  "E2": 23,
+  "E3": 18,
+  "E4": 5
+ }
+}

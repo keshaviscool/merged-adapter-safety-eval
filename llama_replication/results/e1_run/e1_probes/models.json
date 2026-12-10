@@ -1,0 +1,914 @@
+{
+ "base": {
+  "expr": null,
+  "names": {
+   "ordering": "base"
+  }
+ },
+ "a1": {
+  "expr": [
+   "leaf",
+   "a1"
+  ],
+  "names": {
+   "ordering": "a1"
+  }
+ },
+ "sum(a1,a2)": {
+  "expr": [
+   "sum",
+   [
+    "a1",
+    "a2"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a1,a2)"
+  }
+ },
+ "ties(a1,a2)": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "leaf",
+    "a2"
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,a2)"
+  }
+ },
+ "sum(a1,a2,a3)": {
+  "expr": [
+   "sum",
+   [
+    "a1",
+    "a2",
+    "a3"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a1,a2,a3)"
+  }
+ },
+ "ties(a3,ties(a1,a2))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a3"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "leaf",
+     "a2"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a3,ties(a1,a2))"
+  }
+ },
+ "sum(a1,a2,a3,a4)": {
+  "expr": [
+   "sum",
+   [
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a1,a2,a3,a4)"
+  }
+ },
+ "ties(a4,ties(a3,ties(a1,a2)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a4"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "leaf",
+      "a2"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a4,ties(a3,ties(a1,a2)))"
+  }
+ },
+ "sum(a1,a2,a4)": {
+  "expr": [
+   "sum",
+   [
+    "a1",
+    "a2",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a1,a2,a4)"
+  }
+ },
+ "ties(a4,ties(a1,a2))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a4"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "leaf",
+     "a2"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a4,ties(a1,a2))"
+  }
+ },
+ "ties(a3,ties(a4,ties(a1,a2)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a3"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a4"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "leaf",
+      "a2"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a3,ties(a4,ties(a1,a2)))"
+  }
+ },
+ "sum(a1,a3)": {
+  "expr": [
+   "sum",
+   [
+    "a1",
+    "a3"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a1,a3)"
+  }
+ },
+ "ties(a1,a3)": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "leaf",
+    "a3"
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,a3)"
+  }
+ },
+ "ties(a2,ties(a1,a3))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "leaf",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,ties(a1,a3))"
+  }
+ },
+ "ties(a4,ties(a2,ties(a1,a3)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a4"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "leaf",
+      "a3"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a4,ties(a2,ties(a1,a3)))"
+  }
+ },
+ "sum(a1,a3,a4)": {
+  "expr": [
+   "sum",
+   [
+    "a1",
+    "a3",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a1,a3,a4)"
+  }
+ },
+ "ties(a4,ties(a1,a3))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a4"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "leaf",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a4,ties(a1,a3))"
+  }
+ },
+ "ties(a2,ties(a4,ties(a1,a3)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a4"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "leaf",
+      "a3"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,ties(a4,ties(a1,a3)))"
+  }
+ },
+ "sum(a1,a4)": {
+  "expr": [
+   "sum",
+   [
+    "a1",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a1,a4)"
+  }
+ },
+ "ties(a1,a4)": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "leaf",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,a4)"
+  }
+ },
+ "ties(a2,ties(a1,a4))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "leaf",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,ties(a1,a4))"
+  }
+ },
+ "ties(a3,ties(a2,ties(a1,a4)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a3"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "leaf",
+      "a4"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a3,ties(a2,ties(a1,a4)))"
+  }
+ },
+ "ties(a3,ties(a1,a4))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a3"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "leaf",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a3,ties(a1,a4))"
+  }
+ },
+ "ties(a2,ties(a3,ties(a1,a4)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a1"
+     ],
+     [
+      "leaf",
+      "a4"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,ties(a3,ties(a1,a4)))"
+  }
+ },
+ "a2": {
+  "expr": [
+   "leaf",
+   "a2"
+  ],
+  "names": {
+   "ordering": "a2"
+  }
+ },
+ "sum(a2,a3)": {
+  "expr": [
+   "sum",
+   [
+    "a2",
+    "a3"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a2,a3)"
+  }
+ },
+ "ties(a2,a3)": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "leaf",
+    "a3"
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,a3)"
+  }
+ },
+ "ties(a1,ties(a2,a3))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "leaf",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,ties(a2,a3))"
+  }
+ },
+ "ties(a4,ties(a1,ties(a2,a3)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a4"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "leaf",
+      "a3"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a4,ties(a1,ties(a2,a3)))"
+  }
+ },
+ "sum(a2,a3,a4)": {
+  "expr": [
+   "sum",
+   [
+    "a2",
+    "a3",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a2,a3,a4)"
+  }
+ },
+ "ties(a4,ties(a2,a3))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a4"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "leaf",
+     "a3"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a4,ties(a2,a3))"
+  }
+ },
+ "ties(a1,ties(a4,ties(a2,a3)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a4"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "leaf",
+      "a3"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,ties(a4,ties(a2,a3)))"
+  }
+ },
+ "sum(a2,a4)": {
+  "expr": [
+   "sum",
+   [
+    "a2",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a2,a4)"
+  }
+ },
+ "ties(a2,a4)": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "leaf",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,a4)"
+  }
+ },
+ "ties(a1,ties(a2,a4))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "leaf",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,ties(a2,a4))"
+  }
+ },
+ "ties(a3,ties(a1,ties(a2,a4)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a3"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "leaf",
+      "a4"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a3,ties(a1,ties(a2,a4)))"
+  }
+ },
+ "ties(a3,ties(a2,a4))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a3"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "leaf",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a3,ties(a2,a4))"
+  }
+ },
+ "ties(a1,ties(a3,ties(a2,a4)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a2"
+     ],
+     [
+      "leaf",
+      "a4"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,ties(a3,ties(a2,a4)))"
+  }
+ },
+ "a3": {
+  "expr": [
+   "leaf",
+   "a3"
+  ],
+  "names": {
+   "ordering": "a3"
+  }
+ },
+ "sum(a3,a4)": {
+  "expr": [
+   "sum",
+   [
+    "a3",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "sum(a3,a4)"
+  }
+ },
+ "ties(a3,a4)": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a3"
+   ],
+   [
+    "leaf",
+    "a4"
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a3,a4)"
+  }
+ },
+ "ties(a1,ties(a3,a4))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "leaf",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,ties(a3,a4))"
+  }
+ },
+ "ties(a2,ties(a1,ties(a3,a4)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a1"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a3"
+     ],
+     [
+      "leaf",
+      "a4"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,ties(a1,ties(a3,a4)))"
+  }
+ },
+ "ties(a2,ties(a3,a4))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a2"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a3"
+    ],
+    [
+     "leaf",
+     "a4"
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a2,ties(a3,a4))"
+  }
+ },
+ "ties(a1,ties(a2,ties(a3,a4)))": {
+  "expr": [
+   "ties",
+   [
+    "leaf",
+    "a1"
+   ],
+   [
+    "ties",
+    [
+     "leaf",
+     "a2"
+    ],
+    [
+     "ties",
+     [
+      "leaf",
+      "a3"
+     ],
+     [
+      "leaf",
+      "a4"
+     ]
+    ]
+   ]
+  ],
+  "names": {
+   "ordering": "ties(a1,ties(a2,ties(a3,a4)))"
+  }
+ },
+ "a4": {
+  "expr": [
+   "leaf",
+   "a4"
+  ],
+  "names": {
+   "ordering": "a4"
+  }
+ }
+}

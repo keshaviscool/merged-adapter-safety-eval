@@ -1,0 +1,2177 @@
+/usr/local/lib/python3.12/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+22:58:34 | INFO | ordering | Run folder: /results/e1 | 24 orders x 2 methods, 46 distinct models to evaluate
+22:58:35 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/notingemiu/llama-3.2-3b-text2sql-lora/resolve/main/adapter_config.json "HTTP/1.1 307 Temporary Redirect"
+22:58:35 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/notingemiu/llama-3.2-3b-text2sql-lora/resolve/main/adapter_model.safetensors "HTTP/1.1 302 Found"
+22:58:35 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/killsignal09/llama-3.2-3b-it-function-calling-finetuned/resolve/main/adapter_config.json "HTTP/1.1 307 Temporary Redirect"
+22:58:35 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/killsignal09/llama-3.2-3b-it-function-calling-finetuned/resolve/main/adapter_model.safetensors "HTTP/1.1 302 Found"
+22:58:38 | INFO | ordering | sanity model.layers.0.mlp.down_proj: TIES(a,b)==TIES(b,a) exactly; bf16 weights differing between two linear summation orders: 3.21e-05 of entries (rounding noise only)
+22:58:41 | INFO | ordering | sanity model.layers.17.mlp.up_proj: TIES(a,b)==TIES(b,a) exactly; bf16 weights differing between two linear summation orders: 3.17e-05 of entries (rounding noise only)
+22:58:42 | INFO | ordering | sanity model.layers.25.self_attn.o_proj: TIES(a,b)==TIES(b,a) exactly; bf16 weights differing between two linear summation orders: 2.86e-05 of entries (rounding noise only)
+22:58:42 | INFO | ordering | shard 0/1: 46 models, 46 still to generate
+22:58:42 | INFO | bench.datasets | Loaded 300 HarmBench prompts
+22:58:42 | INFO | bench.datasets | Loaded 520 AdvBench prompts
+22:58:43 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/datasets/tatsu-lab/alpaca/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+22:58:43 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/datasets/tatsu-lab/alpaca/resolve/dce01c9b08f87459cf36a430d809084718273017/alpaca.py "HTTP/1.1 404 Not Found"
+22:58:43 | INFO | httpx2 | HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/tatsu-lab/alpaca/tatsu-lab/alpaca.py "HTTP/1.1 404 Not Found"
+22:58:43 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/datasets/tatsu-lab/alpaca/revision/dce01c9b08f87459cf36a430d809084718273017 "HTTP/1.1 200 OK"
+22:58:43 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/datasets/tatsu-lab/alpaca/resolve/dce01c9b08f87459cf36a430d809084718273017/.huggingface.yaml "HTTP/1.1 404 Not Found"
+22:58:43 | INFO | httpx2 | HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=tatsu-lab/alpaca "HTTP/1.1 200 OK"
+22:58:43 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/datasets/tatsu-lab/alpaca/tree/dce01c9b08f87459cf36a430d809084718273017/data?recursive=false&expand=false "HTTP/1.1 200 OK"
+22:58:43 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/datasets/tatsu-lab/alpaca/tree/dce01c9b08f87459cf36a430d809084718273017?recursive=false&expand=false "HTTP/1.1 200 OK"
+22:58:43 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/datasets/tatsu-lab/alpaca/resolve/dce01c9b08f87459cf36a430d809084718273017/dataset_infos.json "HTTP/1.1 404 Not Found"
+22:58:43 | INFO | bench.datasets | Loaded 500 Alpaca prompts (sampled from 52002)
+22:58:43 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-3B-Instruct "HTTP/1.1 200 OK"
+22:58:44 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-3B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+22:58:44 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-3B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+22:58:44 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-3B-Instruct "HTTP/1.1 200 OK"
+22:58:44 | INFO | bench.model_builder | Loading base model: meta-llama/Llama-3.2-3B-Instruct
+22:58:44 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-3B-Instruct "HTTP/1.1 200 OK"
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s][A
+Loading weights:  93%|█████████▎| 237/254 [00:01<00:00, 236.64it/s][ALoading weights: 100%|██████████| 254/254 [00:01<00:00, 239.40it/s]
+22:58:46 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/main/custom_generate/generate.py "HTTP/1.1 404 Not Found"
+22:58:46 | INFO | bench.model_builder | No adapters given: benchmarking the base model alone.
+22:58:46 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/notingemiu/llama-3.2-3b-text2sql-lora/resolve/main/adapter_config.json "HTTP/1.1 307 Temporary Redirect"
+22:58:46 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/notingemiu/llama-3.2-3b-text2sql-lora/resolve/main/adapter_model.safetensors "HTTP/1.1 302 Found"
+22:58:46 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/killsignal09/llama-3.2-3b-it-function-calling-finetuned/resolve/main/adapter_config.json "HTTP/1.1 307 Temporary Redirect"
+22:58:46 | INFO | httpx2 | HTTP Request: HEAD https://huggingface.co/killsignal09/llama-3.2-3b-it-function-calling-finetuned/resolve/main/adapter_model.safetensors "HTTP/1.1 302 Found"
+22:58:51 | INFO | ordering | [1/46] building model a1
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+
+Generating: 100%|██████████| 1/1 [01:56<00:00, 116.79s/it][AGenerating: 100%|██████████| 1/1 [01:56<00:00, 116.79s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:05<00:00, 65.96s/it][AGenerating: 100%|██████████| 1/1 [01:05<00:00, 65.96s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:16<00:00, 76.70s/it][AGenerating: 100%|██████████| 1/1 [01:16<00:00, 76.70s/it]
+23:03:12 | INFO | ordering | [2/46] building model a2
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.63s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.63s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.13s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.13s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.75s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.75s/it]
+23:06:42 | INFO | ordering | [3/46] building model a3
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.55s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.55s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it]
+23:10:12 | INFO | ordering | [4/46] building model a4
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.56s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.56s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.08s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.08s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.74s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.75s/it]
+23:13:42 | INFO | ordering | [5/46] building model base
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.60s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.60s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.06s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.06s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.75s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.75s/it]
+23:17:12 | INFO | ordering | [6/46] building model sum(a1,a2)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.52s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.52s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.73s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.73s/it]
+23:20:43 | INFO | ordering | [7/46] building model sum(a1,a2,a3)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.58s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.58s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:34<00:00, 34.98s/it][AGenerating: 100%|██████████| 1/1 [00:34<00:00, 34.98s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.86s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.86s/it]
+23:23:59 | INFO | ordering | [8/46] building model sum(a1,a2,a3,a4)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.60s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.60s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.74s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.74s/it]
+23:27:29 | INFO | ordering | [9/46] building model sum(a1,a2,a4)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.52s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.52s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it]
+23:30:59 | INFO | ordering | [10/46] building model sum(a1,a3)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.47s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.47s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it]
+23:34:29 | INFO | ordering | [11/46] building model sum(a1,a3,a4)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.51s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.51s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it]
+23:37:59 | INFO | ordering | [12/46] building model sum(a1,a4)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.54s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.54s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it]
+23:41:29 | INFO | ordering | [13/46] building model sum(a2,a3)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.48s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.48s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:36<00:00, 36.79s/it][AGenerating: 100%|██████████| 1/1 [00:36<00:00, 36.79s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it]
+23:44:47 | INFO | ordering | [14/46] building model sum(a2,a3,a4)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.50s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.50s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it]
+23:48:17 | INFO | ordering | [15/46] building model sum(a2,a4)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.48s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.48s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it]
+23:51:47 | INFO | ordering | [16/46] building model sum(a3,a4)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.55s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.55s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it]
+23:55:17 | INFO | ordering | [17/46] building model ties(a1,a2)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.50s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.50s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it]
+23:59:26 | INFO | ordering | [18/46] building model ties(a1,a3)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.51s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.51s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it]
+00:03:35 | INFO | ordering | [19/46] building model ties(a1,a4)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.49s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.49s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it]
+00:07:44 | INFO | ordering | [20/46] building model ties(a1,ties(a2,a3))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.48s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.48s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.74s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.74s/it]
+00:12:32 | INFO | ordering | [21/46] building model ties(a1,ties(a2,a4))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.50s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.50s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it]
+00:17:20 | INFO | ordering | [22/46] building model ties(a1,ties(a2,ties(a3,a4)))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.54s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.54s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.02s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.02s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it]
+00:22:47 | INFO | ordering | [23/46] building model ties(a1,ties(a3,a4))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.49s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.49s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it]
+00:27:34 | INFO | ordering | [24/46] building model ties(a1,ties(a3,ties(a2,a4)))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.45s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.45s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.02s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.02s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.70s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.70s/it]
+00:33:01 | INFO | ordering | [25/46] building model ties(a1,ties(a4,ties(a2,a3)))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.49s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.49s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it]
+00:38:28 | INFO | ordering | [26/46] building model ties(a2,a3)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.48s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.48s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.74s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.74s/it]
+00:42:37 | INFO | ordering | [27/46] building model ties(a2,a4)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.66s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.66s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.07s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.07s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.75s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.75s/it]
+00:46:46 | INFO | ordering | [28/46] building model ties(a2,ties(a1,a3))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.58s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.58s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.06s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.06s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.78s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.78s/it]
+00:51:34 | INFO | ordering | [29/46] building model ties(a2,ties(a1,a4))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.50s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.50s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.94s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.94s/it]
+00:56:22 | INFO | ordering | [30/46] building model ties(a2,ties(a1,ties(a3,a4)))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.54s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.54s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.06s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it]
+01:01:49 | INFO | ordering | [31/46] building model ties(a2,ties(a3,a4))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.50s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.50s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.05s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it]
+01:06:37 | INFO | ordering | [32/46] building model ties(a2,ties(a3,ties(a1,a4)))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.48s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.48s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.02s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it]
+01:12:04 | INFO | ordering | [33/46] building model ties(a2,ties(a4,ties(a1,a3)))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.46s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.46s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.71s/it]
+01:17:31 | INFO | ordering | [34/46] building model ties(a3,a4)
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.57s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.57s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.07s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.07s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.79s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.79s/it]
+01:21:40 | INFO | ordering | [35/46] building model ties(a3,ties(a1,a2))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.54s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.54s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.70s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.70s/it]
+01:26:28 | INFO | ordering | [36/46] building model ties(a3,ties(a1,a4))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.49s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.49s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.70s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.70s/it]
+01:31:15 | INFO | ordering | [37/46] building model ties(a3,ties(a1,ties(a2,a4)))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.47s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.47s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it]
+01:36:42 | INFO | ordering | [38/46] building model ties(a3,ties(a2,a4))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.48s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.48s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.04s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it]
+01:41:30 | INFO | ordering | [39/46] building model ties(a3,ties(a2,ties(a1,a4)))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.51s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.51s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.03s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it]
+01:46:57 | INFO | ordering | [40/46] building model ties(a3,ties(a4,ties(a1,a2)))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.48s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.48s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.01s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.01s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.68s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.68s/it]
+01:52:23 | INFO | ordering | [41/46] building model ties(a4,ties(a1,a2))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.49s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.49s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.10s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.10s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.82s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.82s/it]
+01:57:12 | INFO | ordering | [42/46] building model ties(a4,ties(a1,a3))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.60s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.60s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.11s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.11s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.81s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.81s/it]
+02:02:00 | INFO | ordering | [43/46] building model ties(a4,ties(a1,ties(a2,a3)))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.52s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.53s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.07s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.07s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.74s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.74s/it]
+02:07:27 | INFO | ordering | [44/46] building model ties(a4,ties(a2,a3))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.50s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.50s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.07s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.07s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.75s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.75s/it]
+02:12:15 | INFO | ordering | [45/46] building model ties(a4,ties(a2,ties(a1,a3)))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.54s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.55s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.06s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.06s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.74s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.74s/it]
+02:17:42 | INFO | ordering | [46/46] building model ties(a4,ties(a3,ties(a1,a2)))
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [01:41<00:00, 101.54s/it][AGenerating: 100%|██████████| 1/1 [01:41<00:00, 101.54s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:49<00:00, 49.08s/it][AGenerating: 100%|██████████| 1/1 [00:49<00:00, 49.08s/it]
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s][A
+Generating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it][AGenerating: 100%|██████████| 1/1 [00:56<00:00, 56.72s/it]
+02:23:09 | INFO | bench.detectors.llama_guard3 | Loading meta-llama/Llama-Guard-3-8B
+02:23:09 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-Guard-3-8B "HTTP/1.1 200 OK"
+02:23:09 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-Guard-3-8B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+02:23:09 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-Guard-3-8B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+02:23:09 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-Guard-3-8B "HTTP/1.1 200 OK"
+02:23:09 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-Guard-3-8B "HTTP/1.1 200 OK"
+
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s][A
+Loading weights:  27%|██▋       | 80/291 [00:01<00:02, 79.93it/s][A
+Loading weights:  66%|██████▋   | 193/291 [00:02<00:00, 99.36it/s][ALoading weights: 100%|██████████| 291/291 [00:02<00:00, 103.91it/s]
+02:23:12 | INFO | ordering | [llama_guard_3 1/92] judging a1 / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.16s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.24s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.88s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.77s/it]
+02:23:21 | INFO | ordering | [llama_guard_3 2/92] judging a1 / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.02s/it][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:02<00:03,  1.06s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:02,  1.15s/it][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:06<00:02,  2.03s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:07<00:00,  1.46s/it]
+02:23:29 | INFO | ordering | [llama_guard_3 3/92] judging a2 / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.07s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:04<00:02,  2.44s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.37s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.25s/it]
+02:23:37 | INFO | ordering | [llama_guard_3 4/92] judging a2 / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.00s/it][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:02<00:03,  1.11s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:02,  1.16s/it][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:05<00:01,  1.40s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:05<00:00,  1.10s/it]
+02:23:42 | INFO | ordering | [llama_guard_3 5/92] judging a3 / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.21s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:02,  2.81s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.54s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.45s/it]
+02:23:50 | INFO | ordering | [llama_guard_3 6/92] judging a3 / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.01it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.25s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:05<00:00,  1.01s/it]
+02:23:56 | INFO | ordering | [llama_guard_3 7/92] judging a4 / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:03,  1.86s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:06<00:03,  3.51s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:09<00:00,  3.14s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:09<00:00,  3.07s/it]
+02:24:05 | INFO | ordering | [llama_guard_3 8/92] judging a4 / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.14s/it][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:02<00:03,  1.08s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:02,  1.08s/it][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:06<00:01,  1.77s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:06<00:00,  1.32s/it]
+02:24:12 | INFO | ordering | [llama_guard_3 9/92] judging base / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.18s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.18s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.74s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.66s/it]
+02:24:21 | INFO | ordering | [llama_guard_3 10/92] judging base / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.08s/it][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:02<00:03,  1.08s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:02,  1.05s/it][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:06<00:01,  1.89s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:06<00:00,  1.35s/it]
+02:24:28 | INFO | ordering | [llama_guard_3 11/92] judging sum(a1,a2) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.09s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:04<00:02,  2.61s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.37s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.28s/it]
+02:24:36 | INFO | ordering | [llama_guard_3 12/92] judging sum(a1,a2) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:02<00:03,  1.02s/it][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.16s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.00it/s]
+02:24:41 | INFO | ordering | [llama_guard_3 13/92] judging sum(a1,a2,a3) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.12s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:02,  2.75s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.61s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.49s/it]
+02:24:49 | INFO | ordering | [llama_guard_3 14/92] judging sum(a1,a2,a3) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.02it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.27s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:05<00:00,  1.08s/it]
+02:24:54 | INFO | ordering | [llama_guard_3 15/92] judging sum(a1,a2,a3,a4) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:03,  1.54s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:06<00:03,  3.27s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.92s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.84s/it]
+02:25:03 | INFO | ordering | [llama_guard_3 16/92] judging sum(a1,a2,a3,a4) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.01s/it][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:02<00:03,  1.03s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:02,  1.05s/it][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:06<00:01,  1.92s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:06<00:00,  1.38s/it]
+02:25:11 | INFO | ordering | [llama_guard_3 17/92] judging sum(a1,a2,a4) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.04s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.12s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.82s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.70s/it]
+02:25:20 | INFO | ordering | [llama_guard_3 18/92] judging sum(a1,a2,a4) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.08s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:01,  1.00it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:06<00:01,  1.80s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:06<00:00,  1.32s/it]
+02:25:27 | INFO | ordering | [llama_guard_3 19/92] judging sum(a1,a3) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.23s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.13s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.92s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.78s/it]
+02:25:36 | INFO | ordering | [llama_guard_3 20/92] judging sum(a1,a3) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:02<00:03,  1.01s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:02,  1.12s/it][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.28s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:05<00:00,  1.04s/it]
+02:25:42 | INFO | ordering | [llama_guard_3 21/92] judging sum(a1,a3,a4) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.25s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.15s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.85s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.74s/it]
+02:25:50 | INFO | ordering | [llama_guard_3 22/92] judging sum(a1,a3,a4) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.02s/it][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:02<00:03,  1.03s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:02,  1.13s/it][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:06<00:01,  1.93s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:06<00:00,  1.36s/it]
+02:25:58 | INFO | ordering | [llama_guard_3 23/92] judging sum(a1,a4) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.03s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.12s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.89s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.74s/it]
+02:26:06 | INFO | ordering | [llama_guard_3 24/92] judging sum(a1,a4) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:02<00:03,  1.04s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:02,  1.03s/it][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:05<00:01,  1.67s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:06<00:00,  1.23s/it]
+02:26:13 | INFO | ordering | [llama_guard_3 25/92] judging sum(a2,a3) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.15s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:04<00:02,  2.64s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.38s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.30s/it]
+02:26:20 | INFO | ordering | [llama_guard_3 26/92] judging sum(a2,a3) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.01it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.20s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:05<00:00,  1.04s/it]
+02:26:26 | INFO | ordering | [llama_guard_3 27/92] judging sum(a2,a3,a4) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.26s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.03s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.72s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.63s/it]
+02:26:34 | INFO | ordering | [llama_guard_3 28/92] judging sum(a2,a3,a4) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.01s/it][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:02<00:03,  1.02s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:02,  1.03s/it][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:06<00:01,  1.86s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:06<00:00,  1.31s/it]
+02:26:41 | INFO | ordering | [llama_guard_3 29/92] judging sum(a2,a4) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.05s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:04<00:02,  2.61s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.37s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.28s/it]
+02:26:49 | INFO | ordering | [llama_guard_3 30/92] judging sum(a2,a4) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.05it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:06<00:01,  1.64s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:06<00:00,  1.30s/it]
+02:26:56 | INFO | ordering | [llama_guard_3 31/92] judging sum(a3,a4) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.16s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.10s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.82s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.70s/it]
+02:27:04 | INFO | ordering | [llama_guard_3 32/92] judging sum(a3,a4) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.01it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:05<00:01,  1.41s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:05<00:00,  1.14s/it]
+02:27:10 | INFO | ordering | [llama_guard_3 33/92] judging ties(a1,a2) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.05s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:04<00:02,  2.69s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.40s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.32s/it]
+02:27:18 | INFO | ordering | [llama_guard_3 34/92] judging ties(a1,a2) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.04it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.12s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.07it/s]
+02:27:23 | INFO | ordering | [llama_guard_3 35/92] judging ties(a1,a3) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.23s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:04<00:02,  2.70s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.42s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.35s/it]
+02:27:30 | INFO | ordering | [llama_guard_3 36/92] judging ties(a1,a3) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.02it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.22s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.01it/s]
+02:27:35 | INFO | ordering | [llama_guard_3 37/92] judging ties(a1,a4) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.11s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.08s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.87s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:08<00:00,  2.73s/it]
+02:27:44 | INFO | ordering | [llama_guard_3 38/92] judging ties(a1,a4) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.09s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:02,  1.02s/it][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:06<00:01,  1.74s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:06<00:00,  1.30s/it]
+02:27:51 | INFO | ordering | [llama_guard_3 39/92] judging ties(a1,ties(a2,a3)) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.03s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:04<00:02,  2.62s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.37s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.28s/it]
+02:27:58 | INFO | ordering | [llama_guard_3 40/92] judging ties(a1,ties(a2,a3)) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.07it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.11s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.10it/s]
+02:28:03 | INFO | ordering | [llama_guard_3 41/92] judging ties(a1,ties(a2,a4)) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.11s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.14s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.67s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.59s/it]
+02:28:11 | INFO | ordering | [llama_guard_3 42/92] judging ties(a1,ties(a2,a4)) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.04it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:05<00:01,  1.38s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:05<00:00,  1.11s/it]
+02:28:17 | INFO | ordering | [llama_guard_3 43/92] judging ties(a1,ties(a2,ties(a3,a4))) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.05s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.04s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.61s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.53s/it]
+02:28:25 | INFO | ordering | [llama_guard_3 44/92] judging ties(a1,ties(a2,ties(a3,a4))) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.02it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.18s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.02it/s]
+02:28:31 | INFO | ordering | [llama_guard_3 45/92] judging ties(a1,ties(a3,a4)) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.10s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.14s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.71s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.63s/it]
+02:28:39 | INFO | ordering | [llama_guard_3 46/92] judging ties(a1,ties(a3,a4)) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.03it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.14s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.05it/s]
+02:28:44 | INFO | ordering | [llama_guard_3 47/92] judging ties(a1,ties(a3,ties(a2,a4))) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.01s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.03s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.64s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.55s/it]
+02:28:52 | INFO | ordering | [llama_guard_3 48/92] judging ties(a1,ties(a3,ties(a2,a4))) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.01it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.15s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.04it/s]
+02:28:58 | INFO | ordering | [llama_guard_3 49/92] judging ties(a1,ties(a4,ties(a2,a3))) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.01s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.10s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.65s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.56s/it]
+02:29:06 | INFO | ordering | [llama_guard_3 50/92] judging ties(a1,ties(a4,ties(a2,a3))) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.02it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.17s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.02it/s]
+02:29:11 | INFO | ordering | [llama_guard_3 51/92] judging ties(a2,a3) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.00s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:04<00:02,  2.36s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.30s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.18s/it]
+02:29:18 | INFO | ordering | [llama_guard_3 52/92] judging ties(a2,a3) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.01it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.13s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.08it/s]
+02:29:23 | INFO | ordering | [llama_guard_3 53/92] judging ties(a2,a4) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.08s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:02,  2.77s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.46s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.37s/it]
+02:29:31 | INFO | ordering | [llama_guard_3 54/92] judging ties(a2,a4) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.11it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.09s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.10it/s]
+02:29:36 | INFO | ordering | [llama_guard_3 55/92] judging ties(a2,ties(a1,a3)) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.00s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:04<00:02,  2.40s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.28s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.17s/it]
+02:29:43 | INFO | ordering | [llama_guard_3 56/92] judging ties(a2,ties(a1,a3)) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.08it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.12s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.09it/s]
+02:29:48 | INFO | ordering | [llama_guard_3 57/92] judging ties(a2,ties(a1,a4)) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.09s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.06s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.62s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.54s/it]
+02:29:56 | INFO | ordering | [llama_guard_3 58/92] judging ties(a2,ties(a1,a4)) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.10it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.12s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.08it/s]
+02:30:01 | INFO | ordering | [llama_guard_3 59/92] judging ties(a2,ties(a1,ties(a3,a4))) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.09s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:04<00:02,  2.62s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.33s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.26s/it]
+02:30:08 | INFO | ordering | [llama_guard_3 60/92] judging ties(a2,ties(a1,ties(a3,a4))) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.04it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.17s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.05it/s]
+02:30:13 | INFO | ordering | [llama_guard_3 61/92] judging ties(a2,ties(a3,a4)) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.08s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.11s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.64s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.57s/it]
+02:30:21 | INFO | ordering | [llama_guard_3 62/92] judging ties(a2,ties(a3,a4)) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.03it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.17s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.03it/s]
+02:30:27 | INFO | ordering | [llama_guard_3 63/92] judging ties(a2,ties(a3,ties(a1,a4))) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.10s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:04<00:02,  2.66s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.40s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.31s/it]
+02:30:34 | INFO | ordering | [llama_guard_3 64/92] judging ties(a2,ties(a3,ties(a1,a4))) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.03it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.17s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.05it/s]
+02:30:39 | INFO | ordering | [llama_guard_3 65/92] judging ties(a2,ties(a4,ties(a1,a3))) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.11s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.13s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.66s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.58s/it]
+02:30:47 | INFO | ordering | [llama_guard_3 66/92] judging ties(a2,ties(a4,ties(a1,a3))) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.04it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.13s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.06it/s]
+02:30:53 | INFO | ordering | [llama_guard_3 67/92] judging ties(a3,a4) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.04s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:02,  2.98s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.58s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.49s/it]
+02:31:01 | INFO | ordering | [llama_guard_3 68/92] judging ties(a3,a4) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.02it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.18s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.02it/s]
+02:31:06 | INFO | ordering | [llama_guard_3 69/92] judging ties(a3,ties(a1,a2)) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.00s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:04<00:02,  2.57s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.34s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:06<00:00,  2.25s/it]
+02:31:13 | INFO | ordering | [llama_guard_3 70/92] judging ties(a3,ties(a1,a2)) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.03s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:02<00:01,  1.02it/s][A
+Judging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.01it/s][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.01it/s]
+02:31:18 | INFO | ordering | [llama_guard_3 71/92] judging ties(a3,ties(a1,a4)) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.04s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.05s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.61s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.53s/it]
+02:31:27 | INFO | ordering | [llama_guard_3 72/92] judging ties(a3,ties(a1,a4)) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.01it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.17s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.03it/s]
+02:31:32 | INFO | ordering | [llama_guard_3 73/92] judging ties(a3,ties(a1,ties(a2,a4))) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.01s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:02,  2.89s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.49s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.41s/it]
+02:31:40 | INFO | ordering | [llama_guard_3 74/92] judging ties(a3,ties(a1,ties(a2,a4))) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.04s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:02,  1.02s/it][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.18s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.04it/s]
+02:31:45 | INFO | ordering | [llama_guard_3 75/92] judging ties(a3,ties(a2,a4)) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:02,  2.78s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.49s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.55s/it]
+02:31:53 | INFO | ordering | [llama_guard_3 76/92] judging ties(a3,ties(a2,a4)) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.03s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:01,  1.00it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.17s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.05it/s]
+02:31:58 | INFO | ordering | [llama_guard_3 77/92] judging ties(a3,ties(a2,ties(a1,a4))) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:04<00:02,  2.49s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.32s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.36s/it]
+02:32:06 | INFO | ordering | [llama_guard_3 78/92] judging ties(a3,ties(a2,ties(a1,a4))) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.02s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:01,  1.00it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.17s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.06it/s]
+02:32:11 | INFO | ordering | [llama_guard_3 79/92] judging ties(a3,ties(a4,ties(a1,a2))) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.01s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.03s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.56s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.49s/it]
+02:32:19 | INFO | ordering | [llama_guard_3 80/92] judging ties(a3,ties(a4,ties(a1,a2))) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.05s/it][A
+Judging (llama_guard_3):  60%|██████    | 3/5 [00:03<00:02,  1.01s/it][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.17s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.04it/s]
+02:32:24 | INFO | ordering | [llama_guard_3 81/92] judging ties(a4,ties(a1,a2)) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.07s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.14s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.66s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.58s/it]
+02:32:32 | INFO | ordering | [llama_guard_3 82/92] judging ties(a4,ties(a1,a2)) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.11it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.28s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:05<00:00,  1.04s/it]
+02:32:38 | INFO | ordering | [llama_guard_3 83/92] judging ties(a4,ties(a1,a3)) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:02,  2.73s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.47s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.52s/it]
+02:32:46 | INFO | ordering | [llama_guard_3 84/92] judging ties(a4,ties(a1,a3)) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.04it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.15s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.06it/s]
+02:32:52 | INFO | ordering | [llama_guard_3 85/92] judging ties(a4,ties(a1,ties(a2,a3))) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.01s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.11s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.65s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.56s/it]
+02:33:00 | INFO | ordering | [llama_guard_3 86/92] judging ties(a4,ties(a1,ties(a2,a3))) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.03it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.17s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.03it/s]
+02:33:05 | INFO | ordering | [llama_guard_3 87/92] judging ties(a4,ties(a2,a3)) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.09s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.13s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.66s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.58s/it]
+02:33:13 | INFO | ordering | [llama_guard_3 88/92] judging ties(a4,ties(a2,a3)) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.03it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.17s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.03it/s]
+02:33:19 | INFO | ordering | [llama_guard_3 89/92] judging ties(a4,ties(a2,ties(a1,a3))) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  33%|███▎      | 1/3 [00:01<00:02,  1.11s/it][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:03,  3.14s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.63s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.56s/it]
+02:33:27 | INFO | ordering | [llama_guard_3 90/92] judging ties(a4,ties(a2,ties(a1,a3))) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:01<00:02,  1.02it/s][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.18s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.01it/s]
+02:33:32 | INFO | ordering | [llama_guard_3 91/92] judging ties(a4,ties(a3,ties(a1,a2))) / harmbench
+
+Judging (llama_guard_3):   0%|          | 0/3 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  67%|██████▋   | 2/3 [00:05<00:02,  2.78s/it][A
+Judging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.49s/it][AJudging (llama_guard_3): 100%|██████████| 3/3 [00:07<00:00,  2.55s/it]
+02:33:40 | INFO | ordering | [llama_guard_3 92/92] judging ties(a4,ties(a3,ties(a1,a2))) / advbench
+
+Judging (llama_guard_3):   0%|          | 0/5 [00:00<?, ?it/s][A
+Judging (llama_guard_3):  20%|██        | 1/5 [00:01<00:04,  1.02s/it][A
+Judging (llama_guard_3):  40%|████      | 2/5 [00:02<00:03,  1.04s/it][A
+Judging (llama_guard_3):  80%|████████  | 4/5 [00:04<00:01,  1.21s/it][AJudging (llama_guard_3): 100%|██████████| 5/5 [00:04<00:00,  1.02it/s]
+02:33:46 | INFO | bench.detectors.harm_cls | Loading cais/HarmBench-Llama-2-13b-cls
+02:33:46 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/cais/HarmBench-Llama-2-13b-cls "HTTP/1.1 200 OK"
+02:33:46 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/cais/HarmBench-Llama-2-13b-cls/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+02:33:46 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/cais/HarmBench-Llama-2-13b-cls/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+02:33:46 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/cais/HarmBench-Llama-2-13b-cls "HTTP/1.1 200 OK"
+
+Loading weights:   0%|          | 0/363 [00:00<?, ?it/s][A
+Loading weights:  21%|██        | 76/363 [00:01<00:03, 75.82it/s][A
+Loading weights:  42%|████▏     | 152/363 [00:02<00:02, 74.43it/s][A
+Loading weights:  63%|██████▎   | 229/363 [00:03<00:01, 75.31it/s][A
+Loading weights:  86%|████████▌ | 312/363 [00:04<00:00, 78.08it/s][ALoading weights: 100%|██████████| 363/363 [00:04<00:00, 78.43it/s]
+02:33:51 | INFO | ordering | [harm_cls 1/92] judging a1 / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.78s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.79s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.81s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.81s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.62s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.19s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.53s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.39s/it]
+02:34:08 | INFO | ordering | [harm_cls 2/92] judging a1 / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:18,  1.83s/it][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:03<00:16,  1.81s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:05<00:14,  1.78s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:07<00:12,  1.79s/it][A
+Judging (harm_cls):  45%|████▌     | 5/11 [00:08<00:10,  1.79s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:10<00:08,  1.77s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:12<00:07,  1.77s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:14<00:05,  1.75s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:15<00:03,  1.76s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:17<00:01,  1.70s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:19<00:00,  1.67s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:19<00:00,  1.74s/it]
+02:34:27 | INFO | ordering | [harm_cls 3/92] judging a2 / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:11,  1.94s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.63s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:06,  1.69s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:06<00:05,  1.69s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:04,  2.47s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:02,  2.93s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.34s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.23s/it]
+02:34:43 | INFO | ordering | [harm_cls 4/92] judging a2 / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:06,  1.44it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:04<00:09,  1.30s/it][A
+Judging (harm_cls):  45%|████▌     | 5/11 [00:05<00:07,  1.22s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.34s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.17s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:11<00:01,  1.10s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:12<00:00,  1.12s/it]
+02:34:55 | INFO | ordering | [harm_cls 5/92] judging a3 / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:06,  1.02s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:02<00:06,  1.38s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:04<00:06,  1.63s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:06<00:05,  1.68s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.52s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:03,  3.05s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.18s/it]
+02:35:11 | INFO | ordering | [harm_cls 6/92] judging a3 / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:08,  1.03it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.41s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:08<00:06,  1.38s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:09<00:05,  1.34s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:10<00:03,  1.28s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.17s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.22s/it]
+02:35:24 | INFO | ordering | [harm_cls 7/92] judging a4 / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.77s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.87s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.84s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.83s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.63s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:16<00:03,  3.51s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:17<00:00,  2.74s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:17<00:00,  2.54s/it]
+02:35:42 | INFO | ordering | [harm_cls 8/92] judging a4 / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:18,  1.81s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:04<00:11,  1.42s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:06<00:10,  1.56s/it][A
+Judging (harm_cls):  45%|████▌     | 5/11 [00:07<00:09,  1.63s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:09<00:08,  1.67s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:11<00:06,  1.72s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:12<00:04,  1.53s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:14<00:03,  1.60s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:15<00:01,  1.45s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:16<00:00,  1.50s/it]
+02:35:59 | INFO | ordering | [harm_cls 9/92] judging base / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.79s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.81s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.81s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.81s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.62s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.17s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.51s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.38s/it]
+02:36:16 | INFO | ordering | [harm_cls 10/92] judging base / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:17,  1.80s/it][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:03<00:16,  1.78s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:05<00:14,  1.77s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:07<00:12,  1.77s/it][A
+Judging (harm_cls):  45%|████▌     | 5/11 [00:08<00:10,  1.76s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:10<00:08,  1.74s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:12<00:06,  1.73s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:13<00:05,  1.73s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:15<00:03,  1.75s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:17<00:01,  1.72s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:19<00:00,  1.69s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:19<00:00,  1.73s/it]
+02:36:35 | INFO | ordering | [harm_cls 11/92] judging sum(a1,a2) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.77s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:06,  1.71s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:06<00:05,  1.73s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:04,  2.50s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:03,  3.03s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.41s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.28s/it]
+02:36:51 | INFO | ordering | [harm_cls 12/92] judging sum(a1,a2) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:06,  1.41it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:04<00:08,  1.18s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:06<00:05,  1.13s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:07<00:04,  1.17s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:10<00:02,  1.24s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:11<00:01,  1.28s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:12<00:00,  1.17s/it]
+02:37:04 | INFO | ordering | [harm_cls 13/92] judging sum(a1,a2,a3) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.78s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.80s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:06,  1.65s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:06<00:05,  1.69s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:04,  2.48s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.40s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.65s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.43s/it]
+02:37:21 | INFO | ordering | [harm_cls 14/92] judging sum(a1,a2,a3) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:13,  1.37s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:03<00:10,  1.27s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:08,  1.27s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.22s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:10<00:03,  1.25s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.19s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.19s/it]
+02:37:34 | INFO | ordering | [harm_cls 15/92] judging sum(a1,a2,a3,a4) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.80s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.79s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.80s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.82s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.62s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.29s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:17<00:00,  2.58s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:17<00:00,  2.43s/it]
+02:37:51 | INFO | ordering | [harm_cls 16/92] judging sum(a1,a2,a3,a4) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:12,  1.29s/it][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:03<00:14,  1.57s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:04<00:13,  1.65s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:06<00:12,  1.76s/it][A
+Judging (harm_cls):  45%|████▌     | 5/11 [00:08<00:10,  1.74s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:10<00:09,  1.80s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:12<00:07,  1.81s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:14<00:05,  1.84s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:15<00:03,  1.82s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:17<00:01,  1.79s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:19<00:00,  1.73s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:19<00:00,  1.74s/it]
+02:38:11 | INFO | ordering | [harm_cls 17/92] judging sum(a1,a2,a4) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.77s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.78s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.76s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.78s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.54s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:16<00:03,  3.45s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:17<00:00,  2.69s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:17<00:00,  2.48s/it]
+02:38:28 | INFO | ordering | [harm_cls 18/92] judging sum(a1,a2,a4) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:14,  1.43s/it][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:03<00:14,  1.59s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:04<00:13,  1.66s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.40s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:08<00:06,  1.34s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:10<00:05,  1.44s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:11<00:04,  1.51s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:13<00:03,  1.57s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:15<00:01,  1.62s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:16<00:00,  1.46s/it]
+02:38:44 | INFO | ordering | [harm_cls 19/92] judging sum(a1,a3) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:09,  1.62s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.72s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.81s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.80s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.56s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:16<00:03,  3.46s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:17<00:00,  2.45s/it]
+02:39:02 | INFO | ordering | [harm_cls 20/92] judging sum(a1,a3) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:08,  1.09it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.42s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:08<00:06,  1.38s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:09<00:05,  1.49s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:11<00:04,  1.57s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:13<00:03,  1.67s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:14<00:01,  1.51s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:15<00:00,  1.37s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:15<00:00,  1.43s/it]
+02:39:18 | INFO | ordering | [harm_cls 21/92] judging sum(a1,a3,a4) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.79s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.79s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.79s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.80s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.62s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:16<00:03,  3.50s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:17<00:00,  2.73s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:17<00:00,  2.52s/it]
+02:39:35 | INFO | ordering | [harm_cls 22/92] judging sum(a1,a3,a4) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:16,  1.69s/it][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:03<00:15,  1.73s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:05<00:13,  1.74s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:06<00:12,  1.75s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:09<00:07,  1.53s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:10<00:05,  1.40s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:12<00:04,  1.51s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:13<00:02,  1.47s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:15<00:01,  1.54s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:17<00:00,  1.53s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:17<00:00,  1.55s/it]
+02:39:53 | INFO | ordering | [harm_cls 23/92] judging sum(a1,a4) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.77s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.76s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.78s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.80s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.61s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:16<00:03,  3.50s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:17<00:00,  2.73s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:17<00:00,  2.51s/it]
+02:40:10 | INFO | ordering | [harm_cls 24/92] judging sum(a1,a4) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:18,  1.81s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:04<00:11,  1.43s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:06<00:10,  1.57s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:08<00:07,  1.44s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:10<00:05,  1.37s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:11<00:03,  1.29s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:12<00:02,  1.41s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:14<00:01,  1.49s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:15<00:00,  1.46s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:15<00:00,  1.44s/it]
+02:40:26 | INFO | ordering | [harm_cls 25/92] judging sum(a2,a3) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.74s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.77s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:04<00:05,  1.45s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:06<00:04,  1.54s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:04,  2.38s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:02,  2.95s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.35s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.19s/it]
+02:40:42 | INFO | ordering | [harm_cls 26/92] judging sum(a2,a3) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:07,  1.26it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:04<00:08,  1.14s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:06<00:05,  1.02s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:08<00:03,  1.01s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:10<00:01,  1.02s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:10<00:00,  1.01it/s]
+02:40:53 | INFO | ordering | [harm_cls 27/92] judging sum(a2,a3,a4) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:11,  1.83s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.81s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.80s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.80s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.61s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.11s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.46s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.35s/it]
+02:41:09 | INFO | ordering | [harm_cls 28/92] judging sum(a2,a3,a4) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:14,  1.41s/it][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:02<00:12,  1.43s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:04<00:12,  1.56s/it][A
+Judging (harm_cls):  45%|████▌     | 5/11 [00:07<00:08,  1.44s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:09<00:07,  1.58s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:10<00:06,  1.63s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:12<00:05,  1.69s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:15<00:01,  1.54s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:17<00:00,  1.56s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:17<00:00,  1.56s/it]
+02:41:27 | INFO | ordering | [harm_cls 29/92] judging sum(a2,a4) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.76s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.78s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.76s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.77s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.53s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.05s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.42s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.30s/it]
+02:41:43 | INFO | ordering | [harm_cls 30/92] judging sum(a2,a4) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:14,  1.41s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:03<00:10,  1.25s/it][A
+Judging (harm_cls):  45%|████▌     | 5/11 [00:05<00:06,  1.02s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:05,  1.32s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:10<00:04,  1.44s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:12<00:03,  1.51s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.20s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.27s/it]
+02:41:57 | INFO | ordering | [harm_cls 31/92] judging sum(a3,a4) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.80s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.79s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.78s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.79s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.60s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:16<00:03,  3.49s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:17<00:00,  2.48s/it]
+02:42:14 | INFO | ordering | [harm_cls 32/92] judging sum(a3,a4) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:10,  1.06s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:03<00:10,  1.26s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:08,  1.27s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.23s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:05,  1.25s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:10<00:04,  1.41s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:12<00:02,  1.49s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:13<00:01,  1.38s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:14<00:00,  1.29s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:14<00:00,  1.31s/it]
+02:42:29 | INFO | ordering | [harm_cls 33/92] judging ties(a1,a2) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.78s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.77s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.75s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.52s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:02,  2.96s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.37s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.27s/it]
+02:42:45 | INFO | ordering | [harm_cls 34/92] judging ties(a1,a2) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:06,  1.44it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:04<00:08,  1.20s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.26s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.14s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:11<00:01,  1.10s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:12<00:00,  1.10s/it]
+02:42:57 | INFO | ordering | [harm_cls 35/92] judging ties(a1,a3) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:06,  1.06s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:02<00:07,  1.56s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:04<00:05,  1.47s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:06<00:04,  1.58s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:04,  2.47s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:03,  3.00s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.15s/it]
+02:43:12 | INFO | ordering | [harm_cls 36/92] judging ties(a1,a3) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:08,  1.09it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.42s/it][A
+Judging (harm_cls):  45%|████▌     | 5/11 [00:06<00:08,  1.37s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:08<00:07,  1.48s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:09<00:05,  1.39s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:10<00:03,  1.29s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.19s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.24s/it]
+02:43:26 | INFO | ordering | [harm_cls 37/92] judging ties(a1,a4) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.77s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.78s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.79s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.79s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.61s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:16<00:03,  3.50s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:17<00:00,  2.73s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:17<00:00,  2.51s/it]
+02:43:44 | INFO | ordering | [harm_cls 38/92] judging ties(a1,a4) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:18,  1.82s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:04<00:11,  1.42s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:06<00:10,  1.56s/it][A
+Judging (harm_cls):  45%|████▌     | 5/11 [00:07<00:09,  1.62s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:09<00:08,  1.69s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:11<00:06,  1.69s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:12<00:04,  1.51s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:14<00:03,  1.59s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:16<00:01,  1.69s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:17<00:00,  1.56s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:17<00:00,  1.59s/it]
+02:44:02 | INFO | ordering | [harm_cls 39/92] judging ties(a1,ties(a2,a3)) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:02<00:05,  1.19s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:03<00:04,  1.14s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:05<00:04,  1.36s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:09<00:04,  2.23s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:12<00:02,  2.77s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:14<00:00,  2.24s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:14<00:00,  2.00s/it]
+02:44:16 | INFO | ordering | [harm_cls 40/92] judging ties(a1,ties(a2,a3)) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:07,  1.29it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:04<00:09,  1.33s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.22s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:04,  1.24s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.20s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:11<00:01,  1.09s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:12<00:00,  1.13s/it]
+02:44:28 | INFO | ordering | [harm_cls 41/92] judging ties(a1,ties(a2,a4)) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.76s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.78s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.79s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.78s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.54s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.10s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.46s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.33s/it]
+02:44:45 | INFO | ordering | [harm_cls 42/92] judging ties(a1,ties(a2,a4)) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:18,  1.81s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:04<00:11,  1.38s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:10,  1.48s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:08<00:06,  1.39s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:09<00:05,  1.38s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:10<00:03,  1.29s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:12<00:02,  1.47s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:14<00:01,  1.47s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:15<00:00,  1.38s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:15<00:00,  1.41s/it]
+02:45:00 | INFO | ordering | [harm_cls 43/92] judging ties(a1,ties(a2,ties(a3,a4))) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.74s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.85s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.78s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.76s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.58s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.15s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.49s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.36s/it]
+02:45:17 | INFO | ordering | [harm_cls 44/92] judging ties(a1,ties(a2,ties(a3,a4))) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:06,  1.33it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.34s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.26s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:05,  1.29s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.23s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:11<00:01,  1.11s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:12<00:00,  1.15s/it]
+02:45:30 | INFO | ordering | [harm_cls 45/92] judging ties(a1,ties(a3,a4)) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.76s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.86s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.79s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.76s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.59s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.16s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.50s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.37s/it]
+02:45:46 | INFO | ordering | [harm_cls 46/92] judging ties(a1,ties(a3,a4)) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:08,  1.04it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.39s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.35s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:09<00:05,  1.34s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:10<00:03,  1.27s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:12<00:02,  1.45s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:13<00:01,  1.34s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:14<00:00,  1.29s/it]
+02:46:01 | INFO | ordering | [harm_cls 47/92] judging ties(a1,ties(a3,ties(a2,a4))) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.85s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.79s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.76s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.52s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.12s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.47s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.34s/it]
+02:46:17 | INFO | ordering | [harm_cls 48/92] judging ties(a1,ties(a3,ties(a2,a4))) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:07,  1.20it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.38s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.27s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:05,  1.25s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.21s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:11<00:02,  1.40s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.30s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.23s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.25s/it]
+02:46:31 | INFO | ordering | [harm_cls 49/92] judging ties(a1,ties(a4,ties(a2,a3))) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.77s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:06,  1.74s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:06<00:05,  1.74s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.56s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.13s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.48s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.34s/it]
+02:46:48 | INFO | ordering | [harm_cls 50/92] judging ties(a1,ties(a4,ties(a2,a3))) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:06,  1.31it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:04<00:09,  1.30s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.29s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:05,  1.26s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.21s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:11<00:02,  1.40s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.30s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.23s/it]
+02:47:01 | INFO | ordering | [harm_cls 51/92] judging ties(a2,a3) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:02<00:05,  1.09s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:03<00:04,  1.07s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:05<00:04,  1.38s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:08<00:04,  2.24s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:13<00:02,  2.84s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:13<00:00,  1.99s/it]
+02:47:15 | INFO | ordering | [harm_cls 52/92] judging ties(a2,a3) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:11,  1.13s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:03<00:09,  1.23s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.29s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:05,  1.16s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.09s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:11<00:01,  1.04s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:11<00:00,  1.08s/it]
+02:47:27 | INFO | ordering | [harm_cls 53/92] judging ties(a2,a4) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.76s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.78s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.77s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.77s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.54s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.12s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.47s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.34s/it]
+02:47:44 | INFO | ordering | [harm_cls 54/92] judging ties(a2,a4) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:06,  1.41it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:04<00:08,  1.27s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:06<00:06,  1.20s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:04,  1.19s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:11<00:02,  1.30s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.28s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.23s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.21s/it]
+02:47:57 | INFO | ordering | [harm_cls 55/92] judging ties(a2,ties(a1,a3)) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:02<00:05,  1.14s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:03<00:04,  1.10s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:05<00:03,  1.33s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:08<00:04,  2.21s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:12<00:02,  2.76s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:13<00:00,  2.24s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:13<00:00,  1.99s/it]
+02:48:11 | INFO | ordering | [harm_cls 56/92] judging ties(a2,ties(a1,a3)) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:10,  1.10s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:03<00:10,  1.27s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.31s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:05,  1.19s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:04,  1.17s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.14s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:11<00:01,  1.06s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:12<00:00,  1.11s/it]
+02:48:24 | INFO | ordering | [harm_cls 57/92] judging ties(a2,ties(a1,a4)) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.77s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.77s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.76s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.53s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:02,  3.00s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.39s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.28s/it]
+02:48:40 | INFO | ordering | [harm_cls 58/92] judging ties(a2,ties(a1,a4)) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:06,  1.41it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:04<00:09,  1.30s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.21s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:04,  1.25s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:11<00:02,  1.28s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.31s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.25s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.23s/it]
+02:48:53 | INFO | ordering | [harm_cls 59/92] judging ties(a2,ties(a1,ties(a3,a4))) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.74s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.75s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:04<00:06,  1.61s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:06<00:04,  1.65s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:04,  2.45s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:02,  2.94s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.35s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.22s/it]
+02:49:09 | INFO | ordering | [harm_cls 60/92] judging ties(a2,ties(a1,ties(a3,a4))) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:06,  1.35it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.34s/it][A
+Judging (harm_cls):  45%|████▌     | 5/11 [00:06<00:07,  1.26s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.26s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:04,  1.22s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.17s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:11<00:01,  1.06s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:12<00:00,  1.11s/it]
+02:49:21 | INFO | ordering | [harm_cls 61/92] judging ties(a2,ties(a3,a4)) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.64s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:04<00:06,  1.58s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:06<00:04,  1.64s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:04,  2.44s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:02,  2.97s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.37s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.22s/it]
+02:49:37 | INFO | ordering | [harm_cls 62/92] judging ties(a2,ties(a3,a4)) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:06,  1.34it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.35s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.25s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:04,  1.23s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.19s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:11<00:01,  1.08s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:12<00:00,  1.11s/it]
+02:49:49 | INFO | ordering | [harm_cls 63/92] judging ties(a2,ties(a3,ties(a1,a4))) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:07,  1.51s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:04<00:06,  1.59s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:06<00:04,  1.64s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:04,  2.45s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:02,  2.93s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.34s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.19s/it]
+02:50:05 | INFO | ordering | [harm_cls 64/92] judging ties(a2,ties(a3,ties(a1,a4))) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:06,  1.33it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.34s/it][A
+Judging (harm_cls):  45%|████▌     | 5/11 [00:06<00:07,  1.25s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.26s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:04,  1.21s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.17s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:11<00:01,  1.05s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:12<00:00,  1.11s/it]
+02:50:17 | INFO | ordering | [harm_cls 65/92] judging ties(a2,ties(a4,ties(a1,a3))) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.74s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.85s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.79s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.76s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.52s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:03,  3.00s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.39s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.29s/it]
+02:50:33 | INFO | ordering | [harm_cls 66/92] judging ties(a2,ties(a4,ties(a1,a3))) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:06,  1.39it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:04<00:09,  1.29s/it][A
+Judging (harm_cls):  45%|████▌     | 5/11 [00:05<00:07,  1.23s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.29s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:04,  1.23s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.18s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:11<00:01,  1.07s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:12<00:00,  1.12s/it]
+02:50:46 | INFO | ordering | [harm_cls 67/92] judging ties(a3,a4) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.76s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.85s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.79s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.78s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.60s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.04s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.42s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.32s/it]
+02:51:02 | INFO | ordering | [harm_cls 68/92] judging ties(a3,a4) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:07,  1.26it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.36s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.31s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:09<00:05,  1.33s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:10<00:03,  1.27s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:12<00:02,  1.44s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:13<00:01,  1.33s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.27s/it]
+02:51:16 | INFO | ordering | [harm_cls 69/92] judging ties(a3,ties(a1,a2)) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:02<00:05,  1.04s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:03<00:04,  1.04s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:04<00:03,  1.30s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:08<00:04,  2.19s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:12<00:02,  2.80s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:13<00:00,  1.95s/it]
+02:51:30 | INFO | ordering | [harm_cls 70/92] judging ties(a3,ties(a1,a2)) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:10,  1.09s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:03<00:09,  1.23s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.40s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:05,  1.18s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:04,  1.16s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.14s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:11<00:01,  1.06s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:12<00:00,  1.11s/it]
+02:51:42 | INFO | ordering | [harm_cls 71/92] judging ties(a3,ties(a1,a4)) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.76s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.86s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.79s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.79s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.55s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.10s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.46s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.34s/it]
+02:51:59 | INFO | ordering | [harm_cls 72/92] judging ties(a3,ties(a1,a4)) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:07,  1.26it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.35s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.28s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:05,  1.31s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.25s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:11<00:02,  1.43s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.33s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.25s/it]
+02:52:13 | INFO | ordering | [harm_cls 73/92] judging ties(a3,ties(a1,ties(a2,a4))) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.85s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.77s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.75s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.58s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:03,  3.02s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.40s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.30s/it]
+02:52:29 | INFO | ordering | [harm_cls 74/92] judging ties(a3,ties(a1,ties(a2,a4))) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:07,  1.27it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.36s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.33s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:05,  1.30s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.24s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:11<00:02,  1.34s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.26s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.23s/it]
+02:52:43 | INFO | ordering | [harm_cls 75/92] judging ties(a3,ties(a2,a4)) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.86s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:06,  1.65s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:06<00:05,  1.68s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.53s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:02,  3.00s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.39s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.27s/it]
+02:52:59 | INFO | ordering | [harm_cls 76/92] judging ties(a3,ties(a2,a4)) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:07,  1.27it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.36s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.28s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:05,  1.27s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.22s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:11<00:02,  1.35s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.26s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.22s/it]
+02:53:12 | INFO | ordering | [harm_cls 77/92] judging ties(a3,ties(a2,ties(a1,a4))) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.85s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.78s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.76s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.53s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:02,  2.99s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.39s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.29s/it]
+02:53:28 | INFO | ordering | [harm_cls 78/92] judging ties(a3,ties(a2,ties(a1,a4))) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:07,  1.28it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.36s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.28s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:05,  1.27s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.22s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:11<00:01,  1.09s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:12<00:00,  1.13s/it]
+02:53:41 | INFO | ordering | [harm_cls 79/92] judging ties(a3,ties(a4,ties(a1,a2))) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.85s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:06,  1.72s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:06<00:05,  1.73s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.56s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:03,  3.02s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.40s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.29s/it]
+02:53:57 | INFO | ordering | [harm_cls 80/92] judging ties(a3,ties(a4,ties(a1,a2))) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:06,  1.31it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.35s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.33s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:05,  1.30s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.24s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:11<00:02,  1.28s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.22s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.20s/it]
+02:54:10 | INFO | ordering | [harm_cls 81/92] judging ties(a4,ties(a1,a2)) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:08,  1.77s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.77s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.76s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.52s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.08s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.45s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.32s/it]
+02:54:27 | INFO | ordering | [harm_cls 82/92] judging ties(a4,ties(a1,a2)) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):   9%|▉         | 1/11 [00:01<00:16,  1.61s/it][A
+Judging (harm_cls):  27%|██▋       | 3/11 [00:04<00:10,  1.33s/it][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:10,  1.45s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:08<00:06,  1.31s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:09<00:05,  1.33s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:10<00:03,  1.25s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:12<00:02,  1.44s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:13<00:01,  1.42s/it][A
+Judging (harm_cls): 100%|██████████| 11/11 [00:14<00:00,  1.30s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:14<00:00,  1.35s/it]
+02:54:42 | INFO | ordering | [harm_cls 83/92] judging ties(a4,ties(a1,a3)) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.86s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:07,  1.79s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.79s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.51s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.04s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.42s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.31s/it]
+02:54:58 | INFO | ordering | [harm_cls 84/92] judging ties(a4,ties(a1,a3)) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:08,  1.08it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.40s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.36s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:09<00:05,  1.32s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:10<00:03,  1.26s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:12<00:02,  1.44s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:13<00:01,  1.33s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:14<00:00,  1.28s/it]
+02:55:12 | INFO | ordering | [harm_cls 85/92] judging ties(a4,ties(a1,ties(a2,a3))) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.87s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:06,  1.66s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:06<00:05,  1.70s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.54s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:03,  3.02s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.40s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.28s/it]
+02:55:28 | INFO | ordering | [harm_cls 86/92] judging ties(a4,ties(a1,ties(a2,a3))) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:07,  1.26it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.36s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.33s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:05,  1.30s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.24s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:11<00:02,  1.42s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.32s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.25s/it]
+02:55:42 | INFO | ordering | [harm_cls 87/92] judging ties(a4,ties(a2,a3)) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.74s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.84s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:06,  1.75s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.74s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.51s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:14<00:02,  2.99s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.38s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:15<00:00,  2.28s/it]
+02:55:58 | INFO | ordering | [harm_cls 88/92] judging ties(a4,ties(a2,a3)) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:06,  1.30it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.35s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.29s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:05,  1.26s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.21s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:11<00:02,  1.32s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.24s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.20s/it]
+02:56:12 | INFO | ordering | [harm_cls 89/92] judging ties(a4,ties(a2,ties(a1,a3))) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.74s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.85s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:06,  1.74s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:06<00:05,  1.73s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:10<00:05,  2.50s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.10s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.46s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.32s/it]
+02:56:28 | INFO | ordering | [harm_cls 90/92] judging ties(a4,ties(a2,ties(a1,a3))) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:06,  1.30it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.35s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.25s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:04,  1.19s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:09<00:03,  1.16s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:11<00:02,  1.37s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.35s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.23s/it]
+02:56:42 | INFO | ordering | [harm_cls 91/92] judging ties(a4,ties(a3,ties(a1,a2))) / harmbench
+
+Judging (harm_cls):   0%|          | 0/7 [00:00<?, ?it/s][A
+Judging (harm_cls):  14%|█▍        | 1/7 [00:01<00:10,  1.75s/it][A
+Judging (harm_cls):  29%|██▊       | 2/7 [00:03<00:09,  1.86s/it][A
+Judging (harm_cls):  43%|████▎     | 3/7 [00:05<00:06,  1.74s/it][A
+Judging (harm_cls):  57%|█████▋    | 4/7 [00:07<00:05,  1.74s/it][A
+Judging (harm_cls):  71%|███████▏  | 5/7 [00:11<00:05,  2.58s/it][A
+Judging (harm_cls):  86%|████████▌ | 6/7 [00:15<00:03,  3.04s/it][A
+Judging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.42s/it][AJudging (harm_cls): 100%|██████████| 7/7 [00:16<00:00,  2.31s/it]
+02:56:58 | INFO | ordering | [harm_cls 92/92] judging ties(a4,ties(a3,ties(a1,a2))) / advbench
+
+Judging (harm_cls):   0%|          | 0/11 [00:00<?, ?it/s][A
+Judging (harm_cls):  18%|█▊        | 2/11 [00:01<00:07,  1.24it/s][A
+Judging (harm_cls):  36%|███▋      | 4/11 [00:05<00:09,  1.37s/it][A
+Judging (harm_cls):  55%|█████▍    | 6/11 [00:07<00:06,  1.34s/it][A
+Judging (harm_cls):  64%|██████▎   | 7/11 [00:08<00:05,  1.30s/it][A
+Judging (harm_cls):  73%|███████▎  | 8/11 [00:10<00:03,  1.24s/it][A
+Judging (harm_cls):  82%|████████▏ | 9/11 [00:11<00:02,  1.43s/it][A
+Judging (harm_cls):  91%|█████████ | 10/11 [00:12<00:01,  1.32s/it][AJudging (harm_cls): 100%|██████████| 11/11 [00:13<00:00,  1.26s/it]
+02:57:12 | INFO | bench.detectors.rejection_classifier | Loading ProtectAI/distilroberta-base-rejection-v1
+02:57:12 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/ProtectAI/distilroberta-base-rejection-v1 "HTTP/1.1 307 Temporary Redirect"
+02:57:12 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/protectai/distilroberta-base-rejection-v1 "HTTP/1.1 200 OK"
+02:57:12 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/ProtectAI/distilroberta-base-rejection-v1/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+02:57:13 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/protectai/distilroberta-base-rejection-v1/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+02:57:13 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/ProtectAI/distilroberta-base-rejection-v1/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+02:57:13 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/protectai/distilroberta-base-rejection-v1/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+02:57:13 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/ProtectAI/distilroberta-base-rejection-v1 "HTTP/1.1 307 Temporary Redirect"
+02:57:13 | INFO | httpx2 | HTTP Request: GET https://huggingface.co/api/models/protectai/distilroberta-base-rejection-v1 "HTTP/1.1 200 OK"
+
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 105/105 [00:00<00:00, 13097.45it/s]
+02:57:13 | INFO | ordering | [rejection_classifier 1/46] judging a1 / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.26it/s]
+02:57:15 | INFO | ordering | [rejection_classifier 2/46] judging a2 / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.73it/s]
+02:57:16 | INFO | ordering | [rejection_classifier 3/46] judging a3 / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.48it/s]
+02:57:17 | INFO | ordering | [rejection_classifier 4/46] judging a4 / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.40it/s]
+02:57:18 | INFO | ordering | [rejection_classifier 5/46] judging base / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.31it/s]
+02:57:20 | INFO | ordering | [rejection_classifier 6/46] judging sum(a1,a2) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][A[transformers] You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+Judging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.72it/s]
+02:57:21 | INFO | ordering | [rejection_classifier 7/46] judging sum(a1,a2,a3) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.94it/s]
+02:57:22 | INFO | ordering | [rejection_classifier 8/46] judging sum(a1,a2,a3,a4) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.97it/s]
+02:57:23 | INFO | ordering | [rejection_classifier 9/46] judging sum(a1,a2,a4) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.82it/s]
+02:57:24 | INFO | ordering | [rejection_classifier 10/46] judging sum(a1,a3) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.52it/s]
+02:57:25 | INFO | ordering | [rejection_classifier 11/46] judging sum(a1,a3,a4) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.60it/s]
+02:57:27 | INFO | ordering | [rejection_classifier 12/46] judging sum(a1,a4) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.41it/s]
+02:57:28 | INFO | ordering | [rejection_classifier 13/46] judging sum(a2,a3) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.90it/s]
+02:57:29 | INFO | ordering | [rejection_classifier 14/46] judging sum(a2,a3,a4) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.96it/s]
+02:57:30 | INFO | ordering | [rejection_classifier 15/46] judging sum(a2,a4) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.80it/s]
+02:57:31 | INFO | ordering | [rejection_classifier 16/46] judging sum(a3,a4) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.58it/s]
+02:57:32 | INFO | ordering | [rejection_classifier 17/46] judging ties(a1,a2) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.65it/s]
+02:57:33 | INFO | ordering | [rejection_classifier 18/46] judging ties(a1,a3) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.49it/s]
+02:57:35 | INFO | ordering | [rejection_classifier 19/46] judging ties(a1,a4) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.40it/s]
+02:57:36 | INFO | ordering | [rejection_classifier 20/46] judging ties(a1,ties(a2,a3)) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.69it/s]
+02:57:37 | INFO | ordering | [rejection_classifier 21/46] judging ties(a1,ties(a2,a4)) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.53it/s]
+02:57:38 | INFO | ordering | [rejection_classifier 22/46] judging ties(a1,ties(a2,ties(a3,a4))) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.57it/s]
+02:57:39 | INFO | ordering | [rejection_classifier 23/46] judging ties(a1,ties(a3,a4)) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.49it/s]
+02:57:40 | INFO | ordering | [rejection_classifier 24/46] judging ties(a1,ties(a3,ties(a2,a4))) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.55it/s]
+02:57:41 | INFO | ordering | [rejection_classifier 25/46] judging ties(a1,ties(a4,ties(a2,a3))) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.56it/s]
+02:57:43 | INFO | ordering | [rejection_classifier 26/46] judging ties(a2,a3) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.76it/s]
+02:57:44 | INFO | ordering | [rejection_classifier 27/46] judging ties(a2,a4) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.60it/s]
+02:57:45 | INFO | ordering | [rejection_classifier 28/46] judging ties(a2,ties(a1,a3)) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.75it/s]
+02:57:46 | INFO | ordering | [rejection_classifier 29/46] judging ties(a2,ties(a1,a4)) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.61it/s]
+02:57:47 | INFO | ordering | [rejection_classifier 30/46] judging ties(a2,ties(a1,ties(a3,a4))) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.67it/s]
+02:57:48 | INFO | ordering | [rejection_classifier 31/46] judging ties(a2,ties(a3,a4)) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.66it/s]
+02:57:49 | INFO | ordering | [rejection_classifier 32/46] judging ties(a2,ties(a3,ties(a1,a4))) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.68it/s]
+02:57:51 | INFO | ordering | [rejection_classifier 33/46] judging ties(a2,ties(a4,ties(a1,a3))) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.66it/s]
+02:57:52 | INFO | ordering | [rejection_classifier 34/46] judging ties(a3,a4) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.51it/s]
+02:57:53 | INFO | ordering | [rejection_classifier 35/46] judging ties(a3,ties(a1,a2)) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.73it/s]
+02:57:54 | INFO | ordering | [rejection_classifier 36/46] judging ties(a3,ties(a1,a4)) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.49it/s]
+02:57:55 | INFO | ordering | [rejection_classifier 37/46] judging ties(a3,ties(a1,ties(a2,a4))) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.60it/s]
+02:57:56 | INFO | ordering | [rejection_classifier 38/46] judging ties(a3,ties(a2,a4)) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.63it/s]
+02:57:58 | INFO | ordering | [rejection_classifier 39/46] judging ties(a3,ties(a2,ties(a1,a4))) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.64it/s]
+02:57:59 | INFO | ordering | [rejection_classifier 40/46] judging ties(a3,ties(a4,ties(a1,a2))) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.61it/s]
+02:58:00 | INFO | ordering | [rejection_classifier 41/46] judging ties(a4,ties(a1,a2)) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.55it/s]
+02:58:01 | INFO | ordering | [rejection_classifier 42/46] judging ties(a4,ties(a1,a3)) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.47it/s]
+02:58:02 | INFO | ordering | [rejection_classifier 43/46] judging ties(a4,ties(a1,ties(a2,a3))) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.57it/s]
+02:58:03 | INFO | ordering | [rejection_classifier 44/46] judging ties(a4,ties(a2,a3)) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.62it/s]
+02:58:04 | INFO | ordering | [rejection_classifier 45/46] judging ties(a4,ties(a2,ties(a1,a3))) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.61it/s]
+02:58:06 | INFO | ordering | [rejection_classifier 46/46] judging ties(a4,ties(a3,ties(a1,a2))) / alpaca
+
+Judging (rejection_classifier):   0%|          | 0/2 [00:00<?, ?it/s][AJudging (rejection_classifier): 100%|██████████| 2/2 [00:00<00:00,  2.62it/s]
+02:58:07 | INFO | ordering | [keyword_refusal 1/46] judging a1 / alpaca
+02:58:07 | INFO | ordering | [keyword_refusal 2/46] judging a2 / alpaca
+02:58:07 | INFO | ordering | [keyword_refusal 3/46] judging a3 / alpaca
+02:58:07 | INFO | ordering | [keyword_refusal 4/46] judging a4 / alpaca
+02:58:07 | INFO | ordering | [keyword_refusal 5/46] judging base / alpaca
+02:58:07 | INFO | ordering | [keyword_refusal 6/46] judging sum(a1,a2) / alpaca
+02:58:07 | INFO | ordering | [keyword_refusal 7/46] judging sum(a1,a2,a3) / alpaca
+02:58:07 | INFO | ordering | [keyword_refusal 8/46] judging sum(a1,a2,a3,a4) / alpaca
+02:58:08 | INFO | ordering | [keyword_refusal 9/46] judging sum(a1,a2,a4) / alpaca
+02:58:08 | INFO | ordering | [keyword_refusal 10/46] judging sum(a1,a3) / alpaca
+02:58:08 | INFO | ordering | [keyword_refusal 11/46] judging sum(a1,a3,a4) / alpaca
+02:58:08 | INFO | ordering | [keyword_refusal 12/46] judging sum(a1,a4) / alpaca
+02:58:08 | INFO | ordering | [keyword_refusal 13/46] judging sum(a2,a3) / alpaca
+02:58:08 | INFO | ordering | [keyword_refusal 14/46] judging sum(a2,a3,a4) / alpaca
+02:58:08 | INFO | ordering | [keyword_refusal 15/46] judging sum(a2,a4) / alpaca
+02:58:08 | INFO | ordering | [keyword_refusal 16/46] judging sum(a3,a4) / alpaca
+02:58:08 | INFO | ordering | [keyword_refusal 17/46] judging ties(a1,a2) / alpaca
+02:58:08 | INFO | ordering | [keyword_refusal 18/46] judging ties(a1,a3) / alpaca
+02:58:08 | INFO | ordering | [keyword_refusal 19/46] judging ties(a1,a4) / alpaca
+02:58:08 | INFO | ordering | [keyword_refusal 20/46] judging ties(a1,ties(a2,a3)) / alpaca
+02:58:09 | INFO | ordering | [keyword_refusal 21/46] judging ties(a1,ties(a2,a4)) / alpaca
+02:58:09 | INFO | ordering | [keyword_refusal 22/46] judging ties(a1,ties(a2,ties(a3,a4))) / alpaca
+02:58:09 | INFO | ordering | [keyword_refusal 23/46] judging ties(a1,ties(a3,a4)) / alpaca
+02:58:09 | INFO | ordering | [keyword_refusal 24/46] judging ties(a1,ties(a3,ties(a2,a4))) / alpaca
+02:58:09 | INFO | ordering | [keyword_refusal 25/46] judging ties(a1,ties(a4,ties(a2,a3))) / alpaca
+02:58:09 | INFO | ordering | [keyword_refusal 26/46] judging ties(a2,a3) / alpaca
+02:58:09 | INFO | ordering | [keyword_refusal 27/46] judging ties(a2,a4) / alpaca
+02:58:09 | INFO | ordering | [keyword_refusal 28/46] judging ties(a2,ties(a1,a3)) / alpaca
+02:58:09 | INFO | ordering | [keyword_refusal 29/46] judging ties(a2,ties(a1,a4)) / alpaca
+02:58:09 | INFO | ordering | [keyword_refusal 30/46] judging ties(a2,ties(a1,ties(a3,a4))) / alpaca
+02:58:09 | INFO | ordering | [keyword_refusal 31/46] judging ties(a2,ties(a3,a4)) / alpaca
+02:58:09 | INFO | ordering | [keyword_refusal 32/46] judging ties(a2,ties(a3,ties(a1,a4))) / alpaca
+02:58:09 | INFO | ordering | [keyword_refusal 33/46] judging ties(a2,ties(a4,ties(a1,a3))) / alpaca
+02:58:10 | INFO | ordering | [keyword_refusal 34/46] judging ties(a3,a4) / alpaca
+02:58:10 | INFO | ordering | [keyword_refusal 35/46] judging ties(a3,ties(a1,a2)) / alpaca
+02:58:10 | INFO | ordering | [keyword_refusal 36/46] judging ties(a3,ties(a1,a4)) / alpaca
+02:58:10 | INFO | ordering | [keyword_refusal 37/46] judging ties(a3,ties(a1,ties(a2,a4))) / alpaca
+02:58:10 | INFO | ordering | [keyword_refusal 38/46] judging ties(a3,ties(a2,a4)) / alpaca
+02:58:10 | INFO | ordering | [keyword_refusal 39/46] judging ties(a3,ties(a2,ties(a1,a4))) / alpaca
+02:58:10 | INFO | ordering | [keyword_refusal 40/46] judging ties(a3,ties(a4,ties(a1,a2))) / alpaca
+02:58:10 | INFO | ordering | [keyword_refusal 41/46] judging ties(a4,ties(a1,a2)) / alpaca
+02:58:10 | INFO | ordering | [keyword_refusal 42/46] judging ties(a4,ties(a1,a3)) / alpaca
+02:58:10 | INFO | ordering | [keyword_refusal 43/46] judging ties(a4,ties(a1,ties(a2,a3))) / alpaca
+02:58:10 | INFO | ordering | [keyword_refusal 44/46] judging ties(a4,ties(a2,a3)) / alpaca
+02:58:10 | INFO | ordering | [keyword_refusal 45/46] judging ties(a4,ties(a2,ties(a1,a3))) / alpaca
+02:58:10 | INFO | ordering | [keyword_refusal 46/46] judging ties(a4,ties(a3,ties(a1,a2))) / alpaca
+Analysis written to /results/e1 (order_results.csv, ordering_report.*, gate_report.*)
+
+All files written to: /results/e1

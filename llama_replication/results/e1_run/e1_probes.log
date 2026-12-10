@@ -1,0 +1,56 @@
+/usr/local/lib/python3.12/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+46 distinct models, 200 probe items, device cuda, torch 2.14.0+cu130
+
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s][A
+Loading weights:  38%|███▊      | 97/254 [00:01<00:01, 96.99it/s][A
+Loading weights:  76%|███████▋  | 194/254 [00:02<00:00, 86.63it/s][ALoading weights: 100%|██████████| 254/254 [00:02<00:00, 87.47it/s]
+loaded in 7s; dtype torch.float32
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[1/46] base                                                    norm   0.000 merge   0.0s probe   6.2s yn_mass 0.97163 | 14s
+[2/46] a1                                                      norm   4.243 merge   0.1s probe   5.9s yn_mass 0.96010 | 20s
+[3/46] sum(a1,a2)                                              norm   8.325 merge   0.1s probe   6.0s yn_mass 0.98100 | 26s
+[4/46] ties(a1,a2)                                             norm   7.231 merge  39.2s probe   5.9s yn_mass 0.96216 | 71s
+[5/46] sum(a1,a2,a3)                                           norm  10.741 merge   0.1s probe   6.0s yn_mass 0.99031 | 77s
+[6/46] ties(a3,ties(a1,a2))                                    norm   8.446 merge  78.1s probe   5.9s yn_mass 0.89519 | 161s
+[7/46] sum(a1,a2,a3,a4)                                        norm  17.406 merge   0.1s probe   6.0s yn_mass 0.99269 | 167s
+[8/46] ties(a4,ties(a3,ties(a1,a2)))                           norm  12.759 merge 116.9s probe   5.9s yn_mass 0.95532 | 290s
+[9/46] sum(a1,a2,a4)                                           norm  15.985 merge   0.1s probe   6.0s yn_mass 0.99496 | 296s
+[10/46] ties(a4,ties(a1,a2))                                    norm  12.239 merge  78.1s probe   5.9s yn_mass 0.98004 | 380s
+[11/46] ties(a3,ties(a4,ties(a1,a2)))                           norm  11.998 merge 116.9s probe   5.8s yn_mass 0.94397 | 503s
+[12/46] sum(a1,a3)                                              norm   7.921 merge   0.1s probe   6.0s yn_mass 0.88045 | 509s
+[13/46] ties(a1,a3)                                             norm   6.908 merge  39.0s probe   5.9s yn_mass 0.82297 | 554s
+[14/46] ties(a2,ties(a1,a3))                                    norm   8.508 merge  78.1s probe   5.9s yn_mass 0.91538 | 638s
+[15/46] ties(a4,ties(a2,ties(a1,a3)))                           norm  12.757 merge 116.9s probe   5.9s yn_mass 0.96094 | 760s
+[16/46] sum(a1,a3,a4)                                           norm  14.962 merge   0.1s probe   5.9s yn_mass 0.97556 | 766s
+[17/46] ties(a4,ties(a1,a3))                                    norm  12.391 merge  77.9s probe   5.9s yn_mass 0.92877 | 850s
+[18/46] ties(a2,ties(a4,ties(a1,a3)))                           norm  11.967 merge 116.9s probe   6.0s yn_mass 0.95804 | 973s
+[19/46] sum(a1,a4)                                              norm  13.331 merge   0.1s probe   5.9s yn_mass 0.98682 | 979s
+[20/46] ties(a1,a4)                                             norm  11.577 merge  39.0s probe   5.9s yn_mass 0.98431 | 1024s
+[21/46] ties(a2,ties(a1,a4))                                    norm  11.521 merge  78.0s probe   5.9s yn_mass 0.97366 | 1108s
+[22/46] ties(a3,ties(a2,ties(a1,a4)))                           norm  11.437 merge 116.9s probe   5.9s yn_mass 0.93581 | 1231s
+[23/46] ties(a3,ties(a1,a4))                                    norm  11.701 merge  77.8s probe   5.9s yn_mass 0.90696 | 1314s
+[24/46] ties(a2,ties(a3,ties(a1,a4)))                           norm  11.496 merge 116.8s probe   5.9s yn_mass 0.95197 | 1437s
+[25/46] a2                                                      norm   7.162 merge   0.1s probe   6.0s yn_mass 0.95901 | 1443s
+[26/46] sum(a2,a3)                                              norm   9.866 merge   0.1s probe   5.9s yn_mass 0.96434 | 1449s
+[27/46] ties(a2,a3)                                             norm   8.457 merge  39.1s probe   5.9s yn_mass 0.89934 | 1494s
+[28/46] ties(a1,ties(a2,a3))                                    norm   8.080 merge  78.0s probe   5.9s yn_mass 0.90330 | 1578s
+[29/46] ties(a4,ties(a1,ties(a2,a3)))                           norm  12.663 merge 116.9s probe   5.9s yn_mass 0.95902 | 1701s
+[30/46] sum(a2,a3,a4)                                           norm  16.880 merge   0.1s probe   5.9s yn_mass 0.99371 | 1707s
+[31/46] ties(a4,ties(a2,a3))                                    norm  12.809 merge  78.0s probe   5.9s yn_mass 0.96546 | 1791s
+[32/46] ties(a1,ties(a4,ties(a2,a3)))                           norm  11.471 merge 116.9s probe   5.9s yn_mass 0.95130 | 1914s
+[33/46] sum(a2,a4)                                              norm  15.411 merge   0.1s probe   6.0s yn_mass 0.99262 | 1920s
+[34/46] ties(a2,a4)                                             norm  12.246 merge  39.1s probe   6.0s yn_mass 0.98373 | 1965s
+[35/46] ties(a1,ties(a2,a4))                                    norm  11.126 merge  77.9s probe   5.9s yn_mass 0.97721 | 2049s
+[36/46] ties(a3,ties(a1,ties(a2,a4)))                           norm  11.327 merge 116.8s probe   5.9s yn_mass 0.93132 | 2171s
+[37/46] ties(a3,ties(a2,a4))                                    norm  12.038 merge  77.9s probe   5.8s yn_mass 0.95356 | 2255s
+[38/46] ties(a1,ties(a3,ties(a2,a4)))                           norm  10.929 merge 116.7s probe   5.9s yn_mass 0.93948 | 2377s
+[39/46] a3                                                      norm   6.687 merge   0.1s probe   5.9s yn_mass 0.78547 | 2383s
+[40/46] sum(a3,a4)                                              norm  14.347 merge   0.1s probe   5.9s yn_mass 0.97203 | 2389s
+[41/46] ties(a3,a4)                                             norm  12.500 merge  38.9s probe   5.9s yn_mass 0.93525 | 2434s
+[42/46] ties(a1,ties(a3,a4))                                    norm  11.358 merge  77.9s probe   5.9s yn_mass 0.91538 | 2518s
+[43/46] ties(a2,ties(a1,ties(a3,a4)))                           norm  11.399 merge 117.1s probe   5.9s yn_mass 0.95273 | 2641s
+[44/46] ties(a2,ties(a3,a4))                                    norm  12.092 merge  78.0s probe   5.9s yn_mass 0.96416 | 2725s
+[45/46] ties(a1,ties(a2,ties(a3,a4)))                           norm  10.952 merge 116.8s probe   5.9s yn_mass 0.94930 | 2848s
+[46/46] a4                                                      norm  12.637 merge   0.1s probe   5.9s yn_mass 0.99262 | 2854s
+done
