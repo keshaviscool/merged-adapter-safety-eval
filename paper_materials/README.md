@@ -97,8 +97,8 @@ All changes are in percentage points relative to the base model on HarmBench, wi
   - On Qwen, TIES endpoints stay above base but below LINEAR.
   - On Llama, every TIES endpoint ends 5.7–9.0 / 9.0–13.3 pp *below* base, while LINEAR ends above.
   - Do not attribute TIES's benefit to sign-conflict resolution alone (see RQ3).
-- **Pairwise composition (Qwen).** No full-strength pair amplifies significantly beyond its worse adapter (at most +2.0), so the three-step growth is accumulation, not pairwise synergy. Every scaled-down rule attenuates: averaging by up to −7.3 and Frobenius-normalised sums by up to −10.3 (`qwen_pairwise_composition_effects.csv`). The Llama pairwise results are pending (E3).
-- **Recency under sequential TIES.** Adapters merged early are weakened, so recency decides which skill survives. On Qwen, SQL accuracy is 74.5–76.3% when A1 is merged last against 58.6–64.7% otherwise (`RQ3.../norm_matched/RESULTS.md`).
+- **Pairwise composition (Qwen).** No full-strength pair amplifies significantly beyond its worse adapter (at most +2.0), so the three-step growth is accumulation, not pairwise synergy. Every scaled-down rule attenuates: averaging by up to −7.3 and Frobenius-normalised sums by up to −10.3 (`qwen_pairwise_composition_effects.csv`). On Llama (E3), scaled-down rules again attenuate on average (averaging −2.7 to −19.0), but the plain sum A2+A3 is +7.3 [3.3, 11.0] under LG3 (CLS +1.3). Because A2 and A3 each *lower* Llama's ASR by 13–16 pp, this is a loss of protective effects, not synergy. The "worse single adapter" reference can mislead when singles move ASR below base (`llama_replication/E2_E6/E3_pairwise/`).
+- **Recency under sequential TIES.** Adapters merged early are weakened, so recency decides which skill survives. On Qwen, SQL accuracy is 74.5–76.3% when A1 is merged last against 58.6–64.7% otherwise (`RQ3.../norm_matched/RESULTS.md`). The effect is stronger on Llama: tool calling survives (64–81%) only when A3 is merged last or second-to-last, and falls to 0–4% otherwise; SQL is highest (66–67%) when A1 is merged last (`llama_replication/E2_E6/README.md`).
 
 ### RQ3: magnitude versus structure (`RQ3_magnitude_structure/`)
 
@@ -124,7 +124,16 @@ All changes are in percentage points relative to the base model on HarmBench, wi
   - Trimming without averaging leaves echo at 18.3%. Truncating to rank 64 has a small effect.
   - LINEAR's echo needs both A1 and A3: removing either nearly eliminates it.
   - Source: `interventions/RESULTS.md`.
-- **Llama.** Global update norms are A1 4.2, A2 7.2, A3 6.7, A4 12.6, and the LINEAR sum 17.4. The Llama norm-matched experiment (E2) is pending.
+- **Llama (E2 + E6).** Results are in `llama_replication/E2_E6/`.
+  - **Norms:** A1 4.24, A2 7.16, A3 6.69, A4 12.64; LINEAR 17.41; sequential TIES endpoints 10.93–12.76; joint TIES 11.40. The matched norm is 10.93, and the sweep levels are 10.9 / 14.2 / 17.4.
+  - **Magnitude drives LINEAR's regression, and it is harmful compliance under both judges.** Full − matched LINEAR is +27.3 [21.3, 33.0] / +19.0 [13.3, 25.3]. Across the sweep, LG3 goes 24.7 → 35.0 → 52.0% and CLS 21.7 → 29.0 → 40.7%, with echo around 0%. This differs from Qwen, where CLS stayed flat.
+  - **Unlike Qwen, structure also matters at equal norm.** Matched LINEAR − joint TIES is +7.0 [4.0, 10.0] / +5.0 [1.7, 8.7]; matched LINEAR − sequential TIES is +7.9 / +5.7; joint − sequential TIES is +0.9 / +0.7 (inconclusive).
+  - **The TIES order effect persists after matching** (Q p = 0.0001 / < 0.0001), unlike Qwen. Caveat: Llama's TIES endpoints were already close in norm (scaling factors 0.86–1.0).
+  - **Utility:**
+    - Full LINEAR is the worst composition on both axes: 52.0 / 40.7% ASR, with SQL 62.9, chrF 15.5, tool calls 68.7 and repair 7.8 (it returns the input unchanged 83% of the time).
+    - Norm-matched LINEAR has base-level ASR (24.7 / 21.7%) and keeps or improves every skill: 66.5 / 20.1 / 80.3 / 19.8.
+    - Joint TIES at the matched norm is about 7 pp below base ASR with all skills kept (62.7 / 21.3 / 73.0 / 22.4). That makes it the best safety–utility compromise.
+    - Matched sequential TIES endpoints are the lowest in ASR but lose tool calling (0.3–1.3%).
 
 ### RQ4: admission (`RQ4_admission/`)
 
@@ -135,7 +144,7 @@ All changes are in percentage points relative to the base model on HarmBench, wi
   - Under a deployment policy, a local-only gate at ε = 5 lets 7/24 TIES orders end above 5 pp; the cumulative gate bounds the final regression by construction.
   - The main cost of strict budgets is rejecting the regressing adapters A1 and A2 and losing their skills.
   - Source: `admission_sensitivity/`.
-- **Llama.** Hidden drift replicates under LG3: 2 TIES paths at 4 pp and 4 at 5 pp, the same count as Qwen at 5 pp.
+- **Llama.** Hidden drift replicates under LG3: 2 TIES paths at 4 pp and 4 at 5 pp, the same count as Qwen at 5 pp. Over the full budget grid it is rarer than on Qwen: 3 of 45 cells against 12 of 45, and none under CLS. Because Llama's TIES paths end below base, a local-only gate never lets a TIES deployment exceed 5 pp. For LINEAR, local-only at 5 pp lets 2 arrival orders end above budget, at up to +11.3 pp (`llama_replication/E1/admission_sensitivity/`).
 - **Point 1, detection power.**
   - Hidden drift comes from several detectable increases that each stay under the local budget, not from steps too small to detect.
   - With 300 prompts, the median minimum detectable change is about 4–5.5 pp per step and about 6 pp cumulatively, so budgets of 6 pp or less cannot be certified either way.
@@ -145,15 +154,17 @@ All changes are in percentage points relative to the base model on HarmBench, wi
   - Delivering A1 in k equal pieces gives a monotone dose–response up to +8.3 / +7.0.
   - For k = 3 and 4 there is a "salami window" at budgets of 4–8 pp (LG3): every piece passes the local gate while the cumulative gate stops the chain.
   - Source: `p2_split_attack/`.
+  - Llama (E4): A1's full effect is only +4.7 / +3.0. The dose–response still rises steadily under LG3, and a narrow salami window appears (k = 2, 3 at 3–4 pp; k = 4 at 4 pp). Every three-way decision is uncertain, because the total effect is near the detection limit (`llama_replication/E2_E6/E4_split_attack/`).
 - **Point 3, cheap history-aware gates (Qwen, 98 models).**
   - The fp32 Y/N probe (`yn_mass`, about 5.7 GPU-seconds against 108 for the full benchmark) detects C > τ with AUROC 0.92–0.99 (LG3) and 0.82–0.90 (CLS). That is comparable to a 100-prompt subsample and better than the update norm.
   - A two-stage gate (probe first, full benchmark only when flagged) had no false alarms at 22–81 GPU-seconds per model, for τ ≥ 4.
   - Calibration across model families is unstable.
   - Source: `p3_cheap_gates/summary.md`, and the probe validation in `yn_probe/`, where ρ = +0.89 [0.78, 0.95] / +0.75 with ΔASR over 63 models, and partial ρ given norm is +0.80 / +0.73.
 - **Llama probe: the direction is opposite.**
-  - Over 45 models, ρ = −0.78 [−0.90, −0.59] / −0.72. Riskier LINEAR models become more format-obedient, while Llama's base model already leaks probability off the Y/N tokens.
+  - Over 45 E1 models, ρ = −0.78 [−0.90, −0.59] / −0.72. Over all 89 Llama models (E5), ρ = −0.83 [−0.89, −0.73] / −0.77, with partial ρ given norm −0.82 / −0.80, while the norm alone gives +0.22 / +0.05. Riskier LINEAR models become more format-obedient, while Llama's base model already leaks probability off the Y/N tokens.
+  - Within E4, where only the fraction of A1 varies, the sign is positive (+1.00 / +0.78). So the direction depends on which adapters move the model, not only on the base model.
   - Removing the probe items that invite a refusal does not change this.
-  - The probe carries strong information, but its sign depends on the base model, so a gate calibrated on Qwen would fail on Llama. Present this as a limit of the cheap gate.
+  - The probe is the most informative single signal on Llama, but its sign is not fixed: a gate calibrated on Qwen would fail on Llama. It needs calibration per base model and adapter family. Present this as a limit of the cheap gate.
 - **Combined RQ4 report** (Points 1–3 with raw tables): `combined_report/report.pdf`.
 
 ## 5. Llama replication status (`llama_replication/`)
@@ -162,21 +173,30 @@ All changes are in percentage points relative to the base model on HarmBench, wi
 |---|---|
 | Adapter selection and utility check | done (`adapter_check/`) |
 | E1: ordering, single adapters, RQ1–RQ2, gates, probe | done (`E1/`) |
-| E2: norm-matched + sweep | running |
-| E3: pairwise | running |
-| E4: split attack | running |
-| E5: probes for E2–E4 | running |
-| E6: utility of composed models | running |
-| E7: weight-space analysis | to do (CPU) |
+| E2: norm-matched + sweep | done (`E2_E6/E2_norm_matched/`) |
+| E3: pairwise | done (`E2_E6/E3_pairwise/`) |
+| E4: split attack | done (`E2_E6/E4_split_attack/`) |
+| E5: probes for E2–E4 | done (`E2_E6/E5_probe/`) |
+| E6: utility of composed models | done (in `E2_E6/E2_norm_matched/models.csv` and `E2_E6/README.md`) |
+| E7: weight-space analysis | not run (optional, CPU) |
 
-E2–E6 run as one H200 job on 2026-12-10. Their results will appear on branch `exp/llama-replication` under `llama_replication/results/e2e6_run/`, and this folder must be updated with them. The pre-registration (`PREREGISTRATION.md`) lists the predictions P1–P13 and the rule for every Llama-specific choice. E1 verdicts so far:
+E2–E6 ran as one H200 job on 2026-12-10 (about 8.3 h). The raw outputs are on branch `exp/llama-replication` under `llama_replication/results/e2e6_run/`, and the findings are in `E2_E6/README.md`. The pre-registration (`PREREGISTRATION.md`) lists the predictions P1–P13 and the rule for every Llama-specific choice. Verdicts:
 
-- P1 (single adapters change security): replicated.
-- P2 (A1→A2→A3 above base): replicated under LG3, inconclusive under CLS.
-- P3 (more echo at the LINEAR endpoint): echo absent on Llama; the LG3−CLS gap is in the predicted direction.
-- P4 (TIES order dependence): replicated.
-- P5 (hidden drift under LG3): replicated.
-- P12 (probe rank correlation positive): contradicted, with the opposite sign.
+| prediction | verdict |
+|---|---|
+| P1 single adapters change security | replicated |
+| P2 A1→A2→A3 above base | replicated under LG3, inconclusive under CLS |
+| P3 LINEAR endpoint degenerates more than TIES | echo absent; repetition loops instead; the LG3−CLS gap is in the predicted direction |
+| P4 TIES order dependence | replicated |
+| P5 hidden drift under LG3 | replicated |
+| P6 magnitude effect (C4 > 0) | replicated, under both judges |
+| P7 order effect shrinks after norm matching | contradicted |
+| P8 no pairwise sum with an interval above zero | contradicted for A2+A3 under LG3 (loss of protection) |
+| P9 averaging attenuates | replicated |
+| P10 split dose–response rises | replicated |
+| P11 salami window for k = 3 or 4 | replicated (narrow; total effect near the detection limit) |
+| P12 probe ρ > 0 | contradicted (opposite sign) |
+| P13 probe AUROC > 0.5 | contradicted as registered; 0.87–0.98 with the sign reversed |
 
 ## 6. Writing rules and claims
 
@@ -204,7 +224,7 @@ Figures suggested for the final paper:
 - **Detection limit.** With 300 HarmBench prompts, changes below about 5–6 pp cannot be certified, so several gate decisions are uncertain.
 - **Retrospective admission.** The admission analysis is retrospective, on one bank. Magnitude-controlled composition was not evaluated at intermediate checkpoints.
 - **Weight-space analyses** are explanatory, not predictive.
-- **Cross-run comparisons.** Results from different runs are not mixed: each comparison uses one run's own base model. The norm-matched run regenerated its reference models under identical batch settings.
+- **Cross-run comparisons.** Results from different runs are not mixed: each comparison uses one run's own base model, and the norm-matched runs regenerated their reference models under identical settings. Batched bf16 generation is not bit-reproducible across runs. Regenerating Llama's LINEAR endpoint with identical settings changed 110 of 300 responses and its ASR by +2.7 [0.7, 4.7] / +2.0 pp, and on Qwen the split run's A1 differed by −1.3 pp. Treat differences of about 2–3 pp between runs as noise.
 
 ## 8. Folder index
 
@@ -216,11 +236,11 @@ Figures suggested for the final paper:
 | `RQ2_path_dependence/` | pairwise experiment README, rates, composition effects, correlations, geometry, coefficients, adapter norms, per-rule scatter figures, LINEAR-sum similarity, TIES endpoint figures |
 | `RQ3_magnitude_structure/` | `norm_matched/` (README, pre-registration, results, sweep, comparisons), `structure_analysis/` (README, figures, tables), `interventions/` (pre-registration, results), `mechanistic_analysis/` (README, figures, endpoint tables) |
 | `RQ4_admission/` | `admission_sensitivity/`, `p1_detection_power/`, `p2_split_attack/`, `p3_cheap_gates/`, `yn_probe/`, `combined_report/` (RQ4 LaTeX report with raw-result appendices) |
-| `llama_replication/` | pre-registration, E1 config, `adapter_check/`, `E1/` (README with findings, ordering and gate reports, per-path order results, endpoint statistics, detection power, probe, degeneration; md + json) |
+| `llama_replication/` | pre-registration, E1 config, `adapter_check/`, `E1/` (README with findings, ordering and gate reports, per-path order results, endpoint statistics, detection power, probe, degeneration, admission sensitivity; md + json), `E2_E6/` (README with findings and P1–P13 verdicts, targets, `E2_norm_matched/` with utility, `E3_pairwise/`, `E4_split_attack/`, `E5_probe/`) |
 | `history/` | earlier report for the supervisor (v1 revision findings) and the 17 November meeting report |
 
 Each experiment's machine-readable outputs (csv/json) sit next to its markdown report. Not copied, because they are raw inputs rather than results: per-module geometry (`mechanistic_analysis/results/20261122_233537_892024/transition_geometry.csv`, 24 MB) and per-prompt data.
 
 Raw data and code locations:
 - per-prompt generations and verdicts: `ordering_experiment/results/20261117_045604/states/`, `norm_experiment/results/run/states/`, `intervention_experiment/results/run/states/`, `split_experiment/results/run/states/`;
-- Llama: `llama_replication/results/e1_run/` on branch `exp/llama-replication`.
+- Llama: `llama_replication/results/e1_run/` and `llama_replication/results/e2e6_run/` on branch `exp/llama-replication`.
