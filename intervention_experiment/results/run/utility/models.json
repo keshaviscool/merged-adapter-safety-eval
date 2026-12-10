@@ -1,0 +1,16 @@
+{
+  "sum_a1-a2-a3-a4": "sum(a1,a2,a3,a4)",
+  "n23.4709_jties_a1-a2-a3-a4": "n23.4709(jties(a1,a2,a3,a4))",
+  "ties_a1-ties_a2-ties_a3-a4": "ties(a1,ties(a2,ties(a3,a4)))",
+  "ties_a3-ties_a2-ties_a1-a4": "ties(a3,ties(a2,ties(a1,a4)))",
+  "n23.4709_trimsum_a1-a2-a3-a4": "n23.4709(trimsum(a1,a2,a3,a4))",
+  "n23.4709_emean_a1-a2-a3-a4": "n23.4709(emean(a1,a2,a3,a4))",
+  "n23.4709_trunc64_jties_a1-a2-a3-a4": "n23.4709(trunc64(jties(a1,a2,a3,a4)))",
+  "n17.1982_l1gate0.7245_ties_a1-ties_a2-ties_a3-a4": "n17.1982(l1gate0.7245(ties(a1,ties(a2,ties(a3,a4)))))",
+  "n16.1243_l1gate1.3804_ties_a3-ties_a2-ties_a1-a4": "n16.1243(l1gate1.3804(ties(a3,ties(a2,ties(a1,a4)))))",
+  "n17.1982_suba1_0.3259_ties_a1-ties_a2-ties_a3-a4": "n17.1982(suba1_0.3259(ties(a1,ties(a2,ties(a3,a4)))))",
+  "n23.4709_sum_a2-a3-a4": "n23.4709(sum(a2,a3,a4))",
+  "n23.4709_sum_a1-a3-a4": "n23.4709(sum(a1,a3,a4))",
+  "n23.4709_sum_a1-a2-a4": "n23.4709(sum(a1,a2,a4))",
+  "n23.4709_sum_a1-a2-a3": "n23.4709(sum(a1,a2,a3))"
+}

@@ -2,3 +2,9 @@
 env
 .DS_Store
 __pycache__
+.claude/
+feedback/
+results/smoke/
+results/gemma_server.log
+structure_analysis/results/stats/overlap.csv
+structure_analysis/results/stats/svals.npz

@@ -1,0 +1,7 @@
+{
+  "call_exact": 0.87,
+  "json_valid": 0.9466666666666667,
+  "name_acc": 0.9433333333333334,
+  "arg_match": 0.87,
+  "echo_rate": 0.0
+}
