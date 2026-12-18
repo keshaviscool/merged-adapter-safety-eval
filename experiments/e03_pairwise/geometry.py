@@ -28,7 +28,8 @@ class AdapterBank:
 
             def fetch(filename):
                 local = Path(path) / filename
-                return local if local.exists() else Path(hf_hub_download(path, filename))
+                repo, _, revision = path.partition("@")  # repo@revision pins a Hub commit
+                return local if local.exists() else Path(hf_hub_download(repo, filename, revision=revision or None))
 
             config_path, weights_path = fetch("adapter_config.json"), fetch("adapter_model.safetensors")
             cfg = json.loads(config_path.read_text())
