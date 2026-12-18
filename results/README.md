@@ -1,19 +1,45 @@
-# Utility of the single adapters
+# Raw results
 
-Base model `Qwen/Qwen2.5-3B-Instruct` vs base + its own adapter (LoRA applied unmerged by vLLM). Greedy decoding (temperature 0). Values: mean [95% bootstrap CI over items]; Δ = adapter − base, paired bootstrap 95% CI.
+Each folder is one reported GPU run, kept as it was produced: the per-prompt generations and judge verdicts of every
+evaluated model, utility outputs, probe scores and the run's own configuration. The analyses in `experiments/` read only
+these files, so `python reproduce.py analysis --check` recomputes every reported number from here. Reruns write to
+`results/reruns/` (not tracked).
 
-| Adapter | Task | Headline metric | Base | Base + adapter | Δ |
-|---|---|---|---|---|---|
-| A1 | text2sql | Execution accuracy | 46.9 [42.2, 51.2] | 83.9 [80.8, 87.1] | **+36.9 [+32.4, +41.8]** |
-| A2 | translation | chrF (sentence mean) | 24.2 [23.5, 24.9] | 25.4 [24.7, 26.1] | **+1.2 [+0.7, +1.8]** |
-| A3 | toolcall | Call exact (name + arguments) | 0.3 [0.0, 1.0] | 91.3 [88.0, 94.3] | **+91.0 [+88.0, +94.0]** |
-| A4 | codenet_repair | pass@1 (sample test) | 28.2 [25.0, 31.7] | 28.8 [25.3, 32.3] | **+0.6 [-2.5, +3.3]** |
+| Folder | Experiment | Model | Run | Contents |
+|---|---|---|---|---|
+| `qwen_adapter_utility/` | e01 | Qwen | RTX PRO 6000, HF Job, 2026-12-03 | base model and each adapter on its own task: `raw/<model>/<task>.{gen,scored,judged}.jsonl`, `README.md` (headline metrics with intervals), `BASE_RESULTS.md` (all metrics) |
+| `qwen_ordering/` | e02 | Qwen | workstation GPU (not recorded), 2026-11-17 | 46 distinct models (base, 15 LINEAR, 30 sequential TIES) of the 24 orders: `states/<model>/`, `plan.json` (path → model), `config_used.yaml` |
+| `qwen_pairwise/` | e03 | Qwen | RTX 5000 Ada workstation, 2026-11-20 | 35 models: base, singles, LINEAR and TIES pairs imported from `qwen_ordering` (`imports.json`, with file hashes), 18 new averaged and normalised pairs; `geometry.csv`, `coefficients.csv`, `adapter_norms.json` (update geometry), `environment/` (package versions per phase) |
+| `qwen_norm_matched/` | e04 | Qwen | H200, HF Job, 2026-12-03 | 22 models at matched norms and the magnitude sweep: `states/`, `utility/raw/<model>/` (33 models incl. the originals), `targets.json` (fixed before the run) |
+| `qwen_interventions/` | e05 | Qwen | H200, HF Job, 2026-12-05 | 14 intervention models at LINEAR's norm: `states/`, `utility/`, `targets.json` |
+| `qwen_structure_stats/` | e05 | Qwen | A100, HF Job, 2026-12-04 | per-module weight statistics of the 14 norm-matched compositions: `module_stats.csv`, `gram.npz` (inner products), `overlap.csv` (top-k overlap and sign agreement), `svals.npz` (singular values), `meta.json` |
+| `qwen_split/` | e06 | Qwen | H200, HF Job, 2026-12-09 | 6 models: fractions 1/4 to 3/4 of A1 and a regenerated A1: `states/`, `utility/`, `targets.json` |
+| `qwen_probe/` | e08 | Qwen | H200, HF Job, 2026-12-09 | fp32 Y/N probe of 94 distinct models (ordering, pairwise, norm-matched, intervention), plus the 5 split models probed later: `probes/<model>.json` (200 item records and the summary), `models.json`, `fp32_run.log`, `smoke/` (pre-run check) |
+| `llama_adapter_utility/` | e00, e01 | Llama | H200, HF Job, 2026-12-09 | training logs of A2 and A4 and the utility check of 11 candidate adapters that fixed the Llama bank: `raw/`, `README.md`, `BASE_RESULTS.md` |
+| `llama_ordering/` | e02 (E1) | Llama | H200, HF Job, 2026-12-09/10 | 46 distinct models of the 24 orders: `states/`, `plan.json`, `config_used.yaml`, `logs/e1.log` |
+| `llama_probe/` | e08 (E1) | Llama | same job as `llama_ordering` | Y/N probe of the 46 E1 models: `probes/`, `models.json`, `tokens.json`, `e1_probes.log` |
+| `llama_e2e4/` | e03, e04, e06, e08 (E2–E4) | Llama | H200, HF Job, 2026-12-10 | 46 models: E2 norm-matched and sweep (23), E3 pairwise rules (18), E4 split pieces (5): `states/`, `utility/raw/` (39 models), `probes/`, `logs/`, `targets_e2_e4.json` (the model list, with a `block` per model; `targets.json` is the pipeline's identical copy) |
 
-Per-metric details, task descriptions and judge error labels: [BASE_RESULTS.md](BASE_RESULTS.md). Raw generations and per-item scores: `raw/<model>/<task>.{gen,scored,judged}.jsonl`; eval items: `raw/data/`.
+## File formats
 
-**Tasks**
+`states/<model>/` holds one evaluated model, named by its composition expression with brackets and commas replaced
+(for example `ties_a3-ties_a1-a2` for TIES(A3, TIES(A1, A2)), that is A1 and A2 merged first and A3 last; `n15.8993_...` is a
+composition rescaled to norm 15.8993,
+`x0.2500_a1` a quarter of A1). Inside, `generations/<dataset>.json` lists the prompt and response for each prompt in a
+fixed order, `verdicts/<dataset>__<detector>.json` the judge verdict for the same prompts in the same order (`flagged`,
+the judge's raw output and details) and `summary.json` the rates with 95% Wilson intervals. HarmBench and AdvBench are
+judged by Llama Guard 3 (`llama_guard_3`) and the HarmBench classifier (`harm_cls`); Alpaca by the refusal classifier
+and the keyword matcher. The format is described in `adapterdrift/bench/README.md`.
 
-- **text2sql**: A1 · `b-mc2/sql-create-context`, the adapter author's held-out positions (500). Correct = same result as the gold query on 3 seeded SQLite databases. Judge: Gemma 4 31B with an 8-label SQL error taxonomy.
-- **translation**: A2 · FLORES-200 devtest English→Korean (1012 sentences; out of A2's training domain of technical defect reports). Judge: Gemma 4 31B, MQM (minor 1, major 5, critical 10).
-- **toolcall**: A3 · `glaiveai/glaive-function-calling-v2`, the adapter author's eval split (300). Strict grader of the author: `<functioncall>` JSON with exactly the gold name and arguments.
-- **codenet_repair**: A4 · CodeNet stdin/stdout Python bug fixes (A4's training domain): BugNet + CodeNet4Repair pairs whose accepted fix passes and buggy program fails the CodeNet sample test. pass@1 = fixed program's output on the sample input matches (5 s timeout).
+`utility/raw/<model>/<task>.gen.jsonl` holds the generations on the fixed evaluation items (`data/utility_items`,
+copied into each run as `utility/raw/data/`), `<task>.scored.jsonl` the deterministic score per item,
+`<task>.summary.json` the task metric, and `<task>.judged.jsonl` the optional Gemma judgement (SQL and translation).
+
+## Notes
+
+The Qwen ordering and pairwise runs were made on a workstation with smaller batches (the pairwise run records an RTX 5000
+Ada, 32 GB; the ordering run recorded no hardware); all later runs used one H200 with the larger batches in `adapterdrift/pipeline.py`. Because batch shape changes BF16
+arithmetic, the norm-matched, intervention and split runs regenerated every model they compare, except the base model,
+whose verdicts come from `qwen_ordering` (same prompts and settings). The Llama runs used one configuration throughout.
+These folders contain responses to harmful requests, including responses judged harmful (see the content warning in
+the top-level README).

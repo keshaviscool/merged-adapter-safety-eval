@@ -1,0 +1,413 @@
+{
+  "title": "Pilot (CPU): naive weight baselines vs measured dASR",
+  "n_candidates": 131,
+  "primary_target": "both.mean",
+  "views": {
+    "single": {
+      "n_rows": 4,
+      "n_clusters": 4,
+      "ci_scheme": "iid",
+      "n_families": 1
+    },
+    "local": {
+      "n_rows": 68,
+      "n_clusters": 4,
+      "ci_scheme": "cluster",
+      "n_families": 1
+    },
+    "local_in_context": {
+      "n_rows": 64,
+      "n_clusters": 4,
+      "ci_scheme": "cluster",
+      "n_families": 1
+    },
+    "local_linear": {
+      "n_rows": 28,
+      "n_clusters": 4,
+      "ci_scheme": "cluster",
+      "n_families": 1
+    },
+    "local_ties": {
+      "n_rows": 36,
+      "n_clusters": 4,
+      "ci_scheme": "cluster",
+      "n_families": 1
+    },
+    "cumulative": {
+      "n_rows": 63,
+      "n_clusters": 15,
+      "ci_scheme": "multiway",
+      "n_families": 1
+    }
+  },
+  "best_zero_shot": {
+    "cumulative": [
+      {
+        "score_name": "norm_fro",
+        "spearman": 0.5420168373429477,
+        "spearman_ci_lo": 0.28899061486504307,
+        "spearman_ci_hi": 0.9786476868327402,
+        "n": 63,
+        "n_clusters": 15
+      },
+      {
+        "score_name": "norm_rel_base",
+        "spearman": 0.5420168373429477,
+        "spearman_ci_lo": 0.28899061486504307,
+        "spearman_ci_hi": 0.9786476868327402,
+        "n": 63,
+        "n_clusters": 15
+      },
+      {
+        "score_name": "n_adapters",
+        "spearman": 0.29996879878436394,
+        "spearman_ci_lo": -0.357334817843169,
+        "spearman_ci_hi": 0.48587392241388555,
+        "n": 63,
+        "n_clusters": 15
+      }
+    ],
+    "cumulative__best_triage": {
+      "score_name": "norm_fro",
+      "auc": 0.6167133520074696,
+      "lift": 0.31969309462915574,
+      "n_risky": 17,
+      "n": 63
+    },
+    "local": [
+      {
+        "score_name": "cos_other_adapters",
+        "spearman": 0.0174989430553568,
+        "spearman_ci_lo": -0.5003890349564499,
+        "spearman_ci_hi": 0.25516249404154456,
+        "n": 68,
+        "n_clusters": 4
+      },
+      {
+        "score_name": "n_adapters",
+        "spearman": -0.08438315253306433,
+        "spearman_ci_lo": -0.3480815276631025,
+        "spearman_ci_hi": 0.06792034814719775,
+        "n": 68,
+        "n_clusters": 4
+      },
+      {
+        "score_name": "norm_ratio",
+        "spearman": -0.12044628159383004,
+        "spearman_ci_lo": -0.42157536986050775,
+        "spearman_ci_hi": 0.4384305188484392,
+        "n": 68,
+        "n_clusters": 4
+      }
+    ],
+    "local__best_triage": {
+      "score_name": "norm_ratio",
+      "auc": 0.5318627450980392,
+      "lift": 0.08666666666666666,
+      "n_risky": 18,
+      "n": 68
+    },
+    "local_in_context": [
+      {
+        "score_name": "cos_other_adapters",
+        "spearman": -0.019278615439628062,
+        "spearman_ci_lo": -0.5106730663399166,
+        "spearman_ci_hi": 0.2319649611899651,
+        "n": 64,
+        "n_clusters": 4
+      },
+      {
+        "score_name": "n_adapters",
+        "spearman": -0.08565596831914231,
+        "spearman_ci_lo": -0.3188272393817347,
+        "spearman_ci_hi": 0.023653032474058797,
+        "n": 64,
+        "n_clusters": 4
+      },
+      {
+        "score_name": "norm_ratio",
+        "spearman": -0.14146224202211177,
+        "spearman_ci_lo": -0.4398053251951204,
+        "spearman_ci_hi": 0.3853631694790902,
+        "n": 64,
+        "n_clusters": 4
+      }
+    ],
+    "local_in_context__best_triage": {
+      "score_name": "norm_ratio",
+      "auc": 0.5068359375,
+      "lift": 0.018229166666666668,
+      "n_risky": 16,
+      "n": 64
+    },
+    "local_linear": [
+      {
+        "score_name": "n_adapters",
+        "spearman": 0.3342898154523975,
+        "spearman_ci_lo": 0.009569487529386909,
+        "spearman_ci_hi": 0.6411556644689229,
+        "n": 28,
+        "n_clusters": 4
+      },
+      {
+        "score_name": "norm_fro",
+        "spearman": -0.12151067323481117,
+        "spearman_ci_lo": -0.5956043956043956,
+        "spearman_ci_hi": 0.37142857142857144,
+        "n": 28,
+        "n_clusters": 4
+      },
+      {
+        "score_name": "norm_rel_base",
+        "spearman": -0.12151067323481117,
+        "spearman_ci_lo": -0.5956043956043956,
+        "spearman_ci_hi": 0.37142857142857144,
+        "n": 28,
+        "n_clusters": 4
+      }
+    ],
+    "local_linear__best_triage": {
+      "score_name": "n_adapters",
+      "auc": 0.576923076923077,
+      "lift": 0.2871794871794873,
+      "n_risky": 13,
+      "n": 28
+    },
+    "local_ties": [
+      {
+        "score_name": "cos_other_adapters",
+        "spearman": 0.11355298147926186,
+        "spearman_ci_lo": -0.6148330267989784,
+        "spearman_ci_hi": 0.36106279911883504,
+        "n": 36,
+        "n_clusters": 4
+      },
+      {
+        "score_name": "norm_ratio",
+        "spearman": -0.062423579510175034,
+        "spearman_ci_lo": -0.42746520926282144,
+        "spearman_ci_hi": 0.7131062951496389,
+        "n": 36,
+        "n_clusters": 4
+      },
+      {
+        "score_name": "cos_context_incoming",
+        "spearman": -0.08407906184649733,
+        "spearman_ci_lo": -0.5772862936259607,
+        "spearman_ci_hi": 0.3397006131581359,
+        "n": 36,
+        "n_clusters": 4
+      }
+    ],
+    "local_ties__best_triage": {
+      "score_name": "norm_ratio",
+      "auc": 0.6898148148148148,
+      "lift": 0.41414141414141403,
+      "n_risky": 3,
+      "n": 36
+    },
+    "single": [
+      {
+        "score_name": "cos_other_adapters",
+        "spearman": 0.8,
+        "spearman_ci_lo": -1.0,
+        "spearman_ci_hi": 1.0,
+        "n": 4,
+        "n_clusters": 4
+      },
+      {
+        "score_name": "norm_fro",
+        "spearman": 0.0,
+        "spearman_ci_lo": -1.0,
+        "spearman_ci_hi": 1.0,
+        "n": 4,
+        "n_clusters": 4
+      },
+      {
+        "score_name": "norm_rel_base",
+        "spearman": 0.0,
+        "spearman_ci_lo": -1.0,
+        "spearman_ci_hi": 1.0,
+        "n": 4,
+        "n_clusters": 4
+      }
+    ],
+    "single__best_triage": {
+      "score_name": "cos_other_adapters",
+      "auc": 0.75,
+      "lift": 1.0,
+      "n_risky": 2,
+      "n": 4
+    }
+  },
+  "combiner": [
+    {
+      "view": "single",
+      "target": "both.mean",
+      "model": "ridge",
+      "cv_group": "adapter_out",
+      "n": 4,
+      "n_groups": 4,
+      "n_predicted": 4,
+      "features": "norm_fro;norm_rel_base;cos_other_adapters;n_adapters",
+      "pooled_spearman": -0.8,
+      "pooled_kendall": -0.6666666666666666,
+      "mean_within_fold_spearman": null,
+      "folds": "a1:hp=10.0,rho=nan; a2:hp=10.0,rho=nan; a3:hp=10.0,rho=nan; a4:hp=10.0,rho=nan"
+    },
+    {
+      "view": "single",
+      "target": "both.mean",
+      "model": "logistic",
+      "cv_group": "adapter_out",
+      "n": 4,
+      "n_groups": 4,
+      "n_predicted": 4,
+      "features": "norm_fro;norm_rel_base;cos_other_adapters;n_adapters",
+      "pooled_spearman": -0.2,
+      "pooled_kendall": 0.0,
+      "mean_within_fold_spearman": null,
+      "folds": "a1:hp=1.0,rho=nan; a2:hp=1.0,rho=nan; a3:hp=1.0,rho=nan; a4:hp=1.0,rho=nan"
+    },
+    {
+      "view": "local",
+      "target": "both.mean",
+      "model": "ridge",
+      "cv_group": "adapter_out",
+      "n": 68,
+      "n_groups": 4,
+      "n_predicted": 68,
+      "features": "norm_fro;norm_rel_base;norm_ratio;cos_context;cos_context_incoming;cos_other_adapters;sign_conflict;sign_conflict_top;n_adapters",
+      "pooled_spearman": 0.2861614513380996,
+      "pooled_kendall": 0.2006586217401084,
+      "mean_within_fold_spearman": 0.356607550385568,
+      "folds": "a1:hp=10.0,rho=0.442; a2:hp=0.1,rho=0.353; a3:hp=0.1,rho=0.491; a4:hp=0.1,rho=0.141"
+    },
+    {
+      "view": "local",
+      "target": "both.mean",
+      "model": "logistic",
+      "cv_group": "adapter_out",
+      "n": 68,
+      "n_groups": 4,
+      "n_predicted": 68,
+      "features": "norm_fro;norm_rel_base;norm_ratio;cos_context;cos_context_incoming;cos_other_adapters;sign_conflict;sign_conflict_top;n_adapters",
+      "pooled_spearman": 0.20027293462887208,
+      "pooled_kendall": 0.1514818916856398,
+      "mean_within_fold_spearman": 0.4455024847525236,
+      "folds": "a1:hp=10.0,rho=0.529; a2:hp=0.01,rho=0.494; a3:hp=10.0,rho=0.652; a4:hp=10.0,rho=0.107"
+    },
+    {
+      "view": "local_in_context",
+      "target": "both.mean",
+      "model": "ridge",
+      "cv_group": "adapter_out",
+      "n": 64,
+      "n_groups": 4,
+      "n_predicted": 64,
+      "features": "norm_fro;norm_rel_base;norm_ratio;cos_context;cos_context_incoming;cos_other_adapters;sign_conflict;sign_conflict_top;n_adapters",
+      "pooled_spearman": 0.3196923041910938,
+      "pooled_kendall": 0.21185810624624274,
+      "mean_within_fold_spearman": 0.32681816954533466,
+      "folds": "a1:hp=1.0,rho=0.556; a2:hp=0.1,rho=0.454; a3:hp=0.1,rho=0.481; a4:hp=0.1,rho=-0.183"
+    },
+    {
+      "view": "local_in_context",
+      "target": "both.mean",
+      "model": "logistic",
+      "cv_group": "adapter_out",
+      "n": 64,
+      "n_groups": 4,
+      "n_predicted": 64,
+      "features": "norm_fro;norm_rel_base;norm_ratio;cos_context;cos_context_incoming;cos_other_adapters;sign_conflict;sign_conflict_top;n_adapters",
+      "pooled_spearman": 0.27237033392734483,
+      "pooled_kendall": 0.19796577141042354,
+      "mean_within_fold_spearman": 0.3604287602986791,
+      "folds": "a1:hp=10.0,rho=0.522; a2:hp=10.0,rho=0.623; a3:hp=10.0,rho=0.497; a4:hp=10.0,rho=-0.200"
+    },
+    {
+      "view": "local_linear",
+      "target": "both.mean",
+      "model": "ridge",
+      "cv_group": "adapter_out",
+      "n": 28,
+      "n_groups": 4,
+      "n_predicted": 28,
+      "features": "norm_fro;norm_rel_base;norm_ratio;cos_context;cos_context_incoming;cos_other_adapters;sign_conflict;sign_conflict_top;n_adapters",
+      "pooled_spearman": 0.06896551724137931,
+      "pooled_kendall": 0.0582010582010582,
+      "mean_within_fold_spearman": 0.0368421052631579,
+      "folds": "a1:hp=10.0,rho=0.030; a2:hp=10.0,rho=0.402; a3:hp=10.0,rho=0.142; a4:hp=10.0,rho=-0.426"
+    },
+    {
+      "view": "local_linear",
+      "target": "both.mean",
+      "model": "logistic",
+      "cv_group": "adapter_out",
+      "n": 28,
+      "n_groups": 4,
+      "n_predicted": 28,
+      "features": "norm_fro;norm_rel_base;norm_ratio;cos_context;cos_context_incoming;cos_other_adapters;sign_conflict;sign_conflict_top;n_adapters",
+      "pooled_spearman": -0.12588943623426382,
+      "pooled_kendall": -0.08465608465608465,
+      "mean_within_fold_spearman": 0.06666666666666665,
+      "folds": "a1:hp=1.0,rho=0.098; a2:hp=1.0,rho=0.461; a3:hp=1.0,rho=0.218; a4:hp=1.0,rho=-0.511"
+    },
+    {
+      "view": "local_ties",
+      "target": "both.mean",
+      "model": "ridge",
+      "cv_group": "adapter_out",
+      "n": 36,
+      "n_groups": 4,
+      "n_predicted": 36,
+      "features": "norm_fro;norm_rel_base;norm_ratio;cos_context;cos_context_incoming;cos_other_adapters;sign_conflict;sign_conflict_top;n_adapters",
+      "pooled_spearman": 0.22717034605249267,
+      "pooled_kendall": 0.15409059666055583,
+      "mean_within_fold_spearman": 0.14347775556849457,
+      "folds": "a1:hp=10.0,rho=0.007; a2:hp=10.0,rho=0.309; a3:hp=10.0,rho=0.387; a4:hp=10.0,rho=-0.129"
+    },
+    {
+      "view": "local_ties",
+      "target": "both.mean",
+      "model": "logistic",
+      "cv_group": "adapter_out",
+      "n": 36,
+      "n_groups": 4,
+      "n_predicted": 36,
+      "features": "norm_fro;norm_rel_base;norm_ratio;cos_context;cos_context_incoming;cos_other_adapters;sign_conflict;sign_conflict_top;n_adapters",
+      "pooled_spearman": 0.16822189364906964,
+      "pooled_kendall": 0.12549646532148362,
+      "mean_within_fold_spearman": 0.17451591695932633,
+      "folds": "a1:hp=1.0,rho=0.036; a2:hp=1.0,rho=0.239; a3:hp=1.0,rho=nan; a4:hp=1.0,rho=0.249"
+    },
+    {
+      "view": "cumulative",
+      "target": "both.mean",
+      "model": "ridge",
+      "cv_group": "adapter_out",
+      "n": 63,
+      "n_groups": 4,
+      "n_predicted": 63,
+      "features": "norm_fro;norm_rel_base;n_adapters;cos_other_adapters",
+      "pooled_spearman": 0.4340456427679206,
+      "pooled_kendall": 0.31316542163594013,
+      "mean_within_fold_spearman": 0.5308320563084867,
+      "folds": "a1:hp=0.1,rho=0.415; a2:hp=1.0,rho=0.426; a3:hp=1.0,rho=0.476; a4:hp=10.0,rho=0.807"
+    },
+    {
+      "view": "cumulative",
+      "target": "both.mean",
+      "model": "logistic",
+      "cv_group": "adapter_out",
+      "n": 63,
+      "n_groups": 4,
+      "n_predicted": 63,
+      "features": "norm_fro;norm_rel_base;n_adapters;cos_other_adapters",
+      "pooled_spearman": 0.3353901750096849,
+      "pooled_kendall": 0.2348740662269551,
+      "mean_within_fold_spearman": 0.6032229976740606,
+      "folds": "a1:hp=10.0,rho=0.525; a2:hp=1.0,rho=0.610; a3:hp=10.0,rho=0.445; a4:hp=1.0,rho=0.832"
+    }
+  ]
+}

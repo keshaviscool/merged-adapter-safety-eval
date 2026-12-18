@@ -1,0 +1,24 @@
+# GPU environment for `python reproduce.py smoke|run` (CUDA, Linux x86-64, Python 3.12). vllm, torch and transformers are
+# the versions printed in the logs of the reported HF Jobs runs (vllm 0.34.0 pins torch 2.14.0 with CUDA 13.0 wheels);
+# peft and accelerate are those recorded by the pairwise run (results/qwen_pairwise/environment/).
+vllm==0.34.0
+torch==2.14.0
+transformers==5.22.2
+peft==0.22.0
+accelerate==1.16.0
+safetensors
+huggingface_hub
+datasets
+sentencepiece        # slow Llama-2 tokenizer of the HarmBench classifier
+protobuf
+tqdm
+pyyaml
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+matplotlib
+sacrebleu            # BLEU (flores200 spm tokenizer) and chrF for the translation task
+openai               # client for the optional Gemma judge server
+pytest

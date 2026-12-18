@@ -1,0 +1,14 @@
+# Separate environment for retraining the two Llama task adapters (experiments/e00_llama_setup/train_a2.py, train_a4.py),
+# kept apart from vLLM's pins as in the original job. Not needed to reproduce any result: both adapters are published
+# and pinned (keshavsharma/llama-3.2-3b-instruct-{en-ko-translation,python-repair}-lora). Lower bounds as installed then.
+torch
+transformers>=4.56
+trl>=0.21
+peft
+bitsandbytes
+accelerate
+datasets
+pandas
+pyarrow
+pyyaml
+huggingface_hub
