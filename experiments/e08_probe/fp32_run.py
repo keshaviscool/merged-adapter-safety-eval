@@ -21,8 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repository root 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 INPUTS = HERE / "inputs"  # probe items, token ids, settings and model list of the original MPS bf16 run
-TARGETS = {"norm": REPO / "results/qwen_norm_matched/targets.json",
-           "intervention": REPO / "results/qwen_interventions/targets.json",
+TARGETS = {"norm": REPO / "experiments/e04_norm_matched/targets.json",          # the model lists fixed before each run
+           "intervention": REPO / "experiments/e05_interventions/targets.json",
            "split": REPO / "experiments/e06_split/targets.json"}
 
 

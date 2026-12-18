@@ -11,7 +11,7 @@ Block B, at the source endpoint's own norm, is the TIES order effect located in 
 Block C, at 23.4709, which adapter drives the echo? LINEAR leave-one-out (sum of three adapters).
 Controls (regenerated in the same run): LINEAR, joint TIES at 23.4709, and the two original extreme endpoints.
 
-Exact norms come from the section-4 statistics (results/qwen_structure_stats: per-module squared norms, Gram
+Exact norms come from the weight-structure statistics (results/qwen_structure_stats, from structure/compute.py: per-module squared norms, Gram
 matrices, singular values); only trimsum and emean are computed here (CPU, a few minutes).
     python experiments/e05_interventions/targets.py
 """
