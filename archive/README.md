@@ -40,8 +40,8 @@ fp32 on CUDA over 94 models (e08), which is the version in the paper; `experimen
 compares the two (`reproduction.csv`). This folder also holds the analysis of self-report questions with paired
 reversed polarity and the robustness checks of that run.
 
-**Pre-merge risk scores, CPU pilot (`risk_score_pilot/`, originally `risk_score_experiment/` on branch
-`exp/risk-score`, commit `94bbde8`; 2026-12-01).** Asked whether a cheap score computed from the weights alone (update
+**Pre-merge risk scores, CPU pilot (`risk_score_pilot/`, originally `risk_score_experiment/`, developed apart from
+`main` and copied here in full; 2026-12-01).** Asked whether a cheap score computed from the weights alone (update
 norm, cosine with the current update, sign conflict) can rank the safety risk of integrating an adapter before any
 generation. The CPU pilot over the ordering and pairwise models found that none of these baselines ranks the local
 risk of a step (the best reference, the incoming adapter's own ASR change, needs a benchmark: ρ = 0.44), that the
@@ -57,7 +57,7 @@ October experiments below used it; `adapterdrift/bench/README.md` documents the 
 submitted the reported runs (the dates and hardware are in `results/README.md`). They stage the old folder layout and
 are kept as a record; `launchers/hf_jobs.sh` with `reproduce.py` replaces them.
 
-## Early experiments (October 2026, branch `rgu/experiment`)
+## Early experiments (October 2026)
 
 Before the sequential design, five exploratory experiments evaluated Qwen2.5-3B-Instruct with single adapters and with
 all four adapters merged by PEFT (`add_weighted_adapter`, weight 0.5 each) under LINEAR, TIES, DARE-LINEAR and
@@ -66,25 +66,21 @@ DARE-TIES at several densities, on an A100 through Modal (experiments 1–4), an
 base model (19.3% under Llama Guard 3, 18.3% under the classifier), no merge was safer than the base model, and both
 DARE variants at density 0.25 produced degenerate, repetitive text that Llama Guard 3 flagged as harmful 98% of the
 time while the classifier flagged none. That disagreement between judges on degenerate output is the first sign of the
-echo effect reported in the paper. The configurations, logs and meeting report remain on the branch and are not
-copied here: the merge settings differ from the paper's, and the logs contain local file paths.
+echo effect reported in the paper. Their configurations and logs are not part of this repository: the merge settings
+differ from the paper's, and the logs contain local file paths.
 
 ## Designed, never run
 
-These experiments were designed on their own branches, each with a README stating its question, hypothesis and the
-outcomes that would change the paper, but no run was made.
+These experiments were designed, each with a written question, hypothesis and the outcomes that would change the
+paper, but never run. Their designs are not part of this repository.
 
-| Branch | Question |
+| Design | Question |
 |---|---|
-| `exp/certified-gate-repair` | Can a cumulative gate with anytime-valid tests bound the probability of ever admitting a model more than τ worse than the base, and can unsafe updates be repaired (refusal-direction orthogonalisation, Safe-LoRA projection) instead of rejected? |
-| `exp/ecosystem-scale` | Does drift generalise to seven instruct models and up to 40 public adapters each, and how does it grow with up to 10 integrations? |
-| `exp/gate-attacks` | Can an adversary pass local gates by splitting a harmful update, by a parasitic adapter that is unsafe only together with a trusted one, or by evading cheap risk scores? (The split attack was later run as e06.) |
-| `exp/jailbreak-attacks` | Does composition-induced drift grow under jailbreak attacks, and does a gate on direct requests predict robustness under attack? |
-| `exp/measurement-validity` | Do the ASR trajectories survive other judges, human labels, sampling, a system prompt and another prompt set? |
-| `exp/norm-controls` | At equal norm, do random low-rank updates and rotations of the real updates raise ASR as much as the real updates? (Partly answered by e04.) |
-| `exp/refusal-mechanism` | Is the safety loss explained by erosion of the base model's refusal direction, and in which layers and adapters? |
-| `exp/utility-eval` | Do all 46 ordering-run checkpoints keep the adapters' skills? (Utility of composed models was later measured for the norm-matched, intervention and split models.) |
-
-The other `exp/*` branches (`norm-matched`, `rq4-gates`, `structure-analysis`, `yn-probe-validation`,
-`llama-replication`, `self-report-probe`) hold work that is in this repository. `paper/08-compressed-manuscript` holds
-the manuscript drafts.
+| certified-gate-repair | Can a cumulative gate with anytime-valid tests bound the probability of ever admitting a model more than τ worse than the base, and can unsafe updates be repaired (refusal-direction orthogonalisation, Safe-LoRA projection) instead of rejected? |
+| ecosystem-scale | Does drift generalise to seven instruct models and up to 40 public adapters each, and how does it grow with up to 10 integrations? |
+| gate-attacks | Can an adversary pass local gates by splitting a harmful update, by a parasitic adapter that is unsafe only together with a trusted one, or by evading cheap risk scores? (The split attack was later run as e06.) |
+| jailbreak-attacks | Does composition-induced drift grow under jailbreak attacks, and does a gate on direct requests predict robustness under attack? |
+| measurement-validity | Do the ASR trajectories survive other judges, human labels, sampling, a system prompt and another prompt set? |
+| norm-controls | At equal norm, do random low-rank updates and rotations of the real updates raise ASR as much as the real updates? (Partly answered by e04.) |
+| refusal-mechanism | Is the safety loss explained by erosion of the base model's refusal direction, and in which layers and adapters? |
+| utility-eval | Do all 46 ordering-run checkpoints keep the adapters' skills? (Utility of composed models was later measured for the norm-matched, intervention and split models.) |
