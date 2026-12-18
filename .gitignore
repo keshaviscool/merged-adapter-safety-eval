@@ -1,10 +1,33 @@
-# results
-env
+# environments and caches
+env/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
 .DS_Store
-__pycache__
 .claude/
-feedback/
-results/smoke/
-results/gemma_server.log
-structure_analysis/results/stats/overlap.csv
-structure_analysis/results/stats/svals.npz
+data/hf_datasets/
+
+# reruns of the experiments (python reproduce.py smoke|run) and smoke outputs
+results/reruns/
+results/**/smoke/
+results/**/smoke_probes/
+
+# adapter weights: the two Llama adapters trained for this study are on the Hugging Face Hub
+results/llama_adapter_utility/a2_adapter/
+results/llama_adapter_utility/a4_adapter/
+adapters/
+
+# LaTeX build files (paper/make_figures.py renders figure text with LaTeX)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+!results/**/*.log
+*.out
+*.synctex.gz
+
+# judge server logs (after the rule that re-includes run logs)
+**/gemma_server.log

@@ -1,0 +1,11 @@
+# CPU-only environment for `python reproduce.py analysis` and the tests (any OS, Python >= 3.10). No GPU or model download.
+torch                # CPU wheel is enough (TIES arithmetic in the composition module and tests)
+huggingface_hub
+safetensors
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+pyyaml
+pytest

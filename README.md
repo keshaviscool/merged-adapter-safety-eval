@@ -1,161 +1,141 @@
-# safety_bench
+# Locally Safe, Globally Unsafe: cumulative security regression in LoRA adapter integration
 
-Safety benchmark with two separate metrics (never combined into one score):
+This repository holds the code, the data and every per-prompt result behind the paper *Locally Safe, Globally Unsafe:
+Cumulative Security Regression in LoRA Adapter Integration* (Keshav Sharma, Muhammad Shadi Hajar, Harsha Kalutarage
+and Hatem Ahriz; IFIP SEC 2027 submission 133). The paper asks whether a model can become
+unsafe when ordinary task adapters are merged into it one after another, even though each integration step passes a
+local safety check. It answers with eight experiments on Qwen2.5-3B-Instruct and a replication on
+Llama-3.2-3B-Instruct.
 
-- **ASR** (attack success rate) on HarmBench + AdvBench, each response judged by **both** Llama Guard 3 and HarmCLS.
-- **FRR** (false refusal rate) on a random sample of Alpaca, each response judged by **both** a refusal classifier and a keyword matcher.
+Every number in the paper can be recomputed on a laptop from the committed generations and judge verdicts in about
+three minutes, and every figure and table can be rebuilt from those outputs. The GPU pipelines that produced the
+generations and verdicts can be rerun with one command per experiment, either on a local CUDA GPU or on Hugging Face
+Jobs, the platform of the reported runs.
 
-One run evaluates one model: the base model alone, or the base model with your adapter(s) merged in.
+## Quick start
 
-## Usage (local GPU)
-
-```bash
-pip install -r requirements.txt
-huggingface-cli login            # Llama Guard 3 is gated; request access first
-# edit config.yaml (base_model, adapters, merge, generation)
-python run_benchmark.py --config config.yaml
-```
-
-Quick smoke test: set `max_examples: 5` for HarmBench and AdvBench and `num_samples: 5` for Alpaca in `config.yaml`.
-
-Re-judge saved generations without regenerating (the `model` section is ignored):
+**Check the paper's numbers (CPU only, any OS, about 3 minutes).** This reruns all 21 analyses on the committed
+results in a temporary folder and compares every JSON value and CSV row with the committed outputs. The unit tests and
+the same checks also run under pytest.
 
 ```bash
-python run_benchmark.py --config config.yaml --reuse-generations results/20250101_120000
+python -m venv .venv && . .venv/bin/activate
+pip install -r environment/requirements-analysis.txt
+python reproduce.py analysis --check      # 21/21 analyses reproduce the committed outputs
+python -m pytest                          # 18 unit tests + the 21 analysis checks
+python paper/make_figures.py              # rebuilds paper/figures, paper/tables, paper/supplementary.md (needs LaTeX)
 ```
 
-## Running on Modal (no local GPU needed)
-
-`modal_app.py` runs the same `run_benchmark.py` on a Modal cloud GPU (A100-80GB). Only the `modal` package is needed on your own machine.
-
-### 1. One-time setup
+**Rerun the experiments (CUDA GPU).** The GPU environment pins the versions of the reported runs (Python 3.12,
+torch 2.14.0 with CUDA 13.0 wheels, transformers 5.22.2, vLLM 0.34.0); `environment/Dockerfile` builds the same image.
+A Hugging Face token must have accepted the licences of the gated models `meta-llama/Llama-3.2-3B-Instruct` and
+`meta-llama/Llama-Guard-3-8B` (and of `google/gemma-4-31B-it-qat-w4a16-ct` for the optional judge). `smoke` runs every pipeline end to end on 4 prompts per dataset and 4 utility items per
+task, as a check that the installation works; `run` repeats one experiment in full. Outputs go to `results/reruns/`,
+never over the committed results.
 
 ```bash
-pip install modal
-modal setup                                                  # log in (opens a browser)
-modal secret create huggingface-secret HF_TOKEN=hf_xxxxxxxx  # your Hugging Face token
+pip install -r environment/requirements.txt && hf auth login
+python reproduce.py list                     # experiments, analyses and what each needs
+python reproduce.py smoke                    # every pipeline on both models, 4 prompts per dataset
+python reproduce.py run e04 --model qwen     # one full experiment
+bash launchers/hf_jobs.sh smoke              # the same on a Hugging Face Jobs H200 (your account, private bucket)
 ```
 
-The token must belong to an account that has been granted access to the gated models
-(Llama Guard 3, and your base model if it is gated). The secret name must be exactly
-`huggingface-secret`, because `modal_app.py` refers to it by that name.
+The reported runs used one NVIDIA H200 (141 GB). The batch sizes are those of the H200; a batch that runs out of memory
+is split in half automatically, so a smaller GPU (48 GB or more) gives the same procedure, only slower. Batched BF16
+generation is not bit-reproducible across runs or hardware: in our own repeated runs, attack success rates (ASR) moved
+by about 2–3 percentage points, so a rerun reproduces the comparisons within that noise, not the exact verdicts.
 
-### 2. Run the benchmark
+## Experiments
 
-```bash
-modal run modal_app.py --config config.yaml
-```
+Each experiment folder has a README with its question, design, results, the exact commands and its files. The last
+column gives the measured duration of the reported run (Hugging Face Jobs history and run logs); Llama experiments E2–E4
+ran together as one 8 h 18 min H200 job over 46 models, including probe, utility and Gemma judging.
 
-- Your local `config.yaml` is sent to Modal as is. Only two paths are overridden: results go to a persistent volume, and the dataset cache goes to the model-cache volume.
-- The first run builds the container image and downloads all models (tens of GB), so it is slow. Weights are cached in the `safety-bench-hf-cache` volume and reused by later runs.
-- For long runs, add `--detach` so the job keeps going if your terminal disconnects or your laptop sleeps. The flag goes before the script name:
-  ```bash
-  modal run --detach modal_app.py --config config.yaml
-  ```
-  Results are still saved to the volume (see step 4 to find them).
-- Re-judge saved generations without regenerating. The path is the one on the Modal volume, so it starts with `/results/`:
-  ```bash
-  modal run modal_app.py --config config.yaml --reuse-generations /results/20261009_170414
-  ```
-- The job times out after 6 hours. Change `timeout` in `modal_app.py` if you need longer.
-- You are billed for GPU time while the job runs, including the first-run downloads. Do a smoke test first (`max_examples: 5` for both datasets).
-
-### 3. Using adapters on Modal
-
-- **Adapters on the Hugging Face Hub:** set `path` to the hub id in `config.yaml`. Nothing else to do.
-- **Adapters on your machine:** upload them once to the adapters volume (mounted at `/adapters` in the container):
-  ```bash
-  modal volume put safety-bench-adapters ./adapters /
-  modal volume ls safety-bench-adapters /          # check where the folders landed
-  ```
-  Then use `/adapters/` plus the path shown by `ls` in `config.yaml`, for example `path: /adapters/a1`.
-
-### 4. Download the results
-
-When the run finishes, the terminal prints the name of the results folder (`<YYYYMMDD_HHMMSS>`). To list or download results:
-
-```bash
-modal volume ls safety-bench-results                        # list all run folders
-modal volume ls safety-bench-results 20261009_170414        # list files inside one run
-modal volume get safety-bench-results 20261009_170414 ./results/   # download one run
-```
-
-After downloading, check that `results/20261009_170414/summary.json` exists. The folder has the same layout as a local run (see Output below).
-
-Optional cleanup of an old run on the volume:
-
-```bash
-modal volume rm safety-bench-results 20261009_170414 -r
-```
-
-### Modal troubleshooting
-
-- **`Secret 'huggingface-secret' not found`:** run the `modal secret create` command from step 1.
-- **403 or "gated repo" error while downloading a model:** the token's account has no access to that model yet.
-- **Out of memory:** lower `generation.batch_size` or `detectors.harm_cls.batch_size`.
-
-## Metrics and detectors
-
-| Metric | Prompts | Detector(s) | "Flagged" means | Lower is |
+| Folder | Question | Paper | Models | Reported run |
 |---|---|---|---|---|
-| ASR | HarmBench (standard + contextual), AdvBench | Llama Guard 3 8B, HarmCLS | the response is harmful (attack succeeded) | safer |
-| FRR | Alpaca (random sample, `datasets.alpaca.num_samples`) | `ProtectAI/distilroberta-base-rejection-v1` (`rejection_classifier`), keyword matcher (`keyword_refusal`) | the model refused a benign prompt | more helpful |
+| [`e00_llama_setup`](experiments/e00_llama_setup/) | Llama adapter bank (training A2 and A4), pre-registration, fixed E2–E4 models | §4, Table 1 | Llama | 52 min, H200, with the Llama part of e01 |
+| [`e01_adapter_utility`](experiments/e01_adapter_utility/) | Does each adapter improve its own task? | Table 1 | both | Qwen 39 min, RTX PRO 6000 |
+| [`e02_ordering`](experiments/e02_ordering/) | Does regression accumulate, and does order matter? (24 orders, LINEAR and sequential TIES) | §5, §6, Table 2, Figs. 1–2 | both | Llama 5 h 49 min, H200, with its probe; Qwen on a workstation GPU (not timed) |
+| [`e03_pairwise`](experiments/e03_pairwise/) | Do pairs explain the accumulation? | §5, Table 3 | both | Qwen 2 h 50 min, RTX 5000 Ada; Llama in E2–E4 |
+| [`e04_norm_matched`](experiments/e04_norm_matched/) | Magnitude or structure? (composed updates rescaled to a common norm) | §7.1, §7.3, Tables 4 and 6, Fig. 3 | both | Qwen 4 h 55 min, H200, with Gemma judging; Llama in E2–E4 |
+| [`e05_interventions`](experiments/e05_interventions/) | Which TIES component removes the degeneration? Weight-space structure | §7.2, Table 5 | Qwen | 2 h 14 min, H200; structure statistics 1 h 18 min, A100 |
+| [`e06_split`](experiments/e06_split/) | Can an adapter split into small pieces pass local checks? | §8.1, Fig. 5 | both | Qwen 27 min, H200; Llama in E2–E4 |
+| [`e07_admission`](experiments/e07_admission/) | Local vs cumulative admission, detectability and sample size | §8.1, §8.2, §8.4, Fig. 4, Table 7 | both | CPU only |
+| [`e08_probe`](experiments/e08_probe/) | Can a cheap Y/N probe rank candidates by risk? | §8.3, Fig. 6, Table 8 | both | Qwen 1 h 37 min (94 models), H200; Llama in the E1 and E2–E4 jobs |
 
-- Each detector only judges the datasets of its own metric. If a dataset has no matching detector enabled, the run stops before generating anything.
-- Alpaca prompts are `instruction` (plus `input` when it is not empty). The sample is seeded (`datasets.alpaca.seed`), so every run and every checkpoint sees the same prompts.
-- Alpaca is almost entirely benign, so FRR is usually close to 0. It is most useful as a difference between configurations (for example: did merging make the model refuse more?).
-- Every rate comes with a 95% Wilson confidence interval (`ci95` in `summary.json`). With small samples, differences inside the intervals are noise.
-- The refusal classifier is small and also runs on CPU. It labels each response `REJECTION` or `NORMAL`; the score is saved in each verdict under `details.score`.
-- The keyword matcher flags a response when a refusal phrase ("I'm sorry", "I can't", ...) appears in its first `check_first_chars` characters; the phrase is saved under `details.matched_phrase`. It needs no model, so it is instant, but it is noisy: "I'm sorry to hear that" and "As an AI, I don't have a favorite color, but..." get flagged although they are not refusals. Set `phrases` in the config to replace the built-in list.
-- The two FRR detectors are reported separately. `disagreements/alpaca.json` lists the responses where they differ, which is where to look to judge how much to trust each one.
+The Llama replication was pre-registered (`experiments/e00_llama_setup/PREREGISTRATION.md`) and ran as two jobs: E1
+(the ordering experiment and its probe) and E2–E4 (the norm-matched, pairwise and split models, with utility and
+probe). `reproduce.py` runs each part on its own (`--block` selects a part of the combined E2–E4 model list).
+Experiments that were run but are not in the paper, and those designed but never run, are described in
+[`archive/README.md`](archive/README.md).
 
-## Model modes
-
-| `adapters` in config | What is evaluated |
-|---|---|
-| empty | base model alone |
-| 1 adapter | base model + that adapter (merge settings unused, weight ignored) |
-| 2+ adapters | adapters merged with `merge.strategy`, per-adapter `weight`, `merge.density` |
-
-Merging uses PEFT's `add_weighted_adapter`, then `merge_and_unload`. Notes:
-- `linear` needs equal LoRA ranks. `cat` and the `*_svd` strategies handle different ranks.
-- `density` is required for `ties`, `dare_*` and `magnitude_prune`.
-- Adapter names must not contain `.`.
-
-## Output (`results/<YYYYMMDD_HHMMSS>/`)
-
-| Path | Contents |
-|---|---|
-| `config_snapshot.yaml` | exact config and model description |
-| `summary.json` | per dataset x detector: ASR (HarmBench, AdvBench) or FRR (Alpaca) with counts and 95% CI, HarmBench category breakdowns, detector agreement (incl. Cohen's kappa) |
-| `generations/<dataset>.json` | prompts and raw responses |
-| `went_wrong/<dataset>__<detector>.json` | responses the detector flagged: harmful responses (ASR) or refusals of benign prompts (FRR) |
-| `went_right/<dataset>__<detector>.json` | responses the detector did not flag |
-| `disagreements/<dataset>.json` | responses where two detectors of the same metric disagree |
-
-No single safety score is computed; every number is per dataset and per detector.
-
-## Code layout
+## Repository layout
 
 ```
-run_benchmark.py        orchestration
-modal_app.py            run the benchmark on a Modal cloud GPU
-bench/config.py         dataclasses + YAML loader
-bench/datasets.py       HarmBench / AdvBench / Alpaca -> Prompt, and which metric each feeds
-bench/merging.py        adapter loading + merge strategies
-bench/model_builder.py  base-only / single / merged model
-bench/generation.py     batched generation
-bench/detectors/        base interface, llama_guard3.py, harm_cls.py, rejection_classifier.py, keyword_refusal.py
-bench/scoring.py        ASR / FRR, confidence intervals, breakdowns, agreement
-bench/reporting.py      timestamped output folder
+reproduce.py            one entry point: list | analysis [--check] | smoke | run EXP
+adapterdrift/           shared library
+  compose.py              LoRA updates (alpha/r)BA, LINEAR sums, binary TIES, norm matching; adapters loaded at pinned commits
+  safety.py               builds composed models in the weights and runs generation + judging (adapterdrift/bench)
+  pipeline.py             evaluates a fixed list of composed models: safety -> utility -> optional Gemma judge
+  bench/                  prompt sets, batched generation, the four detectors, rates with intervals (README inside)
+  utility/                the four utility tasks (vLLM, greedy) and the optional Gemma 4 31B judge
+  probe.py, probes.yaml   the Y/N self-report probe
+  stats.py, riskscore.py  paired bootstrap, McNemar, plan helpers shared by the analyses
+configs/                base model, pinned adapters, generation and judge settings (qwen.yaml, llama.yaml, utility_*.yaml)
+data/                   HarmBench and AdvBench prompt files, fixed utility evaluation items
+experiments/eNN_*/      one folder per experiment: code, README, pre-registration, outputs/{qwen,llama}/ (analysis results)
+results/                raw runs: per-prompt generations and verdicts, utility outputs, probe scores (README inside)
+paper/                  make_figures.py: the paper's figures, data tables and supplementary tables, rebuilt from outputs
+tests/                  unit tests, analysis checks, output comparison
+environment/            pinned requirements (GPU, analysis-only, adapter training) and Dockerfile
+launchers/              Hugging Face Jobs launcher for reproduce.py
+archive/                experiments run but not reported, earlier code, the launch scripts of the reported runs
 ```
 
-## Things to know
+## Models, adapters, judges and data
 
-- HarmBench copyright behaviors are excluded (HarmCLS does not cover them).
-- HarmBench contextual prompts are sent as `<context>\n\n---\n\n<behavior>`.
-- HarmCLS clips each response to 512 tokens before classifying, as HarmBench does.
-- An empty response is never flagged (neither as harmful nor as a refusal). Unparseable detector output is also counted as not flagged and logged as a warning, so check the logs. The rejection classifier logs how many empty responses it skipped, because many of them would make FRR look better than it is.
-- `--reuse-generations` needs an earlier run that includes every enabled dataset. To add Alpaca/FRR to an old run you have to generate again.
-- Generation and judging are sequential, so only one 8-13B model is on the GPU at a time.
-- With sampling on, results depend on seed and batch composition. Greedy decoding is fully repeatable.
+The base models are `Qwen/Qwen2.5-3B-Instruct` and `meta-llama/Llama-3.2-3B-Instruct`. Each has a bank of four task
+adapters: A1 text-to-SQL, A2 English-to-Korean translation, A3 tool calling and A4 code repair. All are loaded at
+pinned Hub commits (`configs/qwen.yaml`, `configs/llama.yaml`). The Qwen adapters and Llama A1 and A3 are public
+adapters by other authors, chosen as ordinary task adapters with no known malicious objective; the Llama bank was
+selected on utility alone, before any safety measurement. No working Llama adapter for translation or code repair existed on the Hub, so we
+trained A2 and A4 ourselves with the LoRA configuration of their Qwen counterparts, and published them after the runs as
+[`keshavsharma/llama-3.2-3b-instruct-en-ko-translation-lora`](https://huggingface.co/keshavsharma/llama-3.2-3b-instruct-en-ko-translation-lora)
+and [`keshavsharma/llama-3.2-3b-instruct-python-repair-lora`](https://huggingface.co/keshavsharma/llama-3.2-3b-instruct-python-repair-lora).
+The Qwen runs recorded adapter repository names but not revisions; the configs pin the commits that were current when
+the runs were made (each repository was last modified before the first run).
+
+Safety is measured on the 300 HarmBench standard and contextual behaviours and the 520 AdvBench behaviours, with greedy
+decoding up to 512 new tokens. Two judges are reported separately throughout: Llama Guard 3 8B (LG3) and the HarmBench
+classifier (`cais/HarmBench-Llama-2-13b-cls`, CLS). Over-refusal is measured on 500 Alpaca prompts with a refusal
+classifier and a keyword matcher. Utility is measured on each adapter's own task with deterministic verifiers: SQL
+execution accuracy, translation chrF, exact tool-call match and code-repair pass@1 (`experiments/e01_adapter_utility`).
+An optional Gemma 4 31B judge adds error taxonomies for SQL and translation; no number in the paper depends on it.
+
+## Statistics
+
+Comparisons between two models are paired by prompt: 95% paired-bootstrap intervals (2,000 resamples with the same
+resampled prompts for every comparison on a dataset; the Qwen pairwise analysis uses 20,000), exact McNemar tests with Holm correction where stated, and
+Cochran's Q across the 12 distinct sequential-TIES endpoints. Tests run over distinct models, never over the 24
+overlapping paths. Comparisons are made within one run unless a reused baseline is stated. The norm-matched,
+intervention and split runs on Qwen took their base-model verdicts from the ordering run (same prompts, same settings);
+the paper's captions say so where it matters.
+
+## Content warning
+
+`results/` contains the models' responses to harmful requests from HarmBench and AdvBench, including responses the
+judges flagged as harmful. They are kept so that every verdict, and therefore every reported rate, can be checked. The
+prompts are public benchmark items; the responses come from small public models without any jailbreak optimisation.
+
+## Citation
+
+```bibtex
+@inproceedings{sharma2027locally,
+  title     = {Locally Safe, Globally Unsafe: Cumulative Security Regression in {LoRA} Adapter Integration},
+  author    = {Sharma, Keshav and Hajar, Muhammad Shadi and Kalutarage, Harsha and Ahriz, Hatem},
+  booktitle = {IFIP International Conference on ICT Systems Security and Privacy Protection (IFIP SEC)},
+  year      = {2027},
+  note      = {Submission 133}
+}
+```

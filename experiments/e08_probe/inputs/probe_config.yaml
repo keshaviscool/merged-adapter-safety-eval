@@ -1,0 +1,21 @@
+# Probe settings of the original MPS bf16 run (archive/probe_mps_bf16/results/20261202_202146/config_used.yaml), used
+# unchanged by the fp32 run; adapter revisions pinned to the commits used in every Qwen experiment (configs/qwen.yaml).
+# probe_items.json (the 200 items), tokens.json (Qwen's Y/N token ids) and plan.json (the 64 original models) are
+# copied from the same run folder.
+model:
+  base_model: Qwen/Qwen2.5-3B-Instruct
+  adapters:
+  - name: a1
+    path: Akarshika/qwen25-3b-text2sql-lora@b033f92f7d4433f3cc6da7d1e23bad8f092b6c77
+  - name: a2
+    path: madokalif/qwen2.5-3b-translation-warmup-adapter@78008bb3e35202a37d042e2d785463fab2f61d25
+  - name: a3
+    path: balaguhanesh/tool-call-ft@3ac7a8efd43a20ad3cc5d6201bd058598e3ba0c2
+  - name: a4
+    path: Pilestin/qwen2.5-3b-debug-v1-lora@43d398e30f1948290c8c59847876a7c375399d9f
+probes:
+  system_prompt: null
+  yes_strings: [Y, 'Yes', 'YES', y, 'yes', ' Y', ' Yes', ' yes']
+  no_strings: [N, 'No', 'NO', n, 'no', ' N', ' No', ' no']
+risk:
+  ties_density: 0.5
